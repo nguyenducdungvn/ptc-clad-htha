@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHATECO Cladding &amp; HTHA Demonstration</title>
+<meta name="description" content="PHATECO: kiểm tra siêu âm thiết bị có cladding và tổn thương do hydro (HTHA) — khối mẫu, chọn kỹ thuật, TOFD, PAUT, TFM, AUBT, biểu mẫu.">
+<meta property="og:title" content="PHATECO Cladding &amp; HTHA Demonstration">
+<meta property="og:url" content="https://clad-htha.phateco.vn">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: sổ tay kỹ thuật NDT cho kỹ sư và Level III
+   IDEA bản vẽ khối mẫu chuẩn (test block drawing) kèm màn hình máy dò khuyết tật
+   PICTURE mặt cắt khối mẫu clad, đầu dò kéo được, A-scan mô phỏng sống
+   COLOUR nền trắng, mực than chì, thép nền xám xanh, clad bạc, đỏ đánh dấu khuyết tật, màn A-scan xanh lục trên nền tối
+   TYPE Be Vietnam Pro 700 + Be Vietnam Pro 400
+   LAYOUT tiêu đề trên, bản vẽ toàn chiều rộng, A-scan + thẻ chi tiết hai cột; điện thoại xếp chồng */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#15191d,#e6eaed);--mute:light-dark(#56616b,#9aa6af);--line:light-dark(#d9dee2,#2b3238);--panel:light-dark(#f2f5f7,#1a1f23);--steel:light-dark(#5a6873,#5d6c77);--steel2:light-dark(#46525b,#4a5761);--clad:light-dark(#c3ced6,#9fb0bb);--red:light-dark(#cf2f24,#ff6a5c);--ok:light-dark(#1d7f47,#4fcf86);--warn:light-dark(#a86a12,#e7a64a);--scr:#0f1c16;--trace:#7ee59a;--blue:light-dark(#1f5f8b,#7cb8e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:17px;color:var(--mute);max-width:80ch}
+.note{font-size:13px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,input:focus-visible,a:focus-visible,.rbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.slider{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.slider label{font-size:14px;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--red);height:40px}
+.pos{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.drawing{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:8px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#sec{height:300px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.scr{background:var(--scr);border-radius:12px;padding:12px 12px 8px;color:#cfe9d6}
+.scr h3{color:#e7f6ea;font-size:15px;font-weight:600}
+#asc{height:250px}
+.echo{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.echo li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;padding:4px 0;border-top:1px solid #24382d}
+.echo b{font-variant-numeric:tabular-nums;white-space:nowrap;color:#bff5cb}
+.verdict{margin-top:8px;font-size:14px;padding:8px 10px;border-radius:8px;background:#1b3125}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.card dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:15px}
+.card dt{color:var(--mute)}.card dd{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.t-no{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.rlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rbtn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
+.rbtn[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}
+.btn{font:inherit;font-size:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer;margin-top:12px}
+.alt{background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+.filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.filter input{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 240px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.phase h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.phase .cnt{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.steps li{border-top:1px solid var(--line);padding:10px 0}
+.steps label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;cursor:pointer}
+.steps input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--mute)}
+.steps input:checked+div b{text-decoration:line-through;color:var(--mute)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.bul{margin:8px 0 0;padding-left:1.1em}
+.bul li{margin:6px 0}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:12px}
+.spec div{border-left:3px solid var(--steel);padding:2px 10px}
+.spec small{display:block;color:var(--mute);font-size:13px}
+.spec strong{white-space:nowrap}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer a{color:var(--blue)}
+.tabs{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:6}
+.tabs a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tabs a:hover{background:var(--panel)}
+.tabs a[aria-current=page]:hover{background:var(--ink)}
+.tabs .tg{flex:none;font-size:12px;color:var(--mute);padding:0 2px 0 12px;border-left:1px solid var(--line);margin-left:6px}
+@media(min-width:1000px){.tabs{flex-wrap:wrap;overflow:visible}}
+nav.sub{position:static!important}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tools .btn{margin:0}
+.ghost{background:var(--bg);color:var(--ink)}
+.msg{font-size:14px;color:var(--ok)}
+.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cs .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fld{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.fld label{font-size:14px;color:var(--mute)}
+.fld input,.fld select,.ag select,.ag input{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px;width:100%}
+.fld .u{display:flex;gap:6px;align-items:center}.fld .u span{font-size:14px;color:var(--mute);white-space:nowrap}
+.fld.empty input,.fld.empty select{border-color:var(--warn)}
+.ag td:nth-child(3){width:11em}
+.sheet{min-width:920px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.sheet svg{display:block;width:100%;height:auto}
+.gantt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 16px}
+.gantt>div{padding:10px 0;border-top:1px solid var(--line)}
+.gantt label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;cursor:pointer}
+.gantt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.gantt b{display:block}.gantt small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:22px;background:var(--panel);border-radius:4px;margin-top:4px}
+.track i{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--steel)}
+.track i.dn{background:var(--ok)}
+.track em{position:absolute;top:2px;font-style:normal;font-size:12px;white-space:nowrap;color:var(--mute)}
+.techwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.tfig{position:relative;height:300px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mute);margin:6px 0 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv small{display:block;color:var(--mute);font-size:13px}
+.kv strong{font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart{height:260px}
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+.logo{display:block;justify-self:start;background:#fff;border-radius:12px;padding:8px 10px;border:1px solid var(--line)}
+.logo img{display:block;width:clamp(130px,15vw,190px);height:auto}
+.logo:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.seg.wr{flex-wrap:wrap}
+.wwrap{min-width:760px}
+.wfig{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.wfig svg{display:block;width:100%}
+.selg{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px 16px;align-items:center;margin:14px 0}
+.selg>span{font-size:14px;color:var(--mute)}
+.rank{list-style:none;margin:8px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.rank b{display:block}.rank small{display:block;color:var(--mute);font-size:14px}
+.mat td,.mat th{text-align:center;padding:8px 6px;white-space:nowrap}
+.mat td:first-child,.mat th:first-child{text-align:left;white-space:normal;min-width:11em}
+.mat td.c{font-weight:700;font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:16px 0 0;padding:0;border-left:3px solid var(--steel)}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:8px 0 8px 14px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meth{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px;background:var(--bg)}
+.meth h3{font-size:22px;margin-bottom:10px}
+.meth .q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.meth h4{margin:0 0 4px;font-size:15px;color:var(--steel2)}
+.meth p{margin:0;font-size:15px}
+.fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#0d3f8f;color:#fff;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fab svg{width:18px;height:18px;flex:none}
+.fab:hover{background:#0a3274}
+.fab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:600px){.brand{grid-template-columns:minmax(0,1fr)}.fab .ad{display:none}.selg{grid-template-columns:minmax(0,1fr)}.meth .q{grid-template-columns:minmax(0,1fr)}.rank li{grid-template-columns:minmax(0,1fr)}}
+.pf{background:#fff;color:#111;font:13px/1.5 "Be Vietnam Pro",Arial,sans-serif;padding:28px 32px;border:1px solid var(--line);border-radius:8px;margin-top:12px}
+.pf h1{font-size:20px;margin:6px 0 2px;text-align:center;letter-spacing:0}
+.pf h2{font-size:15px;margin:16px 0 6px}
+.pf p{max-width:none;margin:0 0 8px}
+.pf table{border-collapse:collapse;width:100%;margin:6px 0 10px}
+.pf th,.pf td{border:1px solid #888;padding:5px 7px;text-align:left;vertical-align:top;font-size:12.5px;color:#111}
+.pf th{background:#eef1f4;font-weight:700;border-bottom:1px solid #888}
+.pf td:first-child{font-weight:400}
+.pf .hd{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:12px;align-items:center;border-bottom:2px solid #0d3f8f;padding-bottom:8px}
+.pf .hd img{width:140px;height:auto}
+.pf .meta{font-size:12px;line-height:1.6}
+.pf .sub{text-align:center;font-size:12px;color:#444}
+.pf .sg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:14px;margin-top:18px;page-break-inside:avoid}
+.pf .sg div{border:1px solid #888;padding:8px 10px;min-height:150px;font-size:12px}
+.pf .sg b{display:block;text-align:center;margin-bottom:4px}
+.pf .blank{height:28px}
+.pf .ft{margin-top:14px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:6px}
+.pf svg{width:100%;height:auto}
+.pf-land .pfsvg svg{max-height:112mm}
+@media print{.pf-land .pfsvg{text-align:center}}
+@media print{.pf-land td{height:auto!important}}
+.opc{border:2px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.opc[aria-current=true]{border-color:var(--ok)}
+.opc h3{margin-bottom:4px}
+.pfc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.pfc[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pfc h3{font-size:16px}
+#printArea{display:none}
+@media print{
+body.printing>*:not(#printArea){display:none!important}
+body.printing #printArea{display:block}
+body.printing{background:#fff}
+#printArea .pf{border:0;padding:0;margin:0}
+.pf-land{page:land}
+@page{size:A4;margin:14mm}
+@page land{size:A4 landscape;margin:9mm}
+}
+@media(max-width:900px){.techwrap{grid-template-columns:minmax(0,1fr)}.cs{grid-template-columns:minmax(0,1fr)}.gantt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fld{grid-template-columns:minmax(0,1fr)}.tfig{height:240px}}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#sec{height:250px}.cols2{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>window.addEventListener('error',e=>{if(String(e.message||'').indexOf('ResizeObserver loop')>-1){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+<div class="wrap brand">
+<a class="logo" href="https://phateco.com" title="Mở trang phateco.com"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADPCAMAAADszndoAAAAkFBMVEXT1OCcsc9dgLB9mcDpgX30wL7voZ2+zODfR0DgRT4fT5MAMH8AL4D+/v4IPYgNQorXFw5Qdaq1xdrv6ezN2ObZIhopV5fdODGOp8hoiLanutT42NbyuLXaKyNDa6TiV1HslJF2k7z1yMbVCwPnd3LwqabqiYXgSkPb4u02YZ7lamQ8ZqHeQjsAK33kYlyCncJJ/PfHAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAAenklEQVR42u2dC3+iuhLAsbbbs3suRCAioKKoVXx//293JwmPQBIIYrs9FH739rDIc/7JZGaSTAxz2L7VZgwiGIAM2wBkANKLzcXOyI8Du9iCux8aiTsA+eotce4vkYcs+YaOduBjdwDyRSxi28skL92yHz37E6gMQEo6ygmOiEOhqiHFjwTKAORzNuzbKBO3pbHlVLzAGYA8n0aEWsAoUXkqkwEI2UI7pWE9smVM8ADkOZUj9jrQ4JmcfXcA0nVzSOXoRoNj4sXJAKSTroqoKK3nbORGqKPm+tFAwmMdDZX/8blIfjCQ8KzAoRS/DpeuSH4sEGzLcPACh13PO5MIVuR5XvkH1IQkHoC0c8kDEUcuZ4iJxH6IK2ERF+PQj+0javYeafM+GoDobz4pxBK71ULneGQ02K44HOcufR2SMx6AaGqrqIKDSRbZvqPtRzh5nKUGyXgAolk9eDFmfnboto5Exse6ekL0ljMAaawe51L1YDTiRyNReOzVVJNHKonxo6sHs1FlNN6Ds63ndL8Half/gZbkhwGx+epBw08jqaYCI8y62rq6a6T294H/aACiVDAeJzZSrm2Fqnq5wnnaQIgYWURMXkmCAYjCNUdWCYfSnw6JbD27VZwQB4IpnavFyB2ASLa4EBgIqS68EcGJ49aR9ESJxELGAETSfGQqhfzXrmlrXdIW17uGMA4iSiS1RK63gEg4AKkIOSqqB4i71szFcEpc0/POhgddX2TijKSVBA75A5CSOvGsonqgBuEQIFL/wQ1fvDyQdZW31aEnQwLnBwOQsnmVl9WXptYBS8XnjviOd+QFqtsEnYj8CCA4M6+I8aThlEMh96qxqxeU+RroGPjvdVCdo6wlQdbLAKTKA3yCkiSd+EUmgBc4k+fm+nmAxAtGSTlQmd0x8IJEYtDxROwBSIVHydhx71TMkrLuwKnniodBbnG8Y7EypW1JeCXdUtnNHE/W+6VDpP9AkpQHcdD4wj1KxSxz/0DnZGZR7vB5Y1zX3Dj/UmczsxdcW1JJdNoR46fYV/Anrja9RIJSc4pUEQvTnkVUG2RxCnJ3dmaUYbtLicQ/HkjOo+ybBdT+tVWdIKQVQUnWs4hilRvpc61NEqNSt5SDZET8Hw7Eznh4WIhW1XjrLuHosa4TVBNFAXAIlwdOQFODq84Pb/2GPxpIkPGoxPe8Jn3OLAHEN9Q6BjJrzPOIuy2OpLAs5wcD8a3Ue7CFcK4VmQ2hSNQQgkyjXpEshBnwmrEa10p+LBCHtdtiZQgqjoaEB6JAvMYHCM00qyRnt+BaJXL8qUCYwYskpo0t9z+KK9OOdxBe0lQDhTbBpYoqa7PuEiIvPxTIMeVxN8UOj9qy71BzKbqLxkBtm55vY6qZcA4NtTC1jJ436FIeDTXEz7yWkArWaRX0KvomswsFIqmP89OAhKnSGStY4dqeRSZN5kr4NTpREQ0xEFdH7iIR7+cBSRsQuXHr16gNoobypoNZv0ENc7/GbM6IjC2kHUMxeu0RqsJ5JAR1runptSsDVY5YZRorjTVK5E9Scod4IuEPA+IzHlHNMAZHySMWhnLJOxnPdU0RJXIsBwx4b8T9UUCowgJV7dYom6OKR8UKYFFCyaAgiVsoELF5i09HaRn9VViFDq8PsFf1nHA4jYf4Om5h+Xcrp+t6AhHnBwEJKY86Z5wG2A3R+JK20u6LdKxK3OTv+9xLGNUpEApLy+htzL0h0h2IGm2s4MHGkoijuY4N/n76kFJcjScy/jFA7hZq7i/1qqeMpFGW8hw4PtiIUXOf7JFrLIJqFZFGGY1+tuh88U8wVra5QUXj14Tk6Rg4HslIo7sJ842FVyVi/xAgtLuPicEl4wwVBXlUsqhoq1sfkqdj4IjiCnMLAOtU1mN1tEVdu95DILjovPazoW1Y1eWRl3Hbagy2w/1SJHTAwx+r+YKyOedXgUQ/AgiLfnMDGazrscabD4tmR2Oy0yhL/hAFWoNIzHfeCYyaq0j/gBj0o4lsfTLtxjoGY2WSnigj4mj0dvOpnNgQRit29VyiWK60ZFXE6GcFiXM7Cjd3mfgafezlWQdeOuXHQlEcNtQr4s/nVcRvrCJG/1oQlFpYhsZQQZcRCXQaECGpUxZV96LgLiR+oObde+gHNuId+mNTFTF6aGKlygfc9f81zspwz2m3iYUfGs9SzL+FzChHkhnlJQjsyI6OnsfP13L5CAFPxOg5kKRwCbHegPOITffwzbbBABh6F0eonA9TkSaTu71dqSJ2z4HEXGH35D3e0jqFcHvTgcjSNfxAnXGZKrSzjbjQclJ1RnC/gfCt870uAF/2pltPJw9KfUyJEd4hI/mZZnFCNK+TF9kvcZqXvNT7Mq5UkbjXQMJSiIiOB000+xbbTSf3FIFFl23iWwWc1YVqgr49AxKVipzRNGoka2aRxw+l0huCpzchim2Id+r9ShUJewwEV/pGQ40JsMTM8skkXbj03qYDzGmn4JzqgHx5s270rkmPq0Pe6pVR1pk7Lg1cN5udPa/dmFbuJfwykHKzbvSsSa9q9tpRI5mnFnKz0GLdIRStsiqWAFZbEb+3QLAkAMJG2iptKG4cfNoH5YV6IVzcNp6Dy7Z5AeTcWyCxVE5x3ez0M6/dHTbp3zY0NFBkth2VNCr1oKlcEaNnGitSjp2WTlB3KgU0ZgGqIGls0sMudfdFrbOMnmksqZzSKbGS3Avn6iU466hN6ruIvfZl5VgZ8yKPMBq9Gq2olBPL7Cc0D45kvNzIS6eyJXXdsvEDqezcSthfOtrB6Ff+PqWBi4+secBC7/tIldVXOZ2NEEu6NW8VyzfsJRC3PoZ+twTfT6V73Dibnf5uSgdHWHbblxuV0Zcs31LzYvQpjtWQdozlsuL01lipe5IsnUYkJskk6ubdbD/d8eqL07XFeJbRqxR+vlaO2MjR0D1JnCLxKlkD2tu8LMp2LVm3o3IQHvcRSNTcqZHl4GdNiVOve9xs0I8V+Uk5fhk+8HrllPIVnTXqIRC3Yb5xafwh9TSaI4T5AjxFEo53S+s5uikmhEbE6NGkdL1u2HT8oedqRQiNPDcTeqGp+u0HK4g8p4E4dd3o0whrzfASVUVXHOq5E66f562GehK2HZ/SmMWr4on0B0hw1RcUIDnrjc0tLaynmdDH1J9FL47P6g+Q87VFH6xrNGfnLSvEwMvX1YH1b9/N5wzHEMNZRo/a9LC1Em9V1p3YK5ZwQfY4dLsmYpG16kaPIou4tZmDH1u/OE8V++KHuGvqwUp80eiPn+61bXOu50dqYhh4/GJHCAaSAha3UyPCGQq9AeJf28aX4uDRZVKTkFt2PVvtPiLDsBzsSgcHkVG+sR1IB6OWzSyjP0bW/Uuf5zpZEvjyEnpkkNwxglFyZAFE+BuxRRDpb2WzY1RqRHDfgNjX8Osfmjh+cP6DGhcCTccz/muXR6PKIvBGf5Jj4b/1aAxY7KPXvChrefCLW2rV/b4BQehvv0GCHWgoYIjvEaYicBtMUkibl7pWPe4dkMj8j6awLTsifQHithsrbX6bqRPVAaVGb/zCu/nfTGJb8Qz7A2Rk/gez2IoBeKM3vSHOf3Edjf4CCf+e1VsXU3bqYiqc3VvETnoDBLnfrtJCBsArhIVxzZj4PgP5fqEDFIfGKEDXuGEpjV4CGaFv11/mZyNdlD1n5x4D8dF3i3U6bhwHcQBY4uuoyTPsHxDne/mFGGoFWSaMLQJ+RD8PSFd7CDtOGDo6/UyJ4ZANN8zydMESh0KSkKCno4hENwLBjmqTZskTT8f1NzO1blK6SxI6Ght0pLrNZ+GG1W1pP5Pt14jaGeenIrK+pLKHywPH26GtuX2F+6GXRiBSPyS+1sWOg2qv/lk461wazCrcI5EPWa9u/MDA+9XS2ODTw+aTAuUIH9Zpl72KdIE8ohX/FKemXVNnRSouUjkcSNUVBDRI5Z0bgZylQLKeFGFLLyt3ekbV00uDkG3hV5mrEEoeWZlIobFZsfRGlZMCZZYlxPcxWdJ5CCSVXCnJTHaqtCOYRNPTyAhp0I/NQCIFkJoqQse43qv52JTZn/TSndsNS8tBVrjmCpICaTqpCoQsqiZdtZYcKvtzzpHrP6+ciiR+hmcTlRWQdStI44DsRiB2WyDZ47nlzp4AxJWu9Xf+EiB3ZCk7+RC6RpU5ikgtE3E+6QsiNYSQ8uCrjavfCCR4BAgbpZw8EYhCjPjzgSTypehl1VS6sG0ZSbXyOTDkgtYQ8MZdEIXbCCR+DEgpQ/ETgASyJ/LC0AQybgvEQPVC5obd+VbjrYV1EuHrsRmQiuMH5khRQUpA/EeBcOruCUA8OZBzWyB+SyCyZVEVr3C39IppUl0q1GkcMcaHThwZkLEOkGIJhu5AHOkDS8XzU4A4TUIuSuzYQnpCqRBJjtfzCGPse+oRfHxwUTouy9cCkueC6A4kkD+Q01mfAsRAzY2lctE7NREhvHYl8fea3Cn5a3CyeQRIlrurOxBPBST6TCAJaj73rFmVanPr41HtYGyXAyIf26sNhPncnYE4iudxOksTyL0NkKi5fqRVtBmdTJW3n0TFwXxMZbFHi0DO7YAojQhl/vpn1BCdW6YFwm7Bg2xG21mRDfND9IEc5UCO7YB4aiDRpwHBGg1IWrLCdjzazj4cSaxeLSCyZg0/AQhWfm8xPP+JQP4NdEt9Jh+vZQVpOSXL54C86wJJI2jCuoijJwCpcXvyT+sCRBpcxFbd+PSSxvLrTn1CFQk4IyvRBRLCEOKRLa/+dkcglcT00iz1RbRXKUSWKDwUF9P0YbEjfnOVFYQL4XIP95pP7VRFogKIYp66BEjCpVutmnh2baP+0gQEV2BWsqInqZWl1R/iixabPEsDVqhkdLQD+8ySBKRilVUQemr0EtB+KtSxinBGVqANBEuLO0MqAvHy/r3QiZqA3Ms5owL/X0neuyRMN8lysuMw3xIZkLBhMnKxmvYx7ftLaE6BtDCcpadmOTZwLIuGtcnmy1u9YVsgvmxVxHZGobBM3LmSeBDX5ReWqSRc69PIZSOqoUqm5buVJm7Esk/4E5Yy2SBkaS8DrY50I2U2IDWQUBOI0MmozhiMBfEhmc5SvltF4BIgd+wY+UYTlUikLOQid5QaC/SCW/9OrXRWLPHTnw7E0otoy/I7u+VGvto+jtoCEcwTVbvgCP5aIm39JUstyKKx+IE2PTD/jsrCpqoDmDZKQZ3OegBI2egNZZaG1C5y5MpNpgMjnfs1t+mqnIt3/Ua9M5AECbq3Sj15Yg1JP1pcs9mryQVrNS7MicW3CtrODqnJSlpj9soM3E5Aqos2+GKr4j8diNCFry7QkjbJMJsHaejnx7wXQJR5e2WOIfGoYiR9bCcg1YtxaXi++GlPASLGsZQJUkZ6dcmvdY41mxC/BZBs9JE4qqAbkAQJbbq4EKb7bCDv+kaRr1f08aNmVl5ZUU3ud+3gIvu8LkBGsvX84srBUb0f0h6IU9uDU9YoVyQpg7U5fdKvbO2FRGYbIPI4GnI7AqmuHheIQi+Xyc5ARl2BjBumpbUDEsg11qP9IbbZDYiLZJUBI3WspTMQXwpEmaHp/i/SMZ/EGuLpLycnC2A8CCTsCEQQL5bY/iWd9RQgWL88a7YhjrYdrTR6a9ag0u5TP5odgVQ1lte4DOZTgCSiufjepONrhyYLwUqkmceRi5s4TwDiSAPs+kAEjWXLPNOSDJqAYK3OPBFIoFzK09KJHnsP+iGFxqpbx9DXHCgX1I6q0gAihMbGiqV7R12AlEMnvjykrkr+LvEhj83eiqrtr7Gx4q5Aikr5Uh8+qgESVAXvsz49R13c2gNB1T4sWRmSlehA0p8pH+YjDt7X7BDhRvUm3YAgLub5uMoSA3dSiLzOag0ERB1zG1udJbSaezCCqyFnJyotWR9W0iYjqfj0dkDKE0REIOgc5ZuoXfN3dXRJciJ4AEioETIUZRJYMqcorXKl+c2JRAHqtelcHAu3BFKd2YbGdb3mXu243byGBPpA7A5ARnURpFLj4PBTpdLPkMwlKq+Z5EsnG93bNemCwmxZQ0rLMrUFkpcGTx9IrrOeBEQajCArhEB+Vxf7dBZPemdpEwnTD0dwakLTXCP1IG3dJt1pC4TLHWjHlWm4jwJx9NueQu88R2VJ59Clg3/yEWipEpO+JlIPVtM3es/qClIGErazGR4FErQBYj8O5GiXt1g9Og8hPoV4+h1n+bgsVBPi07KxnJoK0ggEfwIQrw2QTGd1NXvB8PWUVaQi4vTWytGpqHFIslZPiLQ+/QUgRhtrOVc8XR1DlBlAd52xvcFDg9+R1vB3ThXibwEkbgfk5SmhE87T9jRGv3u6A+Uf6E8/K32QvwTEawcEPRuIo1NFnFbh7zaB3rCIu7vfAgjWnbVX1lnPA6KhtPLCa7dp7vSiJoUPIh1f8fVA7q0iYLlsmsbutgDSLOb8S1yvxRxDv82kEJVP3wVIIAZHNICc205LQk8HIgYOlfardjOi2YBwYxvw9wAi+UKIgJ3TLTorBlQ0A0EtgLjHxnnqgdmGCNIdIBfUtuifCiSWA5EMmvZq0wOp/OYuQEz3XN+ScS+lQwRZmjwMVb/U3wNybuiRGCuAPRcIW3FeR2fRLH2oqT7pjugtWnTnmwCRjB0sf4ws6u18ApBs6WidJiGw6k+1PKPdDISaJUa/GoivkHfRyaCQzdOB0PxlCGllXHI81akIaasranigpvGmRn2+vSYglbP/1OcLxJLEf8LEKk88w2NAqocrQBpT/J1l6xQLYUL272MoLMVuIfmptvaMEC/jUROkLwEZCTMsr7VAxDSX9Rk1scw4rS5ha4vXkSyrjvhuo1ZmryVbK5euz20J6SWjUL66uniqJDujhoVVs35ZCYgTVQLWdlTXQ+wLp/PN80j8NZE8wY7ujXeNyFwF8d3Kqs5u2qJAvvDwsVLsz3esXA+3cmrkJ2brOYX1FvKQSJnM9L3bZ7Z+l+2HtSLGYWyzJb9gfU/HfSTVTEOMfgDyVVvegHjuAMT8NkuyoaZe9wGI+ZUrsjWHhAcg5hcuyIaaQ8IDEPNLliyzkB6PAchXbGnSTVQTMVECmS82+d7bp62zNV8s0r1N/rxi77HNXSzm6t+q986fVlwGny5+8Cb71X0Tbz/Xe/nC4NWIsZSBuKfpZDp7y/fWsLeif+nOL9NdXQ6HwyU7cqG/zS/k4IHsuqvZwlz9PpAjl81q9grH1rND5UN3y8lkRr5gc4GnHMiHvpG9FewtZuTSFfz6MSN3PcAjfs3+gWM3BnEx+32At16Q0y6HywnufyJPgXsud7DzOlu55O+Ok+psMtmXJHmAp93IW+2zy8zXJXzwBzn5Ql/jQP/CefTKD9hb7uk307eCZ7gr+JGcy/YO82fwqADZTabT6WTmsr3JZAIymG1f2Y+z7d504dO2cJwSmcMZRBZzOLDdTrbwXe5y+2HSM+DIfLedwc+X7ar8zH32FHI32LvAayzp3gG+nN5rspyba7glu+2eHZtQIq/bKdn52LKnzMz99kIum5KbgshO9LzT9lY88J8JiPONe4MLfYMdf9kvemg6NxeTyYb+MDfn7K1+AaUp3ftgAiCvNTdv9IoDgUT3VgoefzJ9pRWDLAOZTQ6bNX3ucnJZQKE7kZffZz+uyfus9rvllDCDV59NLwTIcnrb72ZT+AT4/cPckzNO+537NpkuzM0SDlWeMlvQp4AQdpsbke+a7K3I3gcU2P2KyGg9me32cK8F2zst2SevphdSHuav+xUcfl0DrgORyfJjMSOUT7SUnGhRSesDHN5nxYpWssnktlmRk7PLyA1mbx9LuPNiMqVAoEhAydm/zchjoXzu4bwbEwDZiIhWm9cpnAwF87TZEYLq+qHVfghA5jNSGg5QExa0FN7Ip1aBrGkRJwpnv70tly4BQk7+RaRPgcC2ZKX5AqVwTWsc/xTy2XC3PXwmSAIueQX5XdIfQBIuKdM3cmF6Bdtb0dJozma37Y47zIDMSHlfk/c6TUhx4WvIHG7+wQPZk1eiIk8vo3twwm174oHQJ75O/iHPplT+YVJgepCKiHwvCGtDPmMhke97ykO7C6sKZE3eagfShfdhsqwCgX9tJlTsp+3rjFTvOa0DGw7IPAXyCqJYbXflR77RLz7A4RtVZiuQAvk/HAPxUEnAv1ccyXWqRf+henL2mmqH9AQCJH0FIqPThIimBATe5rRdc5p5e6AfMXezy94Ymh08lgNyYLiIEAjPPdHAs0wcG1LH4Yc1K71uTqqSfCvlEZoPACHKBDTn2zz9VngrQ1ZD4At/0fL/sYImIxU//ZAUiJsC2UyXv4SSs6CVmzxlRfXKCmR3oNTIv0tAzDKQA7368JH+wAFhxXVOZHSarECOO74NAXVUUignWhA2b9llBAsorwV9KQ4IFb672aQY3LcNV0PgUy8G3MQgjwWzZSOx0dKVLoQkadpAQBctF8W3KoHQv+5yujmRksOK5y5tpnkg5mF6mM7MKpDlPBNUBuSSArkxlQUPOJF3+FjA5rK3mc/oOevtaT5l0i0BgeppGgzI7jIrAwEZT/niu8oaYA4IadR/pSeXgKTCL/ZO5KU2JtWNzNi9pdaWKeQ3s1haTU9/5eSKHwL2Ai0B9UAM+hcES+s4lJDpZXWYLj9MAQio58lrCyAr2qi//iaSJdfC64B4YG+1AoNjTkv3LmuhFEC2r7vt/JUHcqImkOHWAQGpLumXNgEh1ucUSg45mBbfeb5XjSey3KW2aT4KxD1MaJOrA2QN5iZVKwAELF1aSKpAwACbblrWEHIzIjHAQGxSCoSY4FNqNx1AaV+2+zogu4/tes0B2cG1S3dRtGVSIJTITgcIsXFvKYdUNcPetEIEe1nz0SpHvxA6OU2W1AxtBkK0AhUuAFntVktiKFWBZKZRqxoCbtfepfJebDZENQOa3e5C3QVqzNyYTasEYoBpWgCB13sFhIvtvh4IgCNtY6PK2pGXol/ggkJh3wIFebqcl5evztSVYz4OxDVoebpptSGHyex2IF/EGvX9JPNDeCCn7UkOZD53VW3InDd2i70DESOYaIfbbPK7Dgjcbrab5EDW8DsYuqvCHWJA5nMeCPn0NfHz3qqN+nyeAiF7RaNuui5xiohGTvf25bm8qbpqGX+qmL3TD/Lhl2Yri/isVFHBv1kJWyiA3EQg03lq7OZAflesLE7ehZW1pXqMPpX+wpu9nJUFp71ObgWQHRgeRHUWdha1sojZO8+ALMzfxHC8AflNAYR++noLVsaM7ZXN3iW1KsFQns7olxdfatB13cj/fNPsAoRKdk/8KLUfsqbFlJiM09tuR8yh9kA2RPg7ikLuhyiBgC23261YwyT4IVS+RNqb6YwHsqOu9kH0Qzj3hX4YMfHm0xzIP6RN+cX8kH1aUQsg9DNOk1VewlZFb1RaPSJsdgLCxE0cMOapU//5shWA7MjbMpf6lEtD5ocUQNy5q/bUd3Cb3/SqvUplZX4IJecyP4gDwhztD+qpE8FcpgWQV2p48NZe6qlP5zRKQGpd6gSSH9jr7VlgJfPPD2zvwKks9tVEyzLFd8iCNY6XrqzbvnoIbQg0C4sPUuizWNaNuH+HHWxuBuQABZS83p7Ki/w1qPihxrxJgKSvueP8dRLLes0iWIs8lrXIYlk5kOUJHnz6SCX/CvJIW1cqxxIQPpa1ShvCokaeFqcpZ13QI0Qz08s+aCzrxG6woq9Hjl1os8giWFksa8cEkMmDiohGXA+LPfMXSALydKFjOzE7A/lF7UsSDtlNqLlNozV0m+fR3gmLu7IqCsHZjTtJK/4Hi/bCW023lRrCA9nTpzCbjGwXlxAkjzukYVYGZEtfhkR7t0Ty++0yC9qwZ7PDebSX3IBEe4k+eptwwdfDJIvVFtHe9OTisgX79I/809csnD3JWiey95YLYDJPP2NppFew0pGOcLTaGlcqs3cPbd9swZwp2PtVdAC4XH/IakG7R0hZ3Rxmb+6BXOKSA7Q/hO6n0e592i+xnu74/pDpNOsPmbKOhAWx72l/yCXrWEj7Q6Dz5YN2cSwul/lmdqBhzRktDPRw3h8yndKODfbEG9cfMv9NOnl2sxPfHzJlbs0+u4zegHX9nPJj9K3W2d5yXeoPMXfw42WTCYvs5WsYe75pPgUIi9ywl5YFZx7f1if5U97m+fPm3XoMa953I/Tn5U8rLiv2uE+X7XE32fB9h06U4kD3xz/jy/rUL+ued5y/2xmOuEtB/iogu1vPx5UUtaObXhlGnTxhoyPj2SwGv6uaH4B0rxwBSrMI2U73uw1Aum34nlWOs58844YDkC40xtnckuMYP+meA5BHYfiB1zTDZwDyRW04wICqQebYIS8I8VNvPgBphwImWxEW1yuwiOInwxiAtNvOlARFAfPZ8Oc8ZACivwVB7I+cdE3dz9oGIN9sG4AMQIZtADIAGbYByABk2AYgA5BhG4D88O3/wUv76TP1Ga4AAAAASUVORK5CYII=" alt="PHATECO, về trang phateco.com" width="400" height="208"></a>
+<div>
+<h1>PHATECO Cladding &amp; HTHA Demonstration</h1>
+<p class="lead">Từ thu thập dữ liệu, thống nhất với khách, bản vẽ mẫu đến chọn kỹ thuật UT cho mối hàn có clad và tổn thương do hydro. Phần lớn phản xạ tự chế tạo được; khuyết tật thật (nứt thật, bong tách hoặc HTHA thật) phải mua hoặc lấy từ thiết bị đã thay.</p>
+</div>
+</div>
+</header>
+<nav class="tabs" aria-label="Các phần chính" id="tabs">
+<a href="#huong-dan">Hướng dẫn</a>
+<span class="tg">Tìm hiểu</span><a href="#tong-quan">Cladding và khối mẫu</a><a href="#chon-kt">Chọn kỹ thuật</a><a href="#moi-han">Mối hàn có clad</a><a href="#ky-thuat">TOFD · PAUT · TFM</a><a href="#aubt">AUBT và phổ</a>
+<span class="tg">Triển khai</span><a href="#de-xuat">Đề xuất</a><a href="#chuan-bi">Check sheet và thống nhất</a><a href="#ban-ve">Bản vẽ nháp</a><a href="#lo-trinh">Lộ trình</a><a href="#in-an">In biểu mẫu</a>
+<span class="tg">Tham khảo</span><a href="#nguyen-ly">Nguyên lý và lịch sử</a><a href="#gioi-thieu">Giới thiệu</a>
+</nav>
+<div data-view="tong-quan">
+<nav class="scroll sub" aria-label="Mục lục phần kiến thức">
+<a href="#demo">Khối mẫu demo</a><a href="#loai">Các loại cladding</a><a href="#hu-hong">Hư hỏng và phát hiện</a><a href="#yeu-cau">Yêu cầu đối với mẫu</a><a href="#tu-lam">Tự làm hay phải mua</a><a href="#quy-trinh">Quy trình</a><a href="#khong-mau">Khi không có mẫu</a>
+</nav>
+
+<section class="band" id="demo" style="padding-top:20px">
+<div class="wrap">
+<h2>Khối mẫu CLD-01: thép nền 40 mm + clad 3 mm</h2>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Mặt quét"><button id="sOD" aria-pressed="true">Quét từ ngoài (OD)</button><button id="sID" aria-pressed="false">Quét từ mặt clad (ID)</button></div>
+<div class="seg" role="group" aria-label="Loại clad"><button id="cOV" aria-pressed="true">Hàn đắp</button><button id="cRB" aria-pressed="false">Cán liên kết</button></div>
+<div class="seg" role="group" aria-label="Đầu dò"><button id="pDu" aria-pressed="true">0° kép (dual)</button><button id="pSi" aria-pressed="false">0° đơn</button></div>
+<div class="slider"><label for="px">Vị trí đầu dò</label><input id="px" type="range" min="0" max="320" step="1" value="180"><span class="pos" id="pxv">180 mm</span></div>
+</div>
+<div class="drawing fig" id="sec"><svg id="secsvg" role="img" aria-label="Mặt cắt khối mẫu clad và vị trí đầu dò"></svg></div>
+<p class="note" style="margin-top:6px">Chiều dày được phóng đại khoảng 2 lần so với chiều dài. Bấm vào mã phản xạ (chữ đỏ) để xem chi tiết. Dữ liệu và tín hiệu là giả định để minh hoạ.</p>
+
+<div class="grid2">
+<div class="scr">
+<h3 id="asTitle">A-scan mô phỏng</h3>
+<div class="fig" id="asc"><svg id="ascsvg" role="img" aria-label="Tín hiệu A-scan mô phỏng"></svg></div>
+<ul class="echo" id="echo"></ul>
+<div class="verdict" id="verdict"></div>
+</div>
+<div class="card" id="detail" aria-live="polite"></div>
+</div>
+
+<div class="spec">
+<div><small>Thép nền (giả định)</small><strong>SA-516 Gr.70</strong></div>
+<div><small>Lớp clad</small><strong>309L + 316L, 3 mm</strong></div>
+<div><small>Kích thước</small><strong>320 × 150 × 43 mm</strong></div>
+<div><small>Nhiệt luyện</small><strong>PWHT như bồn</strong></div>
+<div><small>Phản xạ</small><strong id="nref"></strong></div>
+</div>
+<div class="rlist" id="rlist" aria-label="Danh sách phản xạ"></div>
+</div>
+</section>
+
+<section class="band alt" id="loai">
+<div class="wrap">
+<h2>Cladding để chống ăn mòn, còn thép nền chịu lực</h2>
+<p>Cladding là lớp kim loại chống ăn mòn (thép không gỉ, hợp kim niken, 12Cr, titan…) gắn lên thép cacbon hoặc Cr-Mo. Thép nền chịu áp suất và nhiệt độ, lớp clad chịu môi chất. Cách này rẻ hơn nhiều so với làm cả thân bằng hợp kim. Khi thiết kế không tính chiều dày clad vào sức bền, toàn bộ tải do thép nền gánh. Đây là cơ sở cho lập luận "kiểm tra thép nền là chính". Tuy nhiên, hỏng clad là bước đầu tiên dẫn đến hỏng thép nền.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Loại</th><th>Liên kết và tiêu chuẩn</th><th>Clad thường gặp</th><th>Ứng dụng điển hình</th><th>Đặc điểm khi UT</th></tr></thead>
+<tbody id="tLoai"></tbody></table></div>
+<p class="note" style="margin-top:10px">Vật liệu clad hay gặp trong lọc dầu: 410S/405 (12Cr) ở tháp chưng cất dầu thô và chân không; 304L/316L/317L; 321/347 ở cụm xử lý bằng hydro; Monel 400 ở đỉnh tháp dầu thô; Alloy 625/825 nơi có clorua hoặc amoni clorua.</p>
+</div>
+</section>
+
+<section class="band" id="hu-hong">
+<div class="wrap">
+<h2>Phần lớn hư hỏng bắt đầu ở clad hoặc mặt phân cách, nơi UT từ ngoài yếu nhất</h2>
+<div class="filter">
+<input id="q" type="search" placeholder="Lọc theo cơ chế, thiết bị, phương pháp…" aria-label="Lọc bảng cơ chế hư hỏng">
+<div class="seg" role="group" aria-label="Lọc theo khả năng phát hiện từ ngoài"><button data-f="all" aria-pressed="true">Tất cả</button><button data-f="ok" aria-pressed="false">Từ ngoài: có</button><button data-f="warn" aria-pressed="false">Có điều kiện</button><button data-f="no" aria-pressed="false">Không</button></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cơ chế hư hỏng</th><th>Vị trí, thiết bị</th><th>Phương án phát hiện</th><th>UT từ ngoài (OD)</th></tr></thead>
+<tbody id="tHH"></tbody></table></div>
+<p class="note" id="hhEmpty" hidden>Không có dòng nào khớp bộ lọc.</p>
+</div>
+</section>
+
+<section class="band alt" id="yeu-cau">
+<div class="wrap">
+<h2>Mẫu phải giống bồn ở những điểm làm thay đổi tín hiệu âm</h2>
+<p>Theo ASME Section V Article 4, khi vật kiểm có clad và clad ảnh hưởng đến việc kiểm tra, khối chuẩn phải có clad với chiều dày bằng chiều dày clad danh nghĩa ±3 mm, và rãnh khía phía clad phải sâu thêm đúng bằng chiều dày clad. Danh sách dưới đây là yêu cầu tối thiểu đề xuất. Cần đối chiếu với đúng phiên bản ASME và quy trình kỹ thuật của khách hàng.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hạng mục</th><th>Yêu cầu</th><th>Ghi chú thực hành</th></tr></thead>
+<tbody id="tYC"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="tu-lam">
+<div class="wrap">
+<h2>Phần lớn phản xạ tự làm được; khuyết tật thật thì phải mua</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hạng mục</th><th>Khả năng</th><th>Cách làm hoặc nguồn</th><th>Lưu ý</th></tr></thead>
+<tbody id="tTL"></tbody></table></div>
+<p class="note" style="margin-top:10px">Nhà sản xuất mẫu khuyết tật thật đã có kinh nghiệm: Sonaspection (Anh), FlawTech (Mỹ), TWI (Anh). Ngành lọc dầu đã có tiền lệ: khối thử Cr-Mo dày 457 mm có clad do MPC/PVRC đặt chế tạo, Chevron và WesDyne kiểm tra.</p>
+</div>
+</section>
+
+<section class="band alt" id="quy-trinh">
+<div class="wrap">
+<h2>Ba giai đoạn: chế tạo, kiểm tra lại, sử dụng</h2>
+<p class="note">Đánh dấu từng bước khi hoàn thành; trạng thái được lưu trên trình duyệt này.</p>
+<div class="cols3" id="phases"></div>
+<button class="btn" id="resetSteps" type="button">Bỏ đánh dấu tất cả</button>
+</div>
+</section>
+
+<section class="band" id="khong-mau">
+<div class="wrap">
+<h2>Không có mẫu: vẫn kiểm tra được thép nền, nhưng phải ghi rõ giới hạn</h2>
+<p>Có thể hiệu chuẩn trên khối chuẩn thép cacbon thông thường, kèm hiệu chỉnh tổn hao truyền âm (transfer correction) đo trên chính bồn. Khi đó, báo cáo phải nêu rõ những gì chưa được xác nhận.</p>
+<div class="cols2">
+<div class="card"><h3><span class="tag t-ok">Phát hiện được</span></h3><ul class="bul" id="lOK"></ul></div>
+<div class="card"><h3><span class="tag t-no">Không tin cậy hoặc không phát hiện được</span></h3><ul class="bul" id="lNO"></ul></div>
+</div>
+<h3 style="margin-top:22px">Phương án bổ sung</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Phương án</th><th>Bù cho điểm yếu nào</th><th>Điều kiện</th></tr></thead>
+<tbody id="tBS"></tbody></table></div>
+</div>
+</section>
+
+
+
+</div>
+
+<div data-view="chuan-bi" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Check sheet thu thập dữ liệu thiết bị</h2>
+<p>Điền trước khi thiết kế mẫu. Các ô viền cam là còn thiếu. Chiều dày, chiều dày clad, đường kính và phương pháp clad được dùng để tự sinh bản vẽ nháp.</p>
+<div class="tools">
+<button class="btn" id="csSample" type="button">Điền dữ liệu mẫu</button>
+<button class="btn ghost" id="csClear" type="button">Xoá hết</button>
+<button class="btn ghost" id="csCopy" type="button">Sao chép dạng văn bản</button>
+<span class="msg" id="csMsg" role="status"></span>
+</div>
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><span class="pos" id="csPct"></span><div class="bar" style="flex:1"><i id="csBar"></i></div></div>
+<p class="note" id="csNote"></p>
+<div class="cs" id="cs"></div>
+</div>
+</section>
+<section class="band alt">
+<div class="wrap">
+<h2>Những điều cần thống nhất với khách hàng</h2>
+<p>Chốt từng mục bằng văn bản trước khi chế tạo mẫu. Mục nào chưa thống nhất là một rủi ro về chi phí hoặc trách nhiệm.</p>
+<div class="tools">
+<button class="btn ghost" id="agCopy" type="button">Sao chép danh sách</button>
+<span class="msg" id="agMsg" role="status"></span>
+</div>
+<div class="kv" id="agSum"></div>
+<div class="scroll" style="margin-top:12px"><table class="stack ag">
+<thead><tr><th>Nội dung cần thống nhất</th><th>Câu hỏi gợi ý</th><th>Trạng thái</th><th>Ghi chú, kết quả</th></tr></thead>
+<tbody id="agBody"></tbody></table></div>
+</div>
+</section>
+</div>
+
+<div data-view="ban-ve" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Bản vẽ nháp khối mẫu, sinh tự động từ check sheet</h2>
+<p id="dwInfo"></p>
+<div class="tools">
+<a class="btn" href="#chuan-bi" style="display:inline-flex;align-items:center;text-decoration:none">Sửa thông số ở check sheet</a>
+<button class="btn ghost" id="dwCsv" type="button">Sao chép bảng phản xạ (CSV)</button>
+<span class="msg" id="dwMsg" role="status"></span>
+</div>
+<div class="scroll"><div class="sheet" id="sheet"></div></div>
+<p class="note" style="margin-top:8px">Bản vẽ nháp để trao đổi với khách. Kích thước phản xạ tính theo quy tắc ASME V Article 4 dạng đơn giản hoá; Level III cần kiểm tra lại theo đúng phiên bản trước khi phát hành.</p>
+</div>
+</section>
+</div>
+
+<div data-view="lo-trinh" hidden>
+<section class="band">
+<div class="wrap">
+<h2 id="wfTitle">Lộ trình từ yêu cầu của khách đến báo cáo</h2>
+<p>Mỗi bước có người phụ trách, hồ sơ đầu ra và điều kiện để sang bước sau. Thời lượng là giả định (ngày làm việc); thanh ngang thể hiện các bước làm song song.</p>
+<div class="tools"><button class="btn ghost" id="wfReset" type="button">Bỏ đánh dấu</button></div>
+<div class="gantt" id="wf"></div>
+</div>
+</section>
+</div>
+
+<div data-view="moi-han" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Mối hàn có clad: đầu dò góc 45°, 60° và 70°</h2>
+<p>Mối hàn vát chữ V một phía (vát 30°) trên thép nền 40 mm, lớp clad 3 mm đắp phục hồi phủ qua chân mối hàn ở mặt trong. Đầu dò đặt ở mặt ngoài, bên trái mối hàn, chùm tia đi sang phải. Chọn góc, chọn khuyết tật rồi kéo đầu dò hoặc bấm nút đặt vị trí.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Góc đầu dò" id="wAng"><button data-v="45" aria-pressed="false">45°</button><button data-v="60" aria-pressed="true">60°</button><button data-v="70" aria-pressed="false">70°</button></div>
+<div class="seg wr" role="group" aria-label="Khuyết tật" id="wFl"></div>
+</div>
+<div class="ctrl">
+<div class="slider"><label for="wX">Khoảng cách điểm ra tia đến tâm mối hàn</label><input id="wX" type="range" min="-240" max="-3" step="0.5" value="-60"><span class="pos" id="wXv"></span></div>
+<button class="btn ghost" id="wL1" type="button" style="margin:0">Đặt để chân 1 chạm khuyết tật</button>
+<button class="btn ghost" id="wL2" type="button" style="margin:0">Đặt để chân 2 chạm khuyết tật</button>
+</div>
+<div class="scroll"><div class="wwrap"><div class="wfig" id="wFig"><svg id="wSvg" role="img" aria-label="Mặt cắt mối hàn có clad và đường đi chùm tia"></svg></div></div></div>
+<div class="grid2">
+<div class="scr"><h3 id="wAsT">A-scan mô phỏng</h3><div class="fig" id="wAsc" style="height:250px"><svg id="wAs" role="img" aria-label="A-scan đầu dò góc trên mối hàn có clad"></svg></div><ul class="echo" id="wEcho"></ul></div>
+<div class="card"><div id="wRes" aria-live="polite"></div><div id="wNote" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"></div></div>
+</div>
+<h3 style="margin-top:24px">Biên độ tốt nhất theo góc, khi quét toàn bộ dải vị trí</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Khuyết tật</th><th>45° (chân 1 / chân 2)</th><th>60° (chân 1 / chân 2)</th><th>70° (chân 1 / chân 2)</th><th>Nên dùng</th></tr></thead><tbody id="wTab"></tbody></table></div>
+<p class="note" style="margin-top:8px">Mô hình hình học đơn giản: biên độ phụ thuộc góc tới so với pháp tuyến mặt khuyết tật, độ phủ chùm tia và hệ số giảm khi phản xạ qua mặt clad. Dùng để so sánh xu hướng, không thay cho mô phỏng (CIVA) hay thử trên mẫu.</p>
+<div class="cols2" id="wTips"></div>
+</div>
+</section>
+</div>
+
+<div data-view="ky-thuat" hidden>
+<section class="band">
+<div class="wrap">
+<h2>TOFD, PAUT và TFM trước ba dạng tổn thương do hydro</h2>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Kỹ thuật" id="tkTech"><button data-v="tofd" aria-pressed="true">TOFD</button><button data-v="paut" aria-pressed="false">PAUT</button><button data-v="tfm" aria-pressed="false">TFM</button></div>
+<div class="seg" role="group" aria-label="Dạng tổn thương" id="tkSc"><button data-v="htha" aria-pressed="true">HTHA sát mặt trong</button><button data-v="hic" aria-pressed="false">HIC bậc thang</button><button data-v="dis" aria-pressed="false">Bong tách clad</button></div>
+<div class="seg" role="group" aria-label="Chế độ" id="tkMode"></div>
+<div class="slider"><label for="tkX">Vị trí đầu dò</label><input id="tkX" type="range" min="0" max="120" step="1" value="70"><span class="pos" id="tkXv"></span></div>
+</div>
+<div class="techwrap">
+<div><div class="tfig"><canvas id="tkL"></canvas></div><p class="cap" id="tkLc"></p></div>
+<div><div class="tfig"><canvas id="tkR"></canvas></div><p class="cap" id="tkRc"></p></div>
+</div>
+<div class="cols2" id="tkInfo"></div>
+<h3 style="margin-top:24px">So sánh định tính</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kỹ thuật</th><th>HTHA (giai đoạn vi nứt)</th><th>HIC, nứt bậc thang</th><th>Bong tách clad</th><th>Định cỡ</th><th>Cần mẫu gì</th></tr></thead>
+<tbody id="tkCmp"></tbody></table></div>
+<p class="note" style="margin-top:8px">Hình ảnh là mô phỏng đơn giản hoá (mô hình điểm phản xạ, thép nền 40 mm + clad 3 mm, chiều dày phóng đại) để thấy khác biệt giữa các kỹ thuật, không phải dữ liệu đo. Đánh giá trong bảng là định tính.</p>
+</div>
+</section>
+</div>
+
+<div data-view="aubt" hidden>
+<section class="band">
+<div class="wrap">
+<h2>AUBT và phân tích phổ: tìm dấu vết thay đổi cấu trúc do hydro</h2>
+<p>HTHA xảy ra khi thép làm việc trong hydro ở nhiệt độ trên khoảng 200 °C. Hydro phản ứng với cacbua tạo khí metan ở biên hạt, gây khử cacbon và vi nứt. Các kỹ thuật dưới đây không "nhìn" thấy từng vết nứt mà đo sự thay đổi tán xạ, vận tốc và suy giảm theo tần số.</p>
+<div class="ctrl">
+<div class="slider"><label for="auL">Mức tổn thương</label><input id="auL" type="range" min="0" max="3" step="1" value="2"><span class="pos" id="auLv"></span></div>
+<div class="slider"><label for="auD">Chiều sâu vùng tổn thương</label><input id="auD" type="range" min="2" max="30" step="1" value="12"><span class="pos" id="auDv"></span></div>
+<div class="seg" role="group" aria-label="Tần số đầu dò" id="auF"><button data-v="5" aria-pressed="true">5 MHz</button><button data-v="10" aria-pressed="false">10 MHz</button><button data-v="15" aria-pressed="false">15 MHz</button><button data-v="20" aria-pressed="false">20 MHz</button></div>
+</div>
+<div class="kv" id="auKv"></div>
+<div class="cols2">
+<div class="card"><h3>Tán xạ ngược theo chiều sâu (lấy trung bình không gian)</h3><div class="fig chart" id="auB"><svg id="auBs" role="img" aria-label="Biên độ tán xạ ngược theo chiều sâu"></svg></div><p class="cap">Đường xám: vùng tham chiếu không tổn thương. Đường đỏ: vùng khảo sát. HTHA cho tán xạ tăng dần về phía mặt trong; hạt thô hoặc tạp chất phân bố đều hơn.</p></div>
+<div class="card"><h3>Phổ echo đáy và suy giảm theo tần số</h3>
+<div class="seg" role="group" aria-label="Nguyên nhân suy giảm" id="auSrc" style="margin:6px 0"><button data-v="htha" aria-pressed="true">HTHA</button><button data-v="cpl" aria-pressed="false">Tiếp âm kém</button><button data-v="grain" aria-pressed="false">Hạt thô</button></div>
+<div class="fig chart" id="auS"><svg id="auSs" role="img" aria-label="Phổ tần số của echo đáy"></svg></div><p class="cap" id="auSc"></p></div>
+</div>
+<h3 style="margin-top:24px" id="auFqT">So sánh tần số 5, 10, 15 và 20 MHz</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tần số</th><th>Bước sóng dọc / ngang</th><th>Tán xạ vùng tổn thương so với vùng sạch</th><th>Suy giảm hai chiều qua thành (giả định)</th><th>Biên độ còn lại tại vùng sát clad</th><th>Phù hợp cho</th></tr></thead><tbody id="auFq"></tbody></table></div>
+<p class="note" style="margin-top:8px">Bước sóng tính với vận tốc 5 920 m/s (sóng dọc) và 3 240 m/s (sóng ngang). Suy giảm của thép và mức tán xạ là giả định để minh hoạ xu hướng; giá trị thật phụ thuộc cỡ hạt, nhiệt luyện và đầu dò.</p>
+<div class="cols2" id="auInfo"></div>
+</div>
+</section>
+</div>
+
+<div data-view="chon-kt" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Chọn kỹ thuật theo mục tiêu, mặt tiếp cận và giai đoạn</h2>
+<p>Chọn điều kiện thực tế; danh sách đề xuất được xếp hạng theo điểm phù hợp. Điểm là đánh giá định tính của ứng dụng để gợi ý, không thay cho quyết định của Level III và yêu cầu của khách hàng.</p>
+<div class="selg" id="selG"></div>
+<div class="grid2">
+<div class="card"><h3>Kỹ thuật đề xuất</h3><ol class="rank" id="selOut"></ol></div>
+<div class="card"><h3>Đi kèm và lưu ý</h3><div id="selSup"></div></div>
+</div>
+<h3 style="margin-top:24px">Bảng tổng hợp: mục tiêu nào dùng kỹ thuật nào</h3>
+<p class="note">Điểm 0–5 cho trường hợp chuẩn (tiếp cận được cả hai mặt, nhiệt độ thường, dày 25–75 mm). Ô đậm là kỹ thuật chính.</p>
+<div class="scroll"><table class="mat" id="selMat"></table></div>
+</div>
+</section>
+</div>
+
+<div data-view="huong-dan" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Hướng dẫn sử dụng</h2>
+<p>Ứng dụng có hai cách dùng: trình bày với khách hàng để thống nhất cần làm mẫu gì và vì sao, rồi triển khai dự án sau khi khách đồng ý. Các tab được nhóm theo đúng hai bước này trên thanh điều hướng: <b>Tìm hiểu</b>, <b>Triển khai</b> và <b>Tham khảo</b>.</p>
+<div class="cols2">
+<div class="card"><h3>A. Trình bày với khách hàng (30–45 phút)</h3><ol class="bul">
+<li><a href="#tong-quan">Cladding và khối mẫu</a>: kéo đầu dò qua D1, D2 để thấy bong tách làm mất echo đáy; mở bảng cơ chế hư hỏng.</li>
+<li><a href="#chon-kt">Chọn kỹ thuật</a>: chọn đúng mục tiêu, mặt tiếp cận và nhiệt độ của thiết bị khách để ra danh sách kỹ thuật.</li>
+<li><a href="#moi-han">Mối hàn có clad</a>: chọn góc 45°, 60°, 70° và khuyết tật, xem A-scan; giải thích vì sao chân 2 qua clad kém tin cậy.</li>
+<li><a href="#ky-thuat">TOFD · PAUT · TFM</a> và <a href="#aubt">AUBT và phổ</a>: chỉ dùng khi khách quan tâm tổn thương do hydro.</li>
+<li><a href="#de-xuat">Đề xuất</a>: chọn phương án A, B hoặc C cùng khách, đi qua sản phẩm bàn giao và các bước chốt.</li>
+<li><a href="#in-an">In biểu mẫu</a>: in Phiếu cung cấp thông tin thiết bị để khách điền.</li></ol></div>
+<div class="card"><h3>B. Triển khai sau khi khách đồng ý</h3><ol class="bul">
+<li><a href="#chuan-bi">Check sheet</a>: nhập dữ liệu khách gửi; ô viền cam là còn thiếu.</li>
+<li><a href="#chuan-bi">Thống nhất</a>: họp với khách, cập nhật trạng thái và ghi kết quả từng mục.</li>
+<li><a href="#ban-ve">Bản vẽ nháp</a>: tự sinh từ check sheet; Level III kiểm tra, sao chép bảng phản xạ ra Excel nếu cần.</li>
+<li><a href="#lo-trinh">Lộ trình</a>: đánh dấu từng bước khi hoàn thành.</li>
+<li><a href="#in-an">In biểu mẫu</a>: in biên bản thống nhất, bản vẽ và đề xuất để hai bên ký; tải bản Word để chỉnh sửa.</li>
+<li>Sao lưu dữ liệu (tab In biểu mẫu) trước khi đổi máy hoặc xoá dữ liệu trình duyệt.</li></ol></div>
+</div>
+<h3 style="margin-top:24px">Từng tab dùng để làm gì</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tab</th><th>Dùng để</th><th>Thao tác chính</th></tr></thead><tbody id="hdTab"></tbody></table></div>
+<div class="cols2">
+<div class="card"><h3>Lưu và sao lưu dữ liệu</h3><ul class="bul"><li>Check sheet, bảng thống nhất, phương án chọn và tiến độ được lưu tự động trên trình duyệt đang dùng, không gửi lên máy chủ.</li><li>Đổi máy hoặc trình duyệt: dùng <b>Xuất dữ liệu</b> ở tab In biểu mẫu để lấy file .json, rồi <b>Nhập dữ liệu</b> ở máy kia.</li><li>Xoá dữ liệu trình duyệt hoặc dùng chế độ ẩn danh sẽ mất dữ liệu chưa sao lưu.</li></ul></div>
+<div class="card"><h3>In, lưu PDF và Word</h3><ul class="bul"><li><b>In / Lưu PDF</b> mở hộp thoại in; chọn máy in hoặc "Save as PDF". Bản vẽ in khổ A4 ngang, các biểu mẫu khác A4 dọc.</li><li><b>Tải Word</b> tải file .doc mở được bằng Microsoft Word để chỉnh sửa trước khi gửi.</li><li>Trong khung xem trước của Claude, lệnh in và tải file có thể bị chặn: hãy mở ứng dụng tại <a href="https://clad-htha.phateco.vn">clad-htha.phateco.vn</a>.</li></ul></div>
+<div class="card"><h3>Mẹo khi trình bày</h3><ul class="bul"><li>Dùng màn hình rộng hoặc máy chiếu; phóng to bằng Ctrl và phím +.</li><li>Luôn nói rõ: tín hiệu và hình ảnh là mô phỏng minh hoạ, không phải dữ liệu đo của thiết bị khách.</li><li>Kết thúc buổi trình bày bằng việc gửi Phiếu cung cấp thông tin và hẹn lịch họp thống nhất.</li></ul></div>
+<div class="card"><h3>Giới hạn</h3><ul class="bul"><li>Mô phỏng dùng mô hình đơn giản để so sánh xu hướng, không thay cho mô phỏng chuyên dụng (CIVA) hoặc thử trên mẫu.</li><li>Kích thước phản xạ theo ASME V Article 4 được đơn giản hoá; Level III phải kiểm tra theo đúng phiên bản trong hợp đồng.</li><li>Điểm trong tab Chọn kỹ thuật là gợi ý định tính.</li></ul></div>
+</div>
+</div>
+</section>
+<section class="band alt" id="gop-y">
+<div class="wrap">
+<h2>Định hướng phát triển nội bộ</h2><p class="note">Phần này dành cho PHATECO, không dùng khi trình bày với khách hàng.</p>
+<div class="cols2" id="gy"></div>
+</div>
+</section>
+</div>
+
+<div data-view="de-xuat" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Đề xuất của PHATECO: chứng minh khả năng UT trên thiết bị có clad bằng khối mẫu có clad</h2>
+<p class="lead">PHATECO chế tạo khối mẫu có clad giống thiết bị của Quý khách, chứa các phản xạ nhân tạo theo đúng cơ chế hư hỏng cần quan tâm, rồi demo kỹ thuật kiểm tra trên khối trước khi kiểm tra thiết bị. Quý khách chọn mức chứng minh phù hợp trong ba phương án dưới đây.</p>
+<div class="cols2">
+<div class="card"><h3>Quý khách cần</h3><ul class="bul"><li>Bằng chứng kỹ thuật kiểm tra phát hiện được hư hỏng tại lớp clad và vùng sát mặt phân cách.</li><li>Hiệu chuẩn đúng theo ASME V Article 4 khi cladding ảnh hưởng đến việc kiểm tra.</li><li>Biết rõ những gì phát hiện được và không phát hiện được từ mặt ngoài khi thiết bị đang vận hành.</li><li>Hồ sơ đầy đủ để lưu và để đánh giá tiếp (RBI, FFS).</li></ul></div>
+<div class="card"><h3>PHATECO đáp ứng</h3><ul class="bul"><li>Khối mẫu cùng vật liệu, cùng chiều dày, cùng phương pháp clad; phản xạ thiết kế theo cơ chế hư hỏng của thiết bị.</li><li>Quy trình UT riêng cho thiết bị có clad, nêu rõ vùng phủ và giới hạn, do Level III phê duyệt.</li><li>Demo có Quý khách chứng kiến; có thể làm mù để đánh giá khách quan.</li><li>Kỹ thuật bổ sung (TOFD, PAUT, TFM, AUBT) khi mục tiêu gồm nứt dưới clad hoặc tổn thương do hydro.</li></ul></div>
+</div>
+<h3 style="margin-top:24px">Ba phương án</h3>
+<div class="cols3" id="opCards"></div>
+<div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Tiêu chí</th><th>A. Khối có clad tự chế tạo</th><th>B. A + mẫu khuyết tật thật</th><th>C. Không làm mẫu</th></tr></thead><tbody id="opCmp"></tbody></table></div>
+<div class="cols2">
+<div class="card"><h3 id="opDelT">Sản phẩm bàn giao</h3><ul class="bul" id="opDel"></ul></div>
+<div class="card"><h3>Quý khách cung cấp</h3><ul class="bul"><li>Bản vẽ chế tạo, hồ sơ vật liệu (MDR), chứng chỉ vật liệu thân và clad.</li><li>WPS hàn đắp clad, chế độ PWHT.</li><li>Điều kiện vận hành, cơ chế hư hỏng theo RBI, kết quả kiểm tra trước.</li><li>Tấm thừa hoặc phần cắt lỗ vòi cùng vật liệu (nếu có).</li><li>Mặt bằng, giàn giáo, giấy phép làm việc khi kiểm tra hiện trường.</li></ul></div>
+<div class="card"><h3>Không bao gồm</h3><ul class="bul"><li>Đánh giá khả năng làm việc (FFS) theo API 579 và quyết định sửa chữa.</li><li>Tháo lắp cách nhiệt, làm sạch bề mặt, giàn giáo (trừ khi thoả thuận riêng).</li><li>Kiểm tra từ bên trong thiết bị khi chưa có lịch dừng máy.</li></ul></div>
+<div class="card"><h3>Các bước để chốt</h3><ol class="bul"><li>Quý khách điền <a href="#in-an">Phiếu cung cấp thông tin thiết bị</a>.</li><li>Họp thống nhất mục tiêu, tiêu chuẩn, tiêu chí đạt; ký <a href="#in-an">Biên bản thống nhất</a>.</li><li>PHATECO gửi bản vẽ khối mẫu và báo giá theo phương án đã chọn.</li><li>Quý khách duyệt bản vẽ, ký hợp đồng; triển khai theo <a href="#lo-trinh">Lộ trình</a>.</li></ol></div>
+</div>
+<h3 style="margin-top:24px">Câu hỏi thường gặp</h3>
+<div class="cols2" id="faq"></div>
+<div class="card" style="margin-top:18px"><h3>Hồ sơ năng lực PHATECO cần đính kèm khi gửi đề xuất <span class="note">(nội bộ)</span></h3><ul class="steps" id="capList"></ul></div>
+</div>
+</section>
+</div>
+
+<div data-view="in-an" hidden>
+<section class="band">
+<div class="wrap">
+<h2>In biểu mẫu, lưu PDF hoặc Word</h2>
+<p>Chọn biểu mẫu để xem trước. Biểu mẫu lấy dữ liệu từ check sheet, bảng thống nhất, đề xuất và lộ trình. Trong khung xem trước của Claude, lệnh in và tải file có thể bị chặn; hãy dùng ứng dụng tại <a href="https://clad-htha.phateco.vn">clad-htha.phateco.vn</a>.</p>
+<div class="cols3" id="pfList"></div>
+<div class="tools" style="margin-top:16px"><button class="btn" id="pfPrint" type="button">In / Lưu PDF</button><button class="btn ghost" id="pfWord" type="button">Tải Word (.doc)</button><span class="msg" id="pfMsg" role="status"></span></div>
+<div class="scroll"><div id="pfPrev" style="min-width:720px"></div></div>
+<div class="card" style="margin-top:22px"><h3>Sao lưu và chuyển dữ liệu</h3><p class="note">Dữ liệu chỉ lưu trên trình duyệt này. Xuất ra file .json để lưu trữ hoặc chuyển sang máy khác.</p>
+<div class="tools"><button class="btn ghost" id="bkOut" type="button">Xuất dữ liệu (.json)</button><button class="btn ghost" id="bkCopy" type="button">Sao chép dữ liệu</button><label class="btn ghost" for="bkIn" style="display:inline-flex;align-items:center;cursor:pointer">Nhập dữ liệu từ file</label><input id="bkIn" type="file" accept=".json,application/json" hidden><span class="msg" id="bkMsg" role="status"></span></div></div>
+</div>
+</section>
+</div>
+
+<div data-view="nguyen-ly" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Nguyên lý, cơ sở, lịch sử và tương lai của từng phương pháp</h2>
+<p>Tóm tắt để đào tạo và trao đổi với khách. Các mốc thời gian lấy từ tài liệu công bố; phần tương lai là xu hướng đang được nghiên cứu và nhận định của ứng dụng.</p>
+<ol class="tl" id="tl"></ol>
+<div id="meth"></div>
+</div>
+</section>
+</div>
+
+<div data-view="gioi-thieu" hidden>
+<section class="band">
+<div class="wrap">
+<h2>Giới thiệu</h2>
+<div class="grid2">
+<div>
+<p><strong>PHATECO Cladding &amp; HTHA Demonstration</strong> là ứng dụng minh hoạ phục vụ trao đổi kỹ thuật với khách hàng và đào tạo nội bộ về kiểm tra siêu âm thiết bị có lớp cladding và tổn thương do hydro: chuẩn bị mẫu, thống nhất yêu cầu, bản vẽ khối mẫu, lựa chọn và so sánh kỹ thuật.</p>
+<p>Toàn bộ thông số mẫu, tín hiệu và hình ảnh mô phỏng là dữ liệu giả định để minh hoạ. Kết quả cần kỹ sư UT Level III rà soát và đối chiếu với tiêu chuẩn, phiên bản áp dụng trong hợp đồng.</p>
+<p>Dữ liệu người dùng nhập (check sheet, bảng thống nhất, tiến độ) chỉ lưu trên trình duyệt đang dùng.</p>
+</div>
+<div class="card">
+<h3>Liên hệ</h3>
+<dl style="display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;margin:8px 0 0">
+<dt class="note">Tác giả</dt><dd style="margin:0"><a href="mailto:nddung@phateco.com" style="color:var(--blue)">nddung@phateco.com</a></dd>
+<dt class="note">Công ty</dt><dd style="margin:0"><a href="mailto:admin@phateco.com" style="color:var(--blue)">admin@phateco.com</a></dd>
+<dt class="note">Website</dt><dd style="margin:0"><a href="https://phateco.com" style="color:var(--blue)">phateco.com</a></dd>
+<dt class="note">Phiên bản</dt><dd style="margin:0">1.4 · 01/12/2026</dd>
+</dl>
+<p class="note" style="margin:14px 0 0">© 2026 PHATECO. Bảo lưu mọi quyền. Không sao chép, phân phối lại nội dung khi chưa có sự đồng ý bằng văn bản của PHATECO.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<footer class="band">
+<div class="wrap">
+<p>Tài liệu tham khảo: ASME BPVC Section V Article 4 (T-434 khối chuẩn, T-465 hiệu chuẩn cho cladding, T-473 kỹ thuật kiểm tra cladding); ASME VIII Div.2 (UT liên kết clad khi tính chiều dày clad vào sức bền); <a href="https://store.astm.org/g0146-01.html">ASTM G146</a> (đánh giá bong tách do hydro); <a href="https://www.twi-global.com/technical-knowledge/published-papers/disbonding-of-austenitic-stainless-steel-cladding-following-high-temperature-hydrogen-service-february-2007">TWI: bong tách clad sau làm việc trong hydro</a>; <a href="https://www.osti.gov/biblio/136785">MPC/PVRC: khối thử bình phản ứng xử lý bằng hydro</a>; sổ tay IIW về UT vật liệu clad austenit; nhà sản xuất mẫu: sonaspection.com, flawtech.com.</p>
+<p>Kỹ thuật cho tổn thương do hydro: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9267232">Kažys và cộng sự, Materials 2022 (so sánh TFM, AVR, AUBT, TULA)</a>; <a href="https://patents.google.com/patent/US5404754">Shell, US5404754 (bộ kỹ thuật backscatter, tỷ số vận tốc, phân tích phổ)</a>; <a href="https://patents.google.com/patent/US6125704A">Shell, US6125704 (phân tích phổ chùm góc ABSA cho mối hàn và HAZ)</a>; <a href="https://www.osti.gov/biblio/6664527">Phát hiện tổn thương hydro bằng vận tốc, suy giảm và tán xạ ngược</a>; API RP 941 (đường Nelson và chiến lược kiểm tra HTHA).</p>
+<p>Toàn bộ thông số khối mẫu, biên độ tín hiệu và tiêu chí chấp nhận trên trang này là dữ liệu giả định để minh hoạ. Cần kỹ sư UT Level III rà soát trước khi dùng cho hợp đồng.</p>
+<p>© 2026 PHATECO · Solidarity, Cooperation &amp; Cosuccess · <a href="mailto:nddung@phateco.com">nddung@phateco.com</a> · <a href="https://phateco.com">phateco.com</a></p>
+</div>
+</footer>
+<div id="printArea"></div>
+
+
+<script>
+{
+const T=40,CT=3,L=320,TT=T+CT;
+const R=[
+{id:'N1',x:15,k:'nOD',dia:1,d:.9,name:'Rãnh khía mặt ngoài',self:'ok',sim:'Nứt bề mặt ngoài; điểm chuẩn độ nhạy cho đầu dò góc quét từ OD.',size:'Sâu 0,9 mm (≈2% T), rộng ≤ 6 mm, dài 25 mm.',make:'Phay đĩa hoặc cưa mảnh, đo sâu bằng đồng hồ so.',scan:'Đầu dò góc 45°/60°/70° từ OD, ở 1 và 1,5 bước nhảy.',exp:'Đầu dò 0° gần như không thấy vì nằm trong vùng chết. Đầu dò góc cho phản xạ góc rõ.',crit:'Dùng làm điểm DAC; sai lệch vị trí ≤ ±2 mm.'},
+{id:'S1',x:40,k:'sdh',dia:3,d:10,name:'Lỗ khoan cạnh ¼T',self:'ok',sim:'Chuẩn khoảng cách–biên độ (DAC/TCG) trong thép nền.',size:'Ø3 mm, dài ≥ 38 mm, cách OD 10 mm.',make:'Khoan + doa song song mặt quét; kiểm tra vị trí bằng thước cặp.',scan:'0° và đầu dò góc từ OD.',exp:'Echo rõ ở 10 mm.',crit:'Vị trí đo được sai ≤ ±1 mm so với bản vẽ.'},
+{id:'S2',x:65,k:'sdh',dia:3,d:20,name:'Lỗ khoan cạnh ½T',self:'ok',sim:'Điểm DAC giữa chiều dày.',size:'Ø3 mm, cách OD 20 mm.',make:'Như S1.',scan:'0° và đầu dò góc từ OD.',exp:'Echo ở 20 mm, thấp hơn S1 do suy giảm.',crit:'Vị trí sai ≤ ±1 mm.'},
+{id:'S3',x:90,k:'sdh',dia:3,d:30,name:'Lỗ khoan cạnh ¾T',self:'ok',sim:'Điểm DAC sâu; kiểm tra độ nhạy gần mặt phân cách.',size:'Ø3 mm, cách OD 30 mm.',make:'Như S1.',scan:'0° và đầu dò góc từ OD.',exp:'Echo ở 30 mm.',crit:'Vị trí sai ≤ ±1 mm.'},
+{id:'P1',x:120,k:'fbhID',dia:10,d:35,name:'Rỗ ăn mòn xuyên clad',self:'ok',sim:'Clad bị thủng và thép nền bị ăn mòn 5 mm (ăn mòn dưới clad).',size:'Lỗ đáy phẳng Ø10, khoan từ mặt clad, sâu 8 mm (3 + 5); đáy cách OD 35 mm.',make:'Dao phay đáy phẳng; đo sâu bằng đồng hồ đo sâu.',scan:'0° từ OD, đo chiều dày hoặc C-scan ăn mòn.',exp:'Echo đáy lỗ ở 35 mm; echo đáy thật 43 mm giảm hoặc mất.',crit:'Chiều dày còn lại đo được sai ≤ ±0,5 mm.'},
+{id:'D1',x:150,k:'fbhID',dia:6,d:40,name:'Bong tách nhỏ',self:'ok',sim:'Bong tách clad cỡ chùm tia, quan sát từ OD.',size:'Lỗ đáy phẳng Ø6, khoan từ mặt clad, đáy nằm đúng mặt phân cách (cách OD 40 mm).',make:'Phay đáy phẳng tiến từng 0,1 mm; dừng khi hết clad (đổi màu phoi, thử từ tính) và xác nhận bằng UT từ OD.',scan:'0° kép hoặc PAUT 0° từ OD.',exp:'Echo tại 40 mm tăng mạnh; echo đáy 43 mm chỉ giảm một phần vì lỗ nhỏ hơn chùm tia.',crit:'Phát hiện được; biên độ ≥ 50% echo đáy tham chiếu.'},
+{id:'D2',x:180,k:'fbhID',dia:12,d:40,name:'Bong tách lớn',self:'ok',sim:'Vùng bong tách lớn hơn chùm tia.',size:'Lỗ đáy phẳng Ø12, đáy tại mặt phân cách.',make:'Như D1.',scan:'0° kép, PAUT 0° C-scan từ OD.',exp:'Echo 40 mm gần toàn màn hình, echo đáy 43 mm mất hẳn: dấu hiệu điển hình của bong tách.',crit:'Định cỡ biên theo −6 dB sai ≤ ±2 mm.'},
+{id:'D3',x:210,k:'fbhOD',dia:6,d:40,name:'Bong tách, quét từ clad',self:'ok',sim:'Bong tách quan sát từ mặt clad, giống kỹ thuật kiểm tra liên kết clad của ASME.',size:'Lỗ đáy phẳng Ø6, khoan từ OD, đáy tại mặt phân cách.',make:'Phay đáy phẳng từ phía thép nền đến mặt phân cách.',scan:'0° kép từ mặt clad (ID).',exp:'Từ ID: echo ở 3 mm, cần đầu dò kép để ra khỏi vùng chết. Từ OD: đầu dò đặt lên lỗ thì mất tiếp âm.',crit:'Phát hiện được từ ID bằng đầu dò kép.'},
+{id:'C1',x:235,k:'nID',dia:1,d:8,name:'Nứt xuyên clad vào thép nền',self:'warn',sim:'Nứt bắt đầu ở clad, lan 5 mm vào thép nền (ví dụ ăn mòn ứng suất hoặc mỏi nhiệt).',size:'Rãnh EDM rộng 0,3 mm, cao 8 mm tính từ mặt clad, dài 20 mm.',make:'Thuê xưởng gia công cắt dây hoặc xung điện (EDM) trong nước.',scan:'Đầu dò góc 45°/60°, PAUT hoặc TOFD từ OD.',exp:'0°: rất yếu (chỉ nhiễu xạ đỉnh). Đầu dò góc: phản xạ góc mạnh tại mặt trong. TOFD đo được chiều cao.',crit:'Chiều cao đo bằng TOFD sai ≤ ±1 mm.'},
+{id:'N2',x:255,k:'nID',dia:1,d:3.9,name:'Rãnh khía phía clad',self:'ok',sim:'Rãnh chuẩn phía clad theo ASME: độ sâu = 1,6–2,2% T + chiều dày clad.',size:'Sâu 3,9 mm (≈2% × 43 + 3), rộng ≤ 6 mm, dài 25 mm.',make:'Phay đĩa; hoặc EDM nếu cần rãnh hẹp.',scan:'Đầu dò góc từ OD, ½ bước nhảy.',exp:'Điểm chuẩn độ nhạy cho phản xạ ở mặt trong có clad.',crit:'Dùng làm điểm DAC ở ½ bước nhảy.'},
+{id:'T1',x:285,k:'thin',dia:30,d:1.5,name:'Clad bị mỏng',self:'ok',sim:'Clad mất một nửa chiều dày do ăn mòn.',size:'Dài 30 mm (x = 270–300), clad còn 1,5 mm.',make:'Phay mặt clad, kiểm tra chiều dày clad còn lại bằng thước đo chiều dày lớp phủ.',scan:'Từ ID: đo chiều dày clad bằng đầu dò kép. Từ OD: PAUT 0° độ phân giải cao.',exp:'Từ OD: echo đáy dịch từ 43 về 41,5 mm. Vận tốc âm trong clad austenit chênh khoảng 3% so với thép nền nên khó phân biệt nếu không có mẫu.',crit:'Chiều dày clad còn lại sai ≤ ±0,3 mm (đo từ ID).'}
+];
+const st={px:180,side:'OD',clad:'ov',probe:'du',sel:'D2'};
+const $=id=>document.getElementById(id);
+const selfTag={ok:['t-ok','Tự làm'],warn:['t-warn','Thuê gia công'],no:['t-no','Phải mua']};
+$('nref').textContent=R.length+' phản xạ nhân tạo';
+
+const cov=(r,p)=>{const bw=5,h=r.dia/2;return Math.max(0,Math.min(p+bw,r.x+h)-Math.max(p-bw,r.x-h))/(2*bw)};
+const g=(dx,w)=>Math.exp(-((dx/w)**2));
+function model(){
+ const p=st.px,ov=st.clad==='ov';const thin=R.find(r=>r.k==='thin');
+ const ct=(p>=270&&p<=300)?1.5:CT;const ifA=ov?14:5;const E=[];let cpl=1;
+ const idH=R.filter(r=>r.k==='fbhID'),odH=R.filter(r=>r.k==='fbhOD');
+ if(st.side==='OD'){
+  for(const r of odH)cpl*=1-cov(r,p);
+  let hc=0;for(const r of idH){const c=cov(r,p);if(c>0){hc+=c;E.push({d:r.d,a:Math.min(100,110*c),t:r.id+': đáy lỗ '+(r.d===T?'tại mặt phân cách → mô phỏng bong tách':'→ ăn mòn thép nền')})}}
+  hc=Math.min(1,hc);
+  E.push({d:T,a:ifA*(1-hc),t:'Mặt phân cách clad/thép nền'+(ov?' (hàn đắp, phản xạ rõ hơn)':' (cán liên kết, rất yếu)')});
+  E.push({d:T+ct,a:80*(1-hc),t:ct<CT?'Echo đáy dịch lên: clad mỏng (T1)':'Echo đáy (mặt trong clad)'});
+  for(const r of R.filter(r=>r.k==='sdh')){const a=55*g(p-r.x,3.5);if(a>2)E.push({d:r.d,a,t:r.id+': lỗ khoan cạnh'})}
+  for(const r of R.filter(r=>r.k==='nID')){const a=10*g(p-r.x,3);if(a>2)E.push({d:TT-r.d,a,t:r.id+': nhiễu xạ đỉnh rãnh (cần đầu dò góc)'})}
+ }else{
+  const surf=T+ct;
+  for(const r of idH)cpl*=1-cov(r,p);
+  let hc=0;for(const r of odH){const c=cov(r,p);if(c>0){hc+=c;E.push({d:surf-T,a:Math.min(100,110*c),t:r.id+': bong tách nhìn từ clad'})}}
+  E.push({d:ct,a:ifA*(1-hc),t:'Mặt phân cách (cách mặt clad '+String(ct).replace('.',',')+' mm)'});
+  E.push({d:surf,a:72*(1-hc),t:'Echo đáy (mặt ngoài OD)'});
+  for(const r of R.filter(r=>r.k==='sdh')){const a=50*g(p-r.x,3.5);if(a>2)E.push({d:surf-r.d,a,t:r.id+': lỗ khoan cạnh'})}
+ }
+ for(const e of E)e.a*=cpl;
+ return {E:E.filter(e=>e.a>1.5).sort((a,b)=>a.d-b.d),cpl};
+}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function drawAsc(){
+ const s=$('ascsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const ml=34,mr=10,mt=10,mb=26,D=60,pw=W-ml-mr,ph=H-mt-mb;
+ const {E,cpl}=model();const N=Math.max(200,Math.floor(pw));seed=7+Math.round(st.px);
+ const ov=st.clad==='ov';const pts=[];
+ for(let i=0;i<=N;i++){const t=i/N*D;let v=0;
+  for(const e of E){const u=t-e.d;v=Math.max(v,e.a*g(u,.42)*(.72+.28*Math.abs(Math.cos(u*15))))}
+  let gr=rnd()*(ov?3.5:1.6);if(st.side==='ID'&&ov&&t<7)gr+=rnd()*9;
+  if(st.probe==='si')v=Math.max(v,100*g(t,1.6)*(t<2.6?1:0)+(t<3.2?rnd()*30*(1-t/3.2):0));
+  v=Math.min(100,v+gr*cpl);pts.push([ml+t/D*pw,mt+ph-v/100*ph])}
+ const step=W<520?20:10;let gx='';
+ for(let d=0;d<=D;d+=step){const x=ml+d/D*pw;gx+=`<line x1="${x}" y1="${mt}" x2="${x}" y2="${mt+ph}" stroke="#2a4235" stroke-width="1"/><text x="${x}" y="${H-8}" fill="#9cc9a8" font-size="12" text-anchor="middle">${d}</text>`}
+ for(const a of [0,50,100]){const y=mt+ph-a/100*ph;gx+=`<line x1="${ml}" y1="${y}" x2="${ml+pw}" y2="${y}" stroke="#2a4235"/><text x="${ml-6}" y="${y+4}" fill="#9cc9a8" font-size="12" text-anchor="end">${a}</text>`}
+ const th=mt+ph-.2*ph;
+ gx+=`<line x1="${ml}" y1="${th}" x2="${ml+pw}" y2="${th}" stroke="#e5b84d" stroke-dasharray="5 4"/><text x="${ml+pw-4}" y="${th-5}" fill="#e5b84d" font-size="12" text-anchor="end">ngưỡng ghi nhận 20%</text>`;
+ const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ s.innerHTML=gx+`<polygon points="${ml},${mt+ph} ${line} ${ml+pw},${mt+ph}" fill="#7ee59a" fill-opacity=".18"/><polyline points="${line}" fill="none" stroke="#7ee59a" stroke-width="1.6"/><text x="${ml+pw}" y="${H-8}" fill="#9cc9a8" font-size="12" text-anchor="end" dx="0" dy="-14">mm</text>`;
+ $('asTitle').textContent='A-scan mô phỏng · '+(st.side==='OD'?'quét từ OD':'quét từ mặt clad')+' · x = '+st.px+' mm';
+ $('echo').innerHTML=E.filter(e=>e.a>=4).map(e=>`<li><b>${e.d.toFixed(1).replace('.',',')} mm</b><b>${Math.round(e.a)}%</b><span>${e.t}</span></li>`).join('')||'<li><span>Không có echo rõ.</span></li>';
+ let v;
+ if(cpl<.5)v='Mất tiếp âm: đầu dò đặt trên lỗ khoan. Trên bồn thật, đây là dấu hiệu bề mặt xấu hoặc thiếu chất tiếp âm.';
+ else{const bw=E.find(e=>e.t.startsWith('Echo đáy'));const ind=E.filter(e=>!e.t.startsWith('Echo đáy')&&!e.t.startsWith('Mặt phân cách')&&e.a>=20);
+  if(ind.length)v='Chỉ thị vượt ngưỡng ở '+ind.map(e=>e.d.toFixed(1).replace('.',',')+' mm').join(', ')+(bw&&bw.a<30?'; echo đáy giảm mạnh → nghi bong tách hoặc ăn mòn.':'.');
+  else if(st.probe==='si'&&st.side==='ID')v='Đầu dò đơn: mặt phân cách ở 3 mm nằm trong vùng chết. Chuyển sang đầu dò kép.';
+  else v='Vùng liên kết tốt: chỉ có echo mặt phân cách nhỏ và echo đáy đầy đủ.'}
+ $('verdict').textContent=v;
+}
+function drawSec(){
+ const s=$('secsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const ml=W<520?12:28,mr=W<520?12:28,mt=74,mb=40,sx=(W-ml-mr)/L,sy=(H-mt-mb)/TT;
+ const X=x=>ml+x*sx,Y=d=>mt+d*sy;let o=`<defs><pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--steel)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--steel2)" stroke-width="3"/></pattern><pattern id="hc" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="var(--clad)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5"/></pattern></defs>`;
+ o+=`<rect x="${X(0)}" y="${Y(0)}" width="${L*sx}" height="${T*sy}" fill="url(#hb)"/>`;
+ if(st.clad==='ov'){let p=`M${X(0)},${Y(T)} L${X(L)},${Y(T)} L${X(L)},${Y(TT)}`;for(let x=L;x>=0;x-=8)p+=` Q${X(x-4)},${Y(TT)+3} ${X(Math.max(0,x-8))},${Y(TT)}`;o+=`<path d="${p} Z" fill="url(#hc)"/>`}
+ else o+=`<rect x="${X(0)}" y="${Y(T)}" width="${L*sx}" height="${CT*sy}" fill="url(#hc)"/>`;
+ o+=`<rect x="${X(270)}" y="${Y(T+1.5)}" width="${30*sx}" height="${1.5*sy+4}" fill="var(--panel)"/>`;
+ o+=`<line x1="${X(0)}" y1="${Y(T)}" x2="${X(L)}" y2="${Y(T)}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="4 3"/>`;
+ o+=`<text x="${X(3)}" y="${Y(T/2)}" fill="#fff" font-size="13" font-weight="600">Thép nền 40 mm</text><text x="${X(3)}" y="${Y(TT)+18}" fill="var(--mute)" font-size="12">Clad 3 mm (ID)</text>`;
+ R.forEach((r,i)=>{const on=r.id===st.sel,c=on?'var(--red)':'var(--red)',w=on?2.4:1.4;let m='';
+  if(r.k==='sdh')m=`<circle cx="${X(r.x)}" cy="${Y(r.d)}" r="${Math.max(3,1.5*sx)}" fill="var(--panel)" stroke="${c}" stroke-width="${w}"/>`;
+  else if(r.k==='fbhID')m=`<rect x="${X(r.x-r.dia/2)}" y="${Y(r.d)}" width="${Math.max(3,r.dia*sx)}" height="${(TT-r.d)*sy+3}" fill="var(--panel)" stroke="${c}" stroke-width="${w}"/>`;
+  else if(r.k==='fbhOD')m=`<rect x="${X(r.x-r.dia/2)}" y="${Y(0)-1}" width="${Math.max(3,r.dia*sx)}" height="${r.d*sy+1}" fill="var(--panel)" stroke="${c}" stroke-width="${w}"/>`;
+  else if(r.k==='nOD')m=`<line x1="${X(r.x)}" y1="${Y(0)}" x2="${X(r.x)}" y2="${Y(r.d)+2}" stroke="${c}" stroke-width="${w+1}"/>`;
+  else if(r.k==='nID')m=`<line x1="${X(r.x)}" y1="${Y(TT)}" x2="${X(r.x)}" y2="${Y(TT-r.d)}" stroke="${c}" stroke-width="${w+1}"/>`;
+  else m=`<rect x="${X(270)}" y="${Y(T+1.5)}" width="${30*sx}" height="2" fill="${c}"/>`;
+  const ly=i%2?20:40;
+  o+=`<g class="rf" data-id="${r.id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${r.id} ${r.name}">${m}<line x1="${X(r.x)}" y1="${ly+5}" x2="${X(r.x)}" y2="${Y(0)}" stroke="var(--red)" stroke-opacity=".35" stroke-dasharray="2 3"/><rect x="${X(r.x)-15}" y="${ly-14}" width="30" height="22" rx="5" fill="${on?'var(--red)':'var(--bg)'}" stroke="var(--red)"/><text x="${X(r.x)}" y="${ly+2}" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'#fff':'var(--red)'}">${r.id}</text></g>`});
+ const px=X(st.px),pw=10*sx,top=st.side==='OD';
+ const py=top?Y(0)-14:Y(TT)+4,by=top?Y(0):Y(TT),ey=top?Y(TT):Y(0);
+ o+=`<polygon points="${px-pw/2},${by} ${px+pw/2},${by} ${px+pw/2},${ey} ${px-pw/2},${ey}" fill="var(--trace)" fill-opacity=".22"/>`;
+ o+=`<rect x="${px-Math.max(9,pw/2)}" y="${py}" width="${Math.max(18,pw)}" height="12" rx="2" fill="var(--ink)"/>`;
+ s.innerHTML=o;
+ s.querySelectorAll('.rf').forEach(gp=>{const f=()=>select(gp.dataset.id,false);gp.addEventListener('click',f);gp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+}
+function detail(){
+ const r=R.find(r=>r.id===st.sel);const t=selfTag[r.self];
+ $('detail').innerHTML=`<h3>${r.id} · ${r.name} <span class="tag ${t[0]}">${t[1]}</span></h3><dl><dt>Mô phỏng</dt><dd>${r.sim}</dd><dt>Kích thước</dt><dd>${r.size}</dd><dt>Cách làm</dt><dd>${r.make}</dd><dt>Quét</dt><dd>${r.scan}</dd><dt>Tín hiệu kỳ vọng</dt><dd>${r.exp}</dd><dt>Tiêu chí (giả định)</dt><dd>${r.crit}</dd></dl><button class="btn" id="goto" type="button">Đưa đầu dò tới ${r.id} (x = ${r.x} mm)</button>`;
+ $('goto').onclick=()=>{st.px=r.x;$('px').value=r.x;if(r.k==='fbhOD'&&st.side==='OD')setSide('ID');render()};
+ $('rlist').innerHTML=R.map(x=>`<button class="rbtn" data-id="${x.id}" aria-pressed="${x.id===st.sel}">${x.id} · ${x.name}</button>`).join('');
+ $('rlist').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.id,false));
+}
+function select(id,move){st.sel=id;if(move){const r=R.find(r=>r.id===id);st.px=r.x;$('px').value=r.x}render()}
+function render(){$('pxv').textContent=st.px+' mm';drawSec();drawAsc();detail()}
+function seg(a,b,key,va,vb){$(a).onclick=()=>{st[key]=va;$(a).setAttribute('aria-pressed','true');$(b).setAttribute('aria-pressed','false');render()};$(b).onclick=()=>{st[key]=vb;$(b).setAttribute('aria-pressed','true');$(a).setAttribute('aria-pressed','false');render()}}
+function setSide(v){st.side=v;$('sOD').setAttribute('aria-pressed',v==='OD');$('sID').setAttribute('aria-pressed',v==='ID')}
+seg('sOD','sID','side','OD','ID');seg('cOV','cRB','clad','ov','rb');seg('pDu','pSi','probe','du','si');
+$('px').addEventListener('input',e=>{st.px=+e.target.value;$('pxv').textContent=st.px+' mm';drawSec();drawAsc()});
+let rq=0,rw='';const ro=new ResizeObserver(()=>{const k=$('sec').clientWidth+'x'+$('asc').clientWidth;if(k===rw)return;rw=k;cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{drawSec();drawAsc()})});ro.observe($('sec'));ro.observe($('asc'));
+
+const loai=[
+['Thép tấm cán liên kết nóng','Liên kết luyện kim; ASME SA-263 (12Cr), SA-264 (Cr-Ni austenit), SA-265 (niken và hợp kim niken)','2–4 mm','Vỏ bồn, tháp, bình tách','Mặt phân cách phẳng, phản xạ rất nhỏ; dễ kiểm tra nhất'],
+['Liên kết nổ','Liên kết luyện kim, mặt phân cách dạng sóng; cũng theo SA-263/264/265','2–10 mm','Cặp vật liệu khó hàn: titan, zirconi, Cu-Ni lên thép','Mặt phân cách dạng sóng làm echo rộng, có nhiễu'],
+['Hàn đắp (weld overlay)','Hàn đắp băng (SAW, ESW), GTAW/GMAW; thường 2 lớp (309L + 347 hoặc 316L)','3–7 mm','Bình phản ứng xử lý bằng hydro (2¼Cr-1Mo), vòi, sửa chữa','Hạt austenit thô, dị hướng; bề mặt nhấp nhô; suy giảm và nhiễu lớn; khó nhất'],
+['Lót tấm (liner)','Tấm mỏng hàn mép hoặc hàn nút, không liên kết luyện kim, có khe hở','1,5–3 mm','Sửa chữa tháp chưng cất (Monel, 410S)','Sóng âm không qua được khe hở: chỉ đánh giá được thép nền'],
+['Phủ phun nhiệt','Liên kết cơ học (HVOF, phun hồ quang); không phải cladding theo ASME','0,3–1 mm','Sửa chữa cục bộ, chống ăn mòn bề mặt','UT hầu như không đánh giá được lớp phủ']];
+$('tLoai').innerHTML=loai.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+const HH=[
+['Bong tách do hydro (disbonding)','Lớp hàn đắp trên Cr-Mo ở bình phản ứng xử lý bằng hydro; thường xuất hiện sau khi dừng máy làm nguội nhanh','UT 0° kép hoặc PAUT 0° (C-scan) từ mặt clad hoặc từ OD; ASTM G146 dùng để đánh giá vật liệu','warn','Bong vùng lớn: có (echo mặt phân cách tăng, mất echo đáy). Bong nhỏ hơn chùm tia: cần mẫu để xác nhận'],
+['Nứt dưới lớp đắp (underclad cracking)','Thép nền ngay dưới lớp hàn đắp, phát sinh khi chế tạo hoặc PWHT','UT góc, sóng dọc góc lớn hoặc sóng bò từ mặt clad; PAUT/TOFD từ OD','warn','Có điều kiện: nằm sát mặt phân cách, vùng UT từ OD yếu nhất'],
+['Nứt clad do ăn mòn ứng suất (clorua, axit polythionic)','Clad austenit; axit polythionic hình thành khi dừng máy có không khí và hơi ẩm','VT, PT, dòng xoáy mảng (ECA) từ mặt trong khi dừng máy','no','Không, trừ khi nứt đã lan sâu vào thép nền'],
+['Ăn mòn, rỗ hoặc mỏng lớp clad','Mặt clad tiếp xúc môi chất','VT, đo chiều dày clad bằng UT kép từ trong, quét laser, đo ferrite','warn','Hạn chế: PAUT 0° độ phân giải cao, chỉ khi clad liên kết tốt'],
+['Ăn mòn thép nền sau khi clad thủng','Vị trí clad bị hỏng, mép kết thúc clad','UT đo chiều dày, PAUT/AUT lập bản đồ ăn mòn từ OD','ok','Có: thấy echo trước echo đáy hoặc echo đáy giảm'],
+['Nứt do mỏi nhiệt ở mặt phân cách','Vùng nhiệt độ dao động, vòi, mép clad (hai vật liệu giãn nở khác nhau)','UT góc, PAUT, TOFD từ OD; PT từ trong','warn','Có khi nứt đã vào thép nền; phần nứt nằm trong clad thì không'],
+['Giòn pha sigma, giòn 475 °C trong clad','Overlay austenit hoặc 12Cr làm việc lâu ở nhiệt độ cao','Lấy mẫu kim tương bằng replica, đo ferrite, đo độ cứng','no','Không: UT không phát hiện được'],
+['Tấn công hydro nhiệt độ cao (HTHA)','Thép nền Cr-Mo hoặc thép cacbon, nếu vận hành vượt đường Nelson (API RP 941)','UT tán xạ ngược (AUBT), TFM/PAUT, TOFD, đo tỷ số vận tốc','ok','Có, nhưng chỉ với kỹ thuật chuyên sâu và người đã được đánh giá năng lực'],
+['HIC hoặc phồng rộp do H₂S ướt trong thép nền','Thép cacbon khi clad bị thủng trong môi trường H₂S ướt','UT 0° C-scan, PAUT','ok','Có'],
+['Hư hỏng lót tấm: phồng, nứt mối hàn nút, rò sau liner','Tháp có lót tấm','VT, PT mối hàn, gõ búa, kiểm tra rò qua lỗ thử','no','Không qua được liner; chỉ đánh giá thép nền'],
+['Ăn mòn điện hoá ở mép kết thúc clad','Ranh giới giữa clad và thép cacbon','VT, UT đo chiều dày tại ranh giới','ok','Có cho phần thép nền']];
+let flt='all';
+function renderHH(){const q=$('q').value.trim().toLowerCase();const rows=HH.filter(r=>(flt==='all'||r[3]===flt)&&(!q||r.join(' ').toLowerCase().includes(q)));
+ const tg={ok:'t-ok">Có',warn:'t-warn">Có điều kiện',no:'t-no">Không'};
+ $('tHH').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="tag ${tg[r[3]]}</span><br><span class="note">${r[4]}</span></td></tr>`).join('');
+ $('hhEmpty').hidden=rows.length>0}
+$('q').addEventListener('input',renderHH);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHH()});
+renderHH();
+
+const YC=[
+['Vật liệu nền','Cùng mác thép hoặc cùng nhóm P-No. có đặc tính âm tương đương; có chứng chỉ vật liệu','Ưu tiên tấm thừa cùng lô hoặc phần cắt lỗ vòi của chính bồn'],
+['Lớp clad','Cùng vật liệu, cùng phương pháp (cán liên kết, hàn đắp băng, hàn đắp thủ công); chiều dày = clad danh nghĩa ±3 mm','Nếu không biết phương pháp gốc, có thể đắp thủ công (kiểm tra lại điều khoản trong phiên bản ASME áp dụng)'],
+['Nhiệt luyện','Ít nhất bằng mức ram tối thiểu của mác thép; nếu bồn đã PWHT và khối có mối hàn ngoài clad thì PWHT tương tự','Ghi lại chế độ nhiệt luyện trong hồ sơ khối'],
+['Chiều dày và kích thước','Chiều dày theo bảng T-434.2.1; dài tối thiểu 3T, rộng tối thiểu 150 mm','Ví dụ CLD-01: 43 mm → dài ≥ 130 mm; chọn 320 mm để đủ chỗ cho 11 phản xạ'],
+['Độ cong','Vật kiểm có đường kính ≤ 500 mm cần khối cong theo T-434.1.7','Bồn lớn có thể dùng khối phẳng'],
+['Bề mặt','Bề mặt quét giống bồn: mặt clad hàn đắp để thô hoặc mài như hiện trạng','Bề mặt quá mịn sẽ cho kết quả lạc quan hơn thực tế'],
+['Phản xạ hiệu chuẩn','Lỗ khoan cạnh ¼T, ½T, ¾T; rãnh khía mặt ngoài 1,6–2,2% T; rãnh phía clad 1,6–2,2% T + chiều dày clad','Đường kính lỗ theo bảng, ví dụ T 25–50 mm → Ø3 mm'],
+['Phản xạ cho liên kết clad','Lỗ đáy phẳng đến mặt phân cách (từ hai phía), theo T-434.4 và T-473','Mô phỏng bong tách cho đầu dò 0°'],
+['Phản xạ theo cơ chế hư hỏng','Bổ sung theo cơ chế khách quan tâm: rỗ xuyên clad, clad mỏng, rãnh xuyên clad vào thép nền','Thống nhất danh mục với khách trước khi gia công'],
+['Hồ sơ','Bản vẽ hoàn công, biên bản đo kích thước từng phản xạ, chứng chỉ vật liệu, WPS hàn đắp, mã nhận dạng khắc trên khối','Level III ký xác nhận; khách hàng ký duyệt bản vẽ']];
+$('tYC').innerHTML=YC.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+const TL=[
+['Lỗ khoan cạnh, lỗ đáy phẳng, rãnh phay','ok','Máy khoan, phay cơ khí thông thường','Lỗ đáy phẳng phải phẳng thật; dùng dao phay đáy phẳng, không dùng mũi khoan'],
+['Lỗ đáy phẳng đến đúng mặt phân cách','ok','Phay tiến từng 0,1 mm, xác nhận bằng UT','Cần làm cẩn thận: sai 0,5 mm là lệch khỏi mặt phân cách'],
+['Vùng clad bị mỏng, rỗ xuyên clad','ok','Phay mặt, khoan đáy phẳng','Đo chiều dày clad còn lại sau khi gia công'],
+['Hàn đắp lớp clad lên phôi','ok','Cần WPS/PQR và thợ có chứng chỉ; GTAW/GMAW thủ công làm được','Hàn đắp băng (SAW/ESW) giống bình phản ứng thì cần thiết bị chuyên dụng: nên thuê nhà chế tạo bình'],
+['Rãnh EDM hẹp (0,2–0,3 mm)','warn','Thuê xưởng EDM trong nước','Yêu cầu biên bản đo chiều sâu; có thể làm khuôn silicon để kiểm tra'],
+['Khối cong đường kính nhỏ','warn','Cắt từ ống clad hoặc thuê cán cong','Nên tránh nếu bồn có đường kính lớn hơn 500 mm'],
+['Phôi dày trên 100 mm bằng 2¼Cr-1Mo(-V)','warn','Khó mua lẻ; dùng phôi cùng nhóm P-No. hoặc tận dụng vật tư thừa của nhà chế tạo','Chi phí và thời gian là trở ngại chính'],
+['Nứt thật dưới clad, nứt ăn mòn ứng suất thật trong clad','no','Sonaspection, FlawTech, TWI (cấy nứt có kiểm soát)','Không tự làm được: cần công nghệ cấy nứt và hồ sơ kích thước có kiểm chứng'],
+['Bong tách do hydro thật','no','Phòng thí nghiệm có nồi hấp hydro (theo ASTM G146), hoặc mẫu cắt từ thiết bị đã thay','Không tự làm được trong điều kiện thông thường'],
+['Mẫu có HTHA thật (vi nứt do hydro nhiệt độ cao)','no','Lấy từ thiết bị đã thay thế hoặc từ chương trình nghiên cứu','Không tạo được bằng gia công; cần cho kỹ thuật AUBT, TFM nếu khách yêu cầu chứng minh phát hiện HTHA'],
+['Thiếu ngấu thật giữa các lớp hàn đắp','no','Mua mẫu có khuyết tật có kiểm soát','Tự hàn cố ý thì không kiểm soát được kích thước; dùng lỗ đáy phẳng thay thế']];
+$('tTL').innerHTML=TL.map(r=>`<tr><td>${r[0]}</td><td><span class="tag ${selfTag[r[1]][0]}">${selfTag[r[1]][1]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const PH=[
+['Chế tạo mẫu',[
+['Thu thập dữ liệu bồn','Mác thép, chiều dày, loại và chiều dày clad, đường kính, PWHT, cơ chế hư hỏng đã xác định (API RP 571, RBI).'],
+['Thống nhất mục tiêu với khách','Kiểm tra gì: chiều dày, bong tách, nứt dưới clad hay mối hàn; demo ở mức nào; tiêu chí đạt.'],
+['Thiết kế bản vẽ khối','Danh mục phản xạ, vị trí, dung sai; Level III và khách hàng ký duyệt.'],
+['Chuẩn bị phôi','Tấm thừa cùng lô hoặc phôi mới kèm chứng chỉ; đánh dấu hướng cán.'],
+['Đắp clad (nếu cần)','Theo WPS; đo chiều dày clad sau mỗi lớp; PWHT như bồn.'],
+['Quét UT kiểm tra phôi trước khi gia công','Quét 0° toàn bộ để chắc chắn không có tách lớp hoặc bong tự nhiên; PT mặt clad; lập bản đồ.'],
+['Gia công phản xạ','Khoan, phay, EDM theo bản vẽ; khắc mã phản xạ và mã khối.'],
+['Làm sạch, bảo quản','Tẩy dầu, chống gỉ mặt thép nền, hộp đựng có nhãn.']]],
+['Kiểm tra lại mẫu',[
+['Đo kích thước phản xạ','Đường kính và độ sâu lỗ, chiều sâu rãnh (đồng hồ so, khuôn silicon); ghi vào biên bản.'],
+['Xác nhận bằng UT','Đo vị trí và độ sâu từng phản xạ bằng thiết bị đã hiệu chuẩn; so với bản vẽ.'],
+['Đo chiều dày clad thực tế','Tại tối thiểu 5 điểm; ghi giá trị trung bình và nhỏ nhất.'],
+['Lập hồ sơ hoàn công','Bản vẽ hoàn công, ảnh, chứng chỉ vật liệu, biên bản đo; Level III ký.'],
+['Khách hàng nghiệm thu','Có thể chứng kiến đo lại 2–3 phản xạ ngẫu nhiên.']]],
+['Sử dụng mẫu',[
+['Kiểm tra thiết bị','Tuyến tính ngang và dọc theo quy trình; đầu dò còn tốt.'],
+['Hiệu chuẩn vận tốc và độ trễ','Dùng echo mặt phân cách và echo đáy; ghi vận tốc dùng cho clad.'],
+['Lập DAC/TCG','Trên S1–S3 và rãnh N1, N2; đo tổn hao truyền âm trên bồn và bù vào.'],
+['Demo phát hiện','Quét P1, D1, D2, D3, C1, T1; ghi biên độ, vị trí, chiều dài; có thể làm mù (che bản vẽ).'],
+['Đánh giá đạt/không đạt','So với tiêu chí đã thống nhất; lưu dữ liệu A-scan/C-scan.'],
+['Áp dụng lên bồn và kiểm tra lại hiệu chuẩn','Kiểm tra lại trên khối khi bắt đầu, sau mỗi 4 giờ và khi kết thúc ca theo quy trình.']]]];
+let done={};try{done=JSON.parse(localStorage.getItem('cldSteps')||'{}')}catch(e){done={}}
+function renderPH(){$('phases').innerHTML=PH.map((p,i)=>{const n=p[1].filter((s,j)=>done[i+'-'+j]).length;return `<div class="card phase"><h3>${p[0]}<span class="cnt">${n}/${p[1].length} xong</span></h3><ol class="steps">${p[1].map((s,j)=>`<li><label><input type="checkbox" id="st${i}-${j}" data-k="${i}-${j}" ${done[i+'-'+j]?'checked':''}><div><b>${s[0]}</b><span>${s[1]}</span></div></label></li>`).join('')}</ol></div>`}).join('');
+ $('phases').querySelectorAll('input').forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;try{localStorage.setItem('cldSteps',JSON.stringify(done))}catch(e){}renderPH()})}
+renderPH();
+$('resetSteps').onclick=()=>{done={};try{localStorage.removeItem('cldSteps')}catch(e){}renderPH()};
+
+$('lOK').innerHTML=['Chiều dày thép nền và ăn mòn thép nền (sai số tăng nếu không hiệu chỉnh vận tốc qua clad)','Tách lớp, HIC, phồng rộp trong thép nền','Khuyết tật mối hàn và nứt giữa chiều dày thép nền','Bong tách vùng lớn hơn chùm tia (khoảng ≥ 10–15 mm): echo mặt phân cách tăng, mất echo đáy','Ăn mòn đã xuyên clad và ăn vài mm vào thép nền'].map(x=>`<li>${x}</li>`).join('');
+$('lNO').innerHTML=['Bong tách nhỏ hơn chùm tia','Nứt dưới clad nhỏ (cao vài mm) sát mặt phân cách','Nứt nằm trong lớp clad (ăn mòn ứng suất, axit polythionic)','Rỗ và mỏng clad, chiều dày clad còn lại','Giòn pha sigma, thay đổi tổ chức kim loại','Độ chính xác định cỡ khuyết tật gần mặt phân cách'].map(x=>`<li>${x}</li>`).join('');
+const BS=[
+['Lấy vùng liên kết tốt trên chính bồn làm chuẩn tại chỗ','Không có khối clad để hiệu chuẩn','Đo echo mặt phân cách và echo đáy tại vùng đã biết là tốt; so sánh vùng nghi ngờ'],
+['Mô phỏng chùm tia (CIVA hoặc tương đương)','Chứng minh vùng phủ và độ nhạy sát mặt phân cách','Cần phần mềm và người dùng có kinh nghiệm; khách phải chấp nhận'],
+['Kiểm tra từ mặt trong khi dừng máy','Nứt và rỗ trong clad, giòn tổ chức','VT, PT, ECA, đo chiều dày clad, đo ferrite, replica'],
+['Lập dữ liệu nền (baseline) và theo dõi xu hướng','Không định lượng được tuyệt đối','Lưu C-scan lần đầu, so sánh các lần sau tại cùng vị trí'],
+['Xin phần cắt lỗ vòi hoặc tấm thừa','Thiếu phôi đúng vật liệu','Hỏi nhà chế tạo bồn, kho vật tư nhà máy'],
+['Ghi rõ giới hạn trong quy trình và báo cáo','Rủi ro trách nhiệm','Khách ký chấp thuận bằng văn bản trước khi kiểm tra'],
+['Dựa trên RBI (API 580/581)','Biện minh phạm vi và chu kỳ kiểm tra','Dùng khi khách đã có chương trình RBI']];
+$('tBS').innerHTML=BS.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+const GY=[
+['Hỏi mục tiêu trước khi làm mẫu','Yêu cầu khách nêu cơ chế hư hỏng cần phát hiện và tiêu chí đạt. Mẫu thiết kế theo cơ chế sẽ rẻ và thuyết phục hơn mẫu làm cho đủ.'],
+['Xây bộ mẫu clad của công ty','Ba dải chiều dày (≤ 25, 25–50, 50–100 mm) × hai loại clad (cán liên kết, hàn đắp). Bộ mẫu dùng lại cho nhiều khách và nhiều đợt dừng máy, có thể cho thuê.'],
+['Mua một hoặc hai mẫu có khuyết tật thật để đối chứng','So tín hiệu nứt thật với rãnh EDM tự làm, từ đó biết mẫu tự làm lạc quan đến mức nào.'],
+['Viết quy trình UT riêng cho thiết bị có clad','Level III phê duyệt, nêu rõ vùng phủ và giới hạn. Về lâu dài có thể đánh giá năng lực hệ thống kiểm tra theo ASME V Article 14.'],
+['Đầu tư kỹ thuật gần bề mặt','PAUT với đầu dò mảng kép (DMA/TRL) cho clad hàn đắp; TFM; phần mềm mô phỏng. Đây là các công cụ mà dịch vụ kiểm tra bình phản ứng xử lý bằng hydro thường đòi hỏi.'],
+['Đào tạo và kiểm tra mù nội bộ','Dùng chính khối mẫu để luyện và kiểm tra thợ; lưu thư viện tín hiệu A-scan/C-scan.'],
+['Phát triển trang này thành công cụ','Thêm nhập thông số bồn để tự sinh bản vẽ khối và danh mục phản xạ; đóng gói dùng offline trên máy tính bảng tại hiện trường.'],
+['Dịch vụ mới cho các nhà máy trong nước','Cung cấp mẫu clad đã nghiệm thu kèm hồ sơ cho nhà máy lọc dầu và nhà thầu bảo dưỡng.']];
+$('gy').innerHTML=GY.map(g=>`<div class="card"><h3>${g[0]}</h3><p style="margin:0">${g[1]}</p></div>`).join('');
+
+render();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=1)=>(+v).toFixed(d).replace('.',',');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Đã sao chép.'}catch(e){el.textContent='Trình duyệt chặn sao chép tự động.'}setTimeout(()=>el.textContent='',3000)}
+const onView={};const vEl=v=>document.querySelector(`[data-view="${v}"]`);
+function watch(els,fn,view){const last=new Map();let raf=0;const ro=new ResizeObserver(en=>{let ch=false;for(const e of en){const w=Math.round(e.contentRect.width);if(last.get(e.target)!==w){last.set(e.target,w);ch=true}}if(!ch)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!view||!vEl(view).hidden)fn()})});els.forEach(e=>e&&ro.observe(e));return ro}
+
+/* ---------- Check sheet ---------- */
+const CSG=[
+{g:'Thiết bị',f:[['tag','Số hiệu thiết bị','t','','V-1205'],['ten','Tên thiết bị','t','','Bình tách cao áp'],['cum','Cụm công nghệ','t','','Cụm xử lý bằng hydro'],['nsx','Nhà chế tạo, năm','t','','Chưa rõ, 2009'],['ma','Tiêu chuẩn thiết kế','t','','ASME VIII Div.1'],['bv','Số bản vẽ chế tạo','t','','']]},
+{g:'Vật liệu và kích thước',f:[['vl','Vật liệu thép nền','t','','SA-516 Gr.70'],['pno','Nhóm P-No.','t','','P-No. 1'],['T','Chiều dày thép nền','n','mm','40'],['D','Đường kính trong','n','mm','2400'],['vlc','Vật liệu clad','t','','309L + 316L'],['CT','Chiều dày clad','n','mm','3'],['pp','Phương pháp clad','s',['Cán liên kết','Liên kết nổ','Hàn đắp băng','Hàn đắp thủ công','Lót tấm','Chưa rõ'],'Hàn đắp băng'],['tinh','Clad có tính vào sức bền','s',['Có','Không','Chưa rõ'],'Không'],['pwht','Đã PWHT','s',['Có','Không','Chưa rõ'],'Có'],['moi','Mối hàn trong vùng kiểm tra','t','','Hàn dọc và vòng, clad phủ qua']]},
+{g:'Điều kiện vận hành',f:[['mc','Môi chất','t','','H₂, hydrocacbon, H₂S'],['tvh','Nhiệt độ vận hành','n','°C','260'],['tkt','Nhiệt độ thiết kế','n','°C','300'],['p','Áp suất vận hành','n','MPa','4,5'],['ph2','Áp suất riêng phần H₂','n','MPa','3,2'],['h2s','Có H₂S ướt','s',['Có','Không','Chưa rõ'],'Có'],['cl','Có clorua','s',['Có','Không','Chưa rõ'],'Chưa rõ'],['ck','Số lần dừng máy mỗi năm','t','','1–2']]},
+{g:'Lịch sử và hư hỏng',f:[['lan','Lần kiểm tra gần nhất','t','','2023, UT đo chiều dày từ OD'],['ph','Phát hiện trước đây','t','','Không ghi nhận'],['sc','Sửa chữa đã làm','t','','Không'],['rbi','Cơ chế hư hỏng theo RBI','t','','Bong tách do hydro, HTHA, ăn mòn dưới clad'],['muc','Mục tiêu khách yêu cầu','t','','Phát hiện bong tách và HTHA từ OD']]},
+{g:'Phạm vi và hiện trường',f:[['vung','Vùng kiểm tra','t','','Thân trụ tầng 1–2, mối hàn C1–C2, vòi N1'],['tc','Mặt tiếp cận','s',['Chỉ từ ngoài (OD)','Từ trong khi dừng máy (ID)','Cả hai'],'Chỉ từ ngoài (OD)'],['tbm','Nhiệt độ bề mặt khi kiểm tra','n','°C','80'],['cn','Cách nhiệt, sơn phủ','t','','Tháo cách nhiệt, sơn epoxy 250 µm'],['ta','Chất tiếp âm cho phép','t','','Loại chịu nhiệt, ít clorua'],['gg','Giàn giáo, tiếp cận','t','','Giàn giáo cao 12 m']]}];
+const FL=CSG.flatMap(g=>g.f);
+const sample=()=>Object.fromEntries(FL.map(f=>[f[0],f[4]]));
+let cs=LS.get('cldCS',null);if(!cs){cs=sample();LS.set('cldCSs',1)}
+const num=(v,d)=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>0?n:d};
+function fHTML(f){const[id,l,t,u]=f;let inp;
+ if(t==='s')inp=`<select id="f_${id}"><option value="">Chọn…</option>${u.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(t==='n')inp=`<div class="u"><input id="f_${id}" type="text" inputmode="decimal"><span>${u}</span></div>`;
+ else inp=`<input id="f_${id}" type="text">`;
+ return `<div class="fld" id="w_${id}"><label for="f_${id}">${l}</label>${inp}</div>`}
+function csRender(){$('cs').innerHTML=CSG.map((g,i)=>`<div class="card"><h3>${g.g}<span class="note" id="cg${i}"></span></h3>${g.f.map(fHTML).join('')}</div>`).join('');
+ for(const f of FL){const el=$('f_'+f[0]);el.value=cs[f[0]]??'';el.addEventListener('input',()=>{cs[f[0]]=el.value;LS.set('cldCS',cs);csUpd()})}csUpd()}
+function csUpd(){let n=0;CSG.forEach((g,i)=>{let k=0;for(const f of g.f){const ok=String(cs[f[0]]??'').trim()!=='';k+=ok;$('w_'+f[0]).classList.toggle('empty',!ok)}n+=k;$('cg'+i).textContent=k+'/'+g.f.length});
+ $('csPct').textContent=n+'/'+FL.length+' mục';$('csBar').style.width=(n/FL.length*100)+'%';
+ $('csNote').textContent=LS.get('cldCSs',0)?'Đang dùng bộ dữ liệu mẫu giả định làm điểm xuất phát; thay bằng số liệu thật của thiết bị.':''}
+$('csSample').onclick=()=>{cs=sample();LS.set('cldCS',cs);LS.set('cldCSs',1);csRender()};
+$('csClear').onclick=()=>{cs={};LS.set('cldCS',cs);LS.del('cldCSs');csRender()};
+$('csCopy').onclick=()=>copy('CHECK SHEET THU THẬP DỮ LIỆU\n'+CSG.map(g=>'\n'+g.g.toUpperCase()+'\n'+g.f.map(f=>`- ${f[1]}: ${String(cs[f[0]]??'').trim()||'(chưa có)'}${f[2]==='n'&&cs[f[0]]?' '+f[3]:''}`).join('\n')).join('\n'),$('csMsg'));
+csRender();
+
+/* ---------- Thống nhất ---------- */
+const AG=[
+['a1','Mục tiêu và cơ chế hư hỏng cần phát hiện','Bong tách, nứt dưới clad, HTHA hay ăn mòn dưới clad? Mỗi mục tiêu cần phản xạ riêng trên mẫu.',2,'Bong tách và HTHA, ưu tiên từ OD'],
+['a2','Tiêu chuẩn và phiên bản áp dụng','ASME V Art.4 (năm nào), API 510, API RP 941, quy trình riêng của chủ đầu tư?',1,'Chờ khách gửi quy trình nội bộ'],
+['a3','Vùng kiểm tra và mặt tiếp cận','Chỉ từ OD khi vận hành, hay cả từ ID khi dừng máy? Nhiệt độ bề mặt?',2,'OD, bề mặt khoảng 80 °C'],
+['a4','Kỹ thuật và thiết bị','UT thường, PAUT, TOFD, TFM, AUBT? Tần số, đầu dò, phần mềm?',1,''],
+['a5','Loại mẫu và mức độ demo','Khối hiệu chuẩn có clad, mẫu có phản xạ nhân tạo, hay thử nghiệm năng lực mù với khuyết tật thật?',1,'Đề xuất khối có phản xạ nhân tạo'],
+['a6','Danh mục phản xạ và dung sai','Theo bản vẽ nháp; ai duyệt, duyệt trong bao lâu?',0,''],
+['a7','Tiêu chí đạt của demo','Ví dụ: phát hiện 100% phản xạ ≥ Ø3 mm; sai số vị trí ±2 mm; sai số chiều cao ±1 mm.',0,''],
+['a8','Tiêu chí ghi nhận và chấp nhận trên thiết bị','Ngưỡng ghi nhận, ngưỡng báo cáo; ai đánh giá tiếp (API 579 nếu cần)?',0,''],
+['a9','Vật liệu phôi và nguồn cung','Khách cấp tấm thừa hoặc phần cắt lỗ vòi, hay bên ta mua?',0,''],
+['a10','Chi phí và quyền sở hữu mẫu','Ai trả; mẫu thuộc về ai sau dự án; có được dùng cho khách khác?',0,''],
+['a11','Tiến độ, địa điểm, người chứng kiến','Demo tại xưởng hay hiện trường; có bên thứ ba chứng kiến không?',0,''],
+['a12','Năng lực nhân sự và hiệu chuẩn thiết bị','Chứng chỉ ISO 9712 hoặc ASNT, chứng chỉ PAUT/TOFD; giấy hiệu chuẩn còn hạn.',0,''],
+['a13','Hồ sơ nộp và định dạng dữ liệu','Quy trình, bản vẽ hoàn công, biên bản, báo cáo demo, file dữ liệu gốc.',0,''],
+['a14','Xử lý khi chưa có mẫu','Khách chấp nhận giới hạn bằng văn bản? Kiểm tra bổ sung từ ID khi dừng máy?',0,''],
+['a15','Bảo mật và quyền dùng dữ liệu','Được dùng hình ảnh, dữ liệu cho đào tạo nội bộ không?',0,'']];
+const ST=['Chưa bàn','Đang trao đổi','Đã thống nhất'];
+let ag=LS.get('cldAG',null);if(!ag){ag={};for(const a of AG)ag[a[0]]={s:a[3],n:a[4]}}
+function agRender(){$('agBody').innerHTML=AG.map(a=>`<tr><td>${a[1]}</td><td>${a[2]}</td><td><select id="s_${a[0]}" aria-label="Trạng thái">${ST.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></td><td><input id="n_${a[0]}" type="text" aria-label="Ghi chú"></td></tr>`).join('');
+ for(const a of AG){const s=$('s_'+a[0]),n=$('n_'+a[0]);s.value=ag[a[0]]?.s??0;n.value=ag[a[0]]?.n??'';
+  s.onchange=()=>{ag[a[0]]={...ag[a[0]],s:+s.value};LS.set('cldAG',ag);agSum()};n.oninput=()=>{ag[a[0]]={...ag[a[0]],n:n.value};LS.set('cldAG',ag)}}agSum()}
+function agSum(){const c=[0,0,0];for(const a of AG)c[ag[a[0]]?.s??0]++;const cl=['t-no','t-warn','t-ok'];
+ $('agSum').innerHTML=ST.map((s,i)=>`<div><small><span class="tag ${cl[i]}">${s}</span></small><strong>${c[i]}</strong></div>`).join('')}
+$('agCopy').onclick=()=>copy('NHỮNG ĐIỀU CẦN THỐNG NHẤT\n'+AG.map((a,i)=>`${i+1}. ${a[1]} [${ST[ag[a[0]]?.s??0]}]${ag[a[0]]?.n?': '+ag[a[0]].n:''}`).join('\n'),$('agMsg'));
+agRender();
+
+/* ---------- Bản vẽ nháp ---------- */
+let dwRows=[];
+function sheet(){
+ const T=num(cs.T,40),CT=num(cs.CT,3),D=num(cs.D,2400),Tt=T+CT,r1=v=>Math.round(v*10)/10;
+ const L=Math.max(320,Math.ceil(3*Tt/10)*10),W=150;
+ const sdh=Tt<=25?2.4:Tt<=50?3.2:Tt<=100?4.8:r1(4.8+1.6*Math.ceil((Tt-100)/50));
+ const nOD=r1(.02*Tt),nID=r1(.02*Tt+CT),c1=r1(Math.min(CT+5,Tt/2)),pb=r1(Tt-(CT+5));
+ const xp=f=>Math.round(L*f);
+ const R=[
+ {id:'N1',k:'nOD',x:xp(.047),d:nOD,ty:'Rãnh khía',sz:`sâu ${fmt(nOD)} × dài 25`,dp:`0–${fmt(nOD)}`,fc:'OD',pu:'Độ nhạy góc, mặt OD'},
+ {id:'S1',k:'sdh',x:xp(.125),d:r1(Tt/4),ty:'Lỗ khoan cạnh',sz:`Ø${fmt(sdh)} × sâu 100`,dp:fmt(r1(Tt/4)),fc:'Mặt bên',pu:'Đường DAC/TCG'},
+ {id:'S2',k:'sdh',x:xp(.203),d:r1(Tt/2),ty:'Lỗ khoan cạnh',sz:`Ø${fmt(sdh)} × sâu 100`,dp:fmt(r1(Tt/2)),fc:'Mặt bên',pu:'Đường DAC/TCG'},
+ {id:'S3',k:'sdh',x:xp(.281),d:r1(3*Tt/4),ty:'Lỗ khoan cạnh',sz:`Ø${fmt(sdh)} × sâu 100`,dp:fmt(r1(3*Tt/4)),fc:'Mặt bên',pu:'Đường DAC/TCG'},
+ {id:'P1',k:'fID',x:xp(.375),dia:10,d:pb,ty:'Lỗ đáy phẳng',sz:'Ø10',dp:fmt(pb)+' (đáy)',fc:'ID (clad)',pu:'Ăn mòn dưới clad'},
+ {id:'D1',k:'fID',x:xp(.469),dia:6,d:T,ty:'Lỗ đáy phẳng',sz:'Ø6, đáy tại mặt phân cách',dp:fmt(T)+' (đáy)',fc:'ID (clad)',pu:'Bong tách nhỏ (từ OD)'},
+ {id:'D2',k:'fID',x:xp(.5625),dia:12,d:T,ty:'Lỗ đáy phẳng',sz:'Ø12, đáy tại mặt phân cách',dp:fmt(T)+' (đáy)',fc:'ID (clad)',pu:'Bong tách lớn (từ OD)'},
+ {id:'D3',k:'fOD',x:xp(.656),dia:6,d:T,ty:'Lỗ đáy phẳng',sz:'Ø6, đáy tại mặt phân cách',dp:'0–'+fmt(T),fc:'OD',pu:'Bong tách (từ clad)'},
+ {id:'C1',k:'nID',x:xp(.734),d:c1,ty:'Rãnh EDM',sz:`0,3 × cao ${fmt(c1)} × dài 20`,dp:`${fmt(r1(Tt-c1))}–${fmt(Tt)}`,fc:'ID (clad)',pu:'Nứt xuyên clad'},
+ {id:'N2',k:'nID',x:xp(.797),d:nID,ty:'Rãnh khía',sz:`sâu ${fmt(nID)} × dài 25`,dp:`${fmt(r1(Tt-nID))}–${fmt(Tt)}`,fc:'ID (clad)',pu:'Độ nhạy phía clad'},
+ {id:'T1',k:'thin',x:xp(.89),d:r1(CT/2),ty:'Vùng mỏng clad',sz:`30 × 60, còn ${fmt(r1(CT/2))}`,dp:`${fmt(r1(T+CT/2))}–${fmt(Tt)}`,fc:'ID (clad)',pu:'Clad bị mỏng'}];
+ dwRows=R;
+ const cut=s=>{s=String(s??'').trim()||'chưa có';return esc(s.length>30?s.slice(0,29)+'…':s)};
+ const s=Math.min(420/L,190/W),ox=60,oy=110,sx=s,sy=Math.min(3.2,120/Tt),sox=60,soy=372;
+ const PX=x=>ox+x*s,PY=y=>oy+y*s,SX=x=>sox+x*sx,SY=z=>soy+z*sy;
+ const ink='#111',red='#c62a20',mut='#555';
+ let o=`<svg viewBox="0 0 1100 800" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro,Arial,sans-serif" role="img" aria-label="Bản vẽ nháp khối mẫu">
+ <defs><pattern id="sh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#888" stroke-width="1"/></pattern><pattern id="sc" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="4" height="4" fill="#dfe6ea"/><line x1="0" y1="0" x2="0" y2="4" stroke="#7d8f9b" stroke-width="1"/></pattern>
+ <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${ink}"/></marker></defs>
+ <rect x="8" y="8" width="1084" height="784" fill="#fff" stroke="${ink}" stroke-width="2"/><rect x="16" y="16" width="1068" height="768" fill="none" stroke="${ink}" stroke-width=".8"/>
+ <text x="1072" y="40" text-anchor="end" font-size="15" font-weight="700" fill="${red}">BẢN NHÁP – KHÔNG DÙNG ĐỂ CHẾ TẠO</text>
+ <text x="${ox}" y="44" font-size="14" font-weight="700" fill="${ink}">HÌNH CHIẾU BẰNG (nhìn từ mặt OD)</text>`;
+ // plan
+ o+=`<rect x="${PX(0)}" y="${PY(0)}" width="${L*s}" height="${W*s}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+ o+=`<line x1="${PX(0)-20}" y1="${PY(W/2)}" x2="${PX(L)+20}" y2="${PY(W/2)}" stroke="${ink}" stroke-width=".8" stroke-dasharray="14 3 2 3"/>`;
+ for(const e of [[PX(0)-20,'A'],[PX(L)+20,'A']])o+=`<line x1="${e[0]}" y1="${PY(W/2)}" x2="${e[0]}" y2="${PY(W/2)-16}" stroke="${ink}" stroke-width="1.4" marker-end="url(#ar)"/><text x="${e[0]}" y="${PY(W/2)+16}" text-anchor="middle" font-size="13" font-weight="700">${e[1]}</text>`;
+ R.forEach((r,i)=>{const x=PX(r.x),cy=PY(W/2),hd='4 3';let m='';
+  if(r.k==='sdh')m=`<line x1="${x}" y1="${PY(W)}" x2="${x}" y2="${PY(W-100)}" stroke="${red}" stroke-width="1.6" stroke-dasharray="${hd}"/>`;
+  else if(r.k==='fID')m=`<circle cx="${x}" cy="${cy}" r="${Math.max(3,r.dia/2*s)}" fill="none" stroke="${red}" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+  else if(r.k==='fOD')m=`<circle cx="${x}" cy="${cy}" r="${Math.max(3,r.dia/2*s)}" fill="none" stroke="${red}" stroke-width="1.6"/>`;
+  else if(r.k==='nOD')m=`<line x1="${x}" y1="${PY(W/2-12.5)}" x2="${x}" y2="${PY(W/2+12.5)}" stroke="${red}" stroke-width="2.4"/>`;
+  else if(r.k==='nID')m=`<line x1="${x}" y1="${PY(W/2-(r.id==='C1'?10:12.5))}" x2="${x}" y2="${PY(W/2+(r.id==='C1'?10:12.5))}" stroke="${red}" stroke-width="2" stroke-dasharray="3 2"/>`;
+  else m=`<rect x="${PX(r.x-15)}" y="${PY(W/2-30)}" width="${30*s}" height="${60*s}" fill="none" stroke="${red}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+  const ly=i%2?72:90;o+=m+`<line x1="${x}" y1="${ly+4}" x2="${x}" y2="${PY(0)}" stroke="${red}" stroke-width=".6"/><text x="${x}" y="${ly}" text-anchor="middle" font-size="12" font-weight="700" fill="${red}">${r.id}</text>`});
+ const dy=PY(W)+22;o+=`<line x1="${PX(0)}" y1="${dy}" x2="${PX(L)}" y2="${dy}" stroke="${ink}" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${PX(L/2)}" y="${dy-5}" text-anchor="middle" font-size="12">${L}</text>`;
+ const dx0=PX(0)-34;o+=`<line x1="${dx0}" y1="${PY(0)}" x2="${dx0}" y2="${PY(W)}" stroke="${ink}" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${dx0-6}" y="${PY(W/2)}" text-anchor="middle" font-size="12" transform="rotate(-90 ${dx0-6} ${PY(W/2)})">${W}</text>`;
+ // section
+ o+=`<text x="${sox}" y="${soy-24}" font-size="14" font-weight="700">MẶT CẮT A-A <tspan font-weight="400" fill="${mut}">(chiều dày phóng đại ×${fmt(sy/sx,1)})</tspan></text>`;
+ o+=`<rect x="${SX(0)}" y="${SY(0)}" width="${L*sx}" height="${T*sy}" fill="url(#sh)" stroke="${ink}" stroke-width="1.4"/><rect x="${SX(0)}" y="${SY(T)}" width="${L*sx}" height="${CT*sy}" fill="url(#sc)" stroke="${ink}" stroke-width="1.4"/>`;
+ const t1=R.find(r=>r.k==='thin');o+=`<rect x="${SX(t1.x-15)}" y="${SY(T+CT/2)}" width="${30*sx}" height="${CT/2*sy+1}" fill="#fff" stroke="${red}" stroke-width="1.2"/>`;
+ for(const r of R){const x=SX(r.x);
+  if(r.k==='sdh')o+=`<circle cx="${x}" cy="${SY(r.d)}" r="${Math.max(2.5,sdh/2*sx)}" fill="#fff" stroke="${red}" stroke-width="1.4"/>`;
+  else if(r.k==='fID')o+=`<rect x="${x-r.dia/2*sx}" y="${SY(r.d)}" width="${r.dia*sx}" height="${(Tt-r.d)*sy}" fill="#fff" stroke="${red}" stroke-width="1.4"/>`;
+  else if(r.k==='fOD')o+=`<rect x="${x-r.dia/2*sx}" y="${SY(0)}" width="${r.dia*sx}" height="${r.d*sy}" fill="#fff" stroke="${red}" stroke-width="1.4"/>`;
+  else if(r.k==='nOD')o+=`<line x1="${x}" y1="${SY(0)}" x2="${x}" y2="${SY(r.d)+1.5}" stroke="${red}" stroke-width="2.4"/>`;
+  else if(r.k==='nID')o+=`<line x1="${x}" y1="${SY(Tt)}" x2="${x}" y2="${SY(Tt-r.d)}" stroke="${red}" stroke-width="2.4"/>`}
+ const sdx=SX(0)-30;o+=`<line x1="${sdx}" y1="${SY(0)}" x2="${sdx}" y2="${SY(Tt)}" stroke="${ink}" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${sdx-6}" y="${SY(Tt/2)}" text-anchor="middle" font-size="12" transform="rotate(-90 ${sdx-6} ${SY(Tt/2)})">${fmt(Tt)}</text>`;
+ o+=`<text x="${SX(L)+8}" y="${SY(T/2)+4}" font-size="12">Thép nền ${fmt(T)}</text><text x="${SX(L)+8}" y="${SY(T+CT/2)+4}" font-size="12">Clad ${fmt(CT)}</text><text x="${SX(L)+8}" y="${SY(0)-4}" font-size="11" fill="${mut}">OD (mặt quét)</text><text x="${SX(L)+8}" y="${SY(Tt)+14}" font-size="11" fill="${mut}">ID</text>`;
+ // detail B
+ const bx=575,by=120,bw=180,k=Math.min(bw/30,150/(CT+8)),bh=(CT+8)*k,BX=x=>bx+(x+15)*k,BY=z=>by+(z-(T-8))*k;
+ o+=`<text x="${bx}" y="${by-26}" font-size="14" font-weight="700">CHI TIẾT B <tspan font-weight="400" fill="${mut}">(D1, phóng to)</tspan></text>`;
+ o+=`<rect x="${bx}" y="${by}" width="${bw}" height="${8*k}" fill="url(#sh)" stroke="${ink}"/><rect x="${bx}" y="${BY(T)}" width="${bw}" height="${CT*k}" fill="url(#sc)" stroke="${ink}"/>`;
+ o+=`<rect x="${BX(-3)}" y="${BY(T)}" width="${6*k}" height="${CT*k+1}" fill="#fff" stroke="${red}" stroke-width="1.6"/>`;
+ o+=`<line x1="${BX(-3)}" y1="${BY(T)-14}" x2="${BX(3)}" y2="${BY(T)-14}" stroke="${ink}" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${BX(0)}" y="${BY(T)-19}" text-anchor="middle" font-size="12">Ø6</text>`;
+ o+=`<line x1="${BX(9)}" y1="${BY(T)}" x2="${BX(9)}" y2="${BY(Tt)}" stroke="${ink}" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${BX(9)+6}" y="${BY(T+CT/2)+4}" font-size="12">${fmt(CT)}</text>`;
+ o+=`<text x="${bx}" y="${by+bh+20}" font-size="11.5" fill="${ink}">Đáy phẳng nằm đúng mặt phân cách,</text><text x="${bx}" y="${by+bh+35}" font-size="11.5">dung sai +0 / −0,2 mm (giả định).</text>`;
+ // notes
+ const ns=['GHI CHÚ',`1. Thép nền: ${cut(cs.vl)}, dày ${fmt(T)} mm.`,`2. Clad: ${cut(cs.vlc)}, ${fmt(CT)} mm ±3 mm;`,`   phương pháp: ${cut(cs.pp)}.`,`3. Nhiệt luyện: ${cs.pwht==='Có'?'PWHT như thiết bị':'theo chứng chỉ vật liệu'}.`,'4. Dung sai đường kính lỗ ±0,8 mm.','5. Rãnh khía sâu 1,6–2,2% T; rãnh phía','   clad cộng thêm chiều dày clad.','6. Khắc mã khối và mã phản xạ trên mặt','   bên, không khắc trên mặt quét.','7. Mặt quét OD Ra ≤ 6,3 µm; mặt clad','   giữ hiện trạng như thiết bị.',D<=500?`8. ID ${fmt(D,0)} mm ≤ 500: cần khối cong.`:`8. ID ${fmt(D,0)} mm > 500: dùng khối phẳng.`,'9. Lỗ khoan cạnh theo bảng T-434.2.1.','10. Kích thước tính bằng mm.'];
+ o+=`<line x1="790" y1="60" x2="790" y2="630" stroke="${ink}" stroke-width=".6"/>`+ns.map((t,i)=>`<text x="804" y="${90+i*21}" font-size="${i?12:14}" font-weight="${i?400:700}" xml:space="preserve">${t}</text>`).join('');
+ // table
+ const ty=566,cx=[24,62,170,350,398,494,594],hd=['Mã','Loại','Kích thước (mm)','x (mm)','Sâu từ OD','Gia công từ','Mục đích'];
+ o+=`<text x="24" y="${ty-12}" font-size="14" font-weight="700">BẢNG PHẢN XẠ</text><line x1="20" y1="${ty+6}" x2="770" y2="${ty+6}" stroke="${ink}" stroke-width="1.4"/>`+hd.map((h,i)=>`<text x="${cx[i]}" y="${ty}" font-size="12" font-weight="700">${h}</text>`).join('');
+ R.forEach((r,i)=>{const y=ty+22+i*18;o+=[r.id,r.ty,r.sz,r.x,r.dp,r.fc,r.pu].map((v,j)=>`<text x="${cx[j]}" y="${y}" font-size="12" ${j===0?`fill="${red}" font-weight="700"`:''}>${esc(v)}</text>`).join('')+`<line x1="20" y1="${y+6}" x2="770" y2="${y+6}" stroke="#ccc" stroke-width=".6"/>`});
+ // title block
+ const tb=[['Tên','KHỐI MẪU UT CÓ CLAD'],['Số bản vẽ','CLD-01 · Rev A (nháp)'],['Thiết bị',cut(cs.tag)],['Kích thước',`${L} × ${W} × ${fmt(Tt)} mm`],['Tỷ lệ','Không theo tỷ lệ'],['Ngày','01/12/2026'],['Vẽ / Kiểm / Duyệt','……… / ……… / ………']];
+ o+=`<rect x="790" y="636" width="290" height="146" fill="none" stroke="${ink}" stroke-width="1.4"/>`+tb.map((r,i)=>`<line x1="790" y1="${636+i*20.8}" x2="1080" y2="${636+i*20.8}" stroke="${ink}" stroke-width=".5"/><text x="798" y="${651+i*20.8}" font-size="11" fill="${mut}">${r[0]}</text><text x="900" y="${651+i*20.8}" font-size="12" font-weight="${i<2?700:400}">${r[1]}</text>`).join('')+`<line x1="892" y1="636" x2="892" y2="782" stroke="${ink}" stroke-width=".5"/>`;
+ $('sheet').innerHTML=o+'</svg>';
+ $('dwInfo').textContent=`Thông số đang dùng: thép nền ${fmt(T)} mm, clad ${fmt(CT)} mm (${cs.pp||'phương pháp chưa rõ'}), đường kính trong ${fmt(D,0)} mm. Khối dài ${L} mm, lỗ khoan cạnh Ø${fmt(sdh)} mm.`;
+}
+$('dwCsv').onclick=()=>copy('Ma;Loai;Kich thuoc (mm);x (mm);Sau tu OD (mm);Gia cong tu;Muc dich\n'+dwRows.map(r=>[r.id,r.ty,r.sz,r.x,r.dp,r.fc,r.pu].join(';')).join('\n'),$('dwMsg'));
+onView['ban-ve']=sheet;
+
+/* ---------- Lộ trình ---------- */
+const WF=[
+['Tiếp nhận và làm rõ yêu cầu','Quản lý dự án, Level III','Biên bản làm rõ yêu cầu','Hiểu đúng khách cần chứng minh điều gì',2,[]],
+['Thu thập dữ liệu thiết bị','Kỹ sư UT, phía khách','Check sheet đã điền','Đủ ít nhất 90% mục, có bản vẽ chế tạo',5,[0]],
+['Thống nhất phạm vi, kỹ thuật, tiêu chí','Level III, khách hàng','Biên bản thống nhất có ký','Các mục 1–8 ở trạng thái đã thống nhất',3,[1]],
+['Thiết kế mẫu và bản vẽ nháp','Level III','Bản vẽ khối, bảng phản xạ','Bản vẽ khớp mục tiêu và cơ chế hư hỏng',3,[2]],
+['Khách duyệt bản vẽ','Khách hàng','Bản vẽ được duyệt','Có chữ ký duyệt',4,[3]],
+['Viết hoặc cập nhật quy trình UT','Level III','Quy trình UT cho thiết bị có clad','Nêu rõ vùng phủ và giới hạn',5,[2]],
+['Chuẩn bị phôi và vật tư','Mua hàng, xưởng','Phôi, chứng chỉ vật liệu, que hàn','Đúng mác, đủ kích thước',10,[3]],
+['Đắp clad và PWHT (nếu cần)','Xưởng hàn','Biên bản hàn đắp, nhiệt luyện','Chiều dày clad trong dung sai',7,[6]],
+['Kiểm tra phôi trước gia công','Kỹ sư UT','Bản đồ UT, PT phôi','Không có phản xạ tự nhiên gây nhiễu',1,[7]],
+['Gia công phản xạ','Xưởng cơ khí, xưởng EDM thuê','Khối đã gia công, mã khắc','Đúng bản vẽ đã duyệt',5,[8,4]],
+['Kiểm tra lại mẫu, lập hồ sơ hoàn công','Level III','Biên bản đo, bản vẽ hoàn công','Mọi phản xạ trong dung sai',2,[9]],
+['Nghiệm thu mẫu với khách','Khách hàng, Level III','Biên bản nghiệm thu mẫu','Khách ký nghiệm thu',1,[10,5]],
+['Demo kỹ thuật','Đội UT, khách chứng kiến','Báo cáo demo, dữ liệu gốc','Đạt tiêu chí đã thống nhất',1,[11]],
+['Kiểm tra tại hiện trường','Đội UT','Dữ liệu kiểm tra, nhật ký hiệu chuẩn','Kiểm tra hiệu chuẩn đầu, giữa, cuối ca',5,[12]],
+['Báo cáo và đề xuất','Level III','Báo cáo kết quả, khuyến nghị','Khách nhận báo cáo',3,[13]],
+['Lưu trữ dữ liệu và bảo quản mẫu','Quản lý chất lượng','Hồ sơ lưu, mẫu bảo quản','Mẫu có nhãn, chống gỉ',1,[14]]];
+const sts=[],ens=[];WF.forEach((w,i)=>{sts[i]=Math.max(0,...w[5].map(d=>ens[d]));ens[i]=sts[i]+w[4]});const TOT=Math.max(...ens);
+let wfd=LS.get('cldWF',{});
+function wfRender(){$('wfTitle').textContent=`Lộ trình từ yêu cầu của khách đến báo cáo: khoảng ${TOT} ngày làm việc`;
+ $('wf').innerHTML=WF.map((w,i)=>`<div><label><input type="checkbox" id="wf${i}" ${wfd[i]?'checked':''}><div><b>${i+1}. ${w[0]}</b><small>Phụ trách: ${w[1]}</small><small>Đầu ra: ${w[2]}</small><small>Điều kiện sang bước sau: ${w[3]}</small></div></label></div><div><div class="track" aria-label="Ngày ${sts[i]+1} đến ${ens[i]}"><i class="${wfd[i]?'dn':''}" style="left:${sts[i]/TOT*100}%;width:${Math.max(1.2,w[4]/TOT*100)}%"></i><em style="${ens[i]/TOT>.75?'right:'+(100-sts[i]/TOT*100+1)+'%':'left:'+(ens[i]/TOT*100+1)+'%'}">ngày ${sts[i]+1}–${ens[i]}</em></div></div>`).join('');
+ WF.forEach((w,i)=>$('wf'+i).onchange=e=>{wfd[i]=e.target.checked;LS.set('cldWF',wfd);wfRender()})}
+$('wfReset').onclick=()=>{wfd={};LS.set('cldWF',wfd);wfRender()};
+wfRender();
+
+/* ---------- Mô phỏng TOFD / PAUT / TFM ---------- */
+const XM=120,ZI=40,ZT=43,ZV=46;
+const TK={tech:'tofd',sc:'htha',pm:'s',tm:'ll',x:{'tofd':70,'paut-s':25,'paut-0':65,'tfm':65}};
+const tkKey=()=>TK.tech==='paut'?'paut-'+TK.pm:TK.tech;
+function scene(sc){const pts=[],hs=[],vs=[];let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+ if(sc==='htha')for(let i=0;i<60;i++)pts.push({x:52+r()*36,z:39.6-Math.pow(r(),1.8)*11,a:.3+r()*.3});
+ if(sc==='hic'){hs.push({x0:30,x1:46,z:18,a:.85},{x0:44,x1:60,z:20.5,a:.85},{x0:58,x1:74,z:23,a:.85});vs.push({x:45,z0:18,z1:20.5,a:.75},{x:59,z0:20.5,z1:23,a:.75})}
+ if(sc==='dis')hs.push({x0:45,x1:80,z:ZI,a:1});
+ return {pts,hs,vs}}
+const shadow=x=>TK.sc==='dis'&&x>=45&&x<=80?.08:TK.sc==='hic'&&x>=30&&x<=74?.55:1;
+function hn(i,j){let h=(Math.imul(i,374761393)+Math.imul(j,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
+const STOPS=[[0,[244,246,251]],[.15,[160,196,234]],[.35,[46,120,200]],[.52,[46,157,79]],[.72,[242,212,61]],[1,[215,55,43]]];
+function cmap(v){v=Math.max(0,Math.min(1,v));for(let k=1;k<STOPS.length;k++){if(v<=STOPS[k][0]){const a=STOPS[k-1],b=STOPS[k],t=(v-a[0])/(b[0]-a[0]);return a[1].map((c,i)=>c+(b[1][i]-c)*t)}}return STOPS[STOPS.length-1][1]}
+function cssCol(v){const e=document.createElement('span');e.style.color='var('+v+')';e.style.display='none';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
+function cv(id){const c=$(id),W=c.clientWidth,H=c.clientHeight;if(!W||!H)return null;const d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(W*d);c.height=Math.round(H*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return {g,W,H}}
+function frame(C,xr,zr){const m={l:40,r:12,t:24,b:24};const pw=C.W-m.l-m.r,ph=C.H-m.t-m.b;return {m,pw,ph,X:x=>m.l+(x-xr[0])/(xr[1]-xr[0])*pw,Z:z=>m.t+(z-zr[0])/(zr[1]-zr[0])*ph}}
+function axes(C,F,xt,zt,xl,zl){const g=C.g;g.fillStyle=cssCol('--mute');g.font='12px "Be Vietnam Pro",sans-serif';g.textAlign='right';g.textBaseline='middle';
+ for(const z of zt)g.fillText(zl?zl(z):z,F.m.l-6,F.Z(z));g.textAlign='center';g.textBaseline='top';if(C.W>=420||true)for(const x of xt)g.fillText(xl?xl(x):x,F.X(x),C.H-F.m.b+6)}
+function material(C,F,xr){const g=C.g;g.fillStyle=cssCol('--steel');g.globalAlpha=.55;g.fillRect(F.X(xr[0]),F.Z(0),F.X(xr[1])-F.X(xr[0]),F.Z(ZI)-F.Z(0));g.fillStyle=cssCol('--clad');g.globalAlpha=.9;g.fillRect(F.X(xr[0]),F.Z(ZI),F.X(xr[1])-F.X(xr[0]),F.Z(ZT)-F.Z(ZI));g.globalAlpha=1;
+ g.strokeStyle=cssCol('--ink');g.setLineDash([4,3]);g.lineWidth=1;g.beginPath();g.moveTo(F.X(xr[0]),F.Z(ZI));g.lineTo(F.X(xr[1]),F.Z(ZI));g.stroke();g.setLineDash([])}
+function flaws(C,F,S,xf){const g=C.g,red=cssCol('--red');g.fillStyle=red;g.strokeStyle=red;g.lineWidth=2.5;
+ for(const p of S.pts){g.beginPath();g.arc(xf(p),F.Z(p.z),1.8,0,7);g.fill()}
+ for(const h of S.hs){g.beginPath();g.moveTo(F.X(h.x0),F.Z(h.z));g.lineTo(F.X(h.x1),F.Z(h.z));g.stroke()}
+ for(const v of S.vs){g.beginPath();g.moveTo(F.X(v.x),F.Z(v.z0));g.lineTo(F.X(v.x),F.Z(v.z1));g.stroke()}}
+function truth(S,p){const C=cv('tkL');if(!C)return;const g=C.g,F=frame(C,[0,XM],[0,ZV]),ink=cssCol('--ink');g.clearRect(0,0,C.W,C.H);
+ material(C,F,[0,XM]);flaws(C,F,S,q=>F.X(q.x));axes(C,F,[0,40,80,120],[0,10,20,30,40]);
+ g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=1;
+ if(TK.tech==='paut'&&TK.pm==='s'){g.fillRect(F.X(p-12),F.m.t-12,F.X(p)-F.X(p-12),10);g.globalAlpha=.16;g.beginPath();g.moveTo(F.X(p),F.Z(0));for(const a of [40,70]){const t=Math.tan(a*Math.PI/180);let xe=p+ZT*t,ze=ZT;if(xe>XM){xe=XM;ze=(XM-p)/t}g.lineTo(F.X(xe),F.Z(ze))}g.closePath();g.fill();g.globalAlpha=.8;
+  for(const a of [40,55,70]){const t=Math.tan(a*Math.PI/180);let xe=p+ZT*t,ze=ZT;if(xe>XM){xe=XM;ze=(XM-p)/t}g.beginPath();g.moveTo(F.X(p),F.Z(0));g.lineTo(F.X(xe),F.Z(ze));g.stroke()}g.globalAlpha=1}
+ else if(TK.tech==='paut'){g.fillRect(F.X(p-20),F.m.t-10,F.X(p+20)-F.X(p-20),8);g.globalAlpha=.14;g.fillRect(F.X(p-20),F.Z(0),F.X(p+20)-F.X(p-20),F.Z(ZT)-F.Z(0));g.globalAlpha=1}
+ else{for(let e=0;e<16;e++){const x=p-16+e*32/15;g.fillRect(F.X(x)-1.5,F.m.t-10,3,8)}g.globalAlpha=.12;g.fillRect(F.X(p-25),F.Z(0),F.X(p+25)-F.X(p-25),F.Z(ZT)-F.Z(0));g.globalAlpha=1;
+  let fpt={x:p,z:25};const c=S.pts.filter(q=>Math.abs(q.x-p)<20);if(c.length)fpt=c[0];else if(S.hs.length){const h=S.hs.find(h=>p>=h.x0&&p<=h.x1);if(h)fpt={x:p,z:h.z}}
+  g.globalAlpha=.6;for(let e=0;e<16;e+=3){const x=p-16+e*32/15;g.beginPath();g.moveTo(F.X(x),F.Z(0));g.lineTo(F.X(fpt.x),F.Z(fpt.z));g.stroke()}g.globalAlpha=1;g.beginPath();g.arc(F.X(fpt.x),F.Z(fpt.z),5,0,7);g.stroke()}
+ g.fillStyle=ink;g.textAlign='left';g.textBaseline='alphabetic';g.font='12px "Be Vietnam Pro",sans-serif';g.fillText('Clad',F.X(2),F.Z(ZT)+14)}
+function image(S,p){const C=cv('tkR');if(!C)return;const g=C.g,F=frame(C,[0,XM],[0,ZV]);g.clearRect(0,0,C.W,C.H);
+ const m=TK.tech==='paut'?(TK.pm==='s'?'pS':'p0'):(TK.tm==='ll'?'tLL':'tTT');
+ const RS={pS:{p:.9,h:.18,v:.65},p0:{p:.65,h:1,v:.08},tLL:{p:1,h:1,v:.1},tTT:{p:.9,h:.45,v:.95}}[m];
+ const NZ={pS:.13,p0:.1,tLL:.05,tTT:.06}[m],CZ={pS:.2,p0:.17,tLL:.09,tTT:.1}[m];
+ const hs=S.hs.map(h=>({...h,r:RS.h}));
+ if(m==='p0'||m==='tLL'||m==='tTT'){hs.push({x0:0,x1:XM,z:ZI,a:.07,r:1});}
+ const bwA=m==='tTT'?.4:m==='pS'?0:1;
+ const pw=Math.max(1,Math.floor(F.pw)),ph=Math.max(1,Math.floor(F.ph));const off=document.createElement('canvas');off.width=pw;off.height=ph;const og=off.getContext('2d'),id=og.createImageData(pw,ph),D=id.data;
+ const bg=[236,240,243];
+ for(let j=0;j<ph;j++){const z=(j+.5)/ph*ZV;for(let i=0;i<pw;i++){const x=(i+.5)/pw*XM;let inside,rr=0;
+  if(m==='pS'){const dx=x-p;const a=Math.atan2(dx,z)*180/Math.PI;inside=dx>0&&a>=40&&a<=70&&z<=ZT;rr=Math.hypot(dx,z)}else if(m==='p0')inside=Math.abs(x-p)<=20;else inside=Math.abs(x-p)<=25;
+  const k=(j*pw+i)*4;if(!inside){D[k]=bg[0];D[k+1]=bg[1];D[k+2]=bg[2];D[k+3]=255;continue}
+  const wl=m==='pS'?.7+.045*rr:m==='p0'?1.3+.05*Math.abs(z-25):.42+.008*z,wa=m==='pS'?.5:m==='p0'?.45:.32;
+  let v=z>ZT?0:hn(i>>1,j>>1)*(z>ZI?CZ:NZ);
+  for(const q of S.pts){const dd=((x-q.x)/wl)**2+((z-q.z)/wa)**2;if(dd<9)v=Math.max(v,q.a*RS.p*Math.exp(-dd))}
+  for(const h of hs){const dx=x<h.x0?h.x0-x:x>h.x1?x-h.x1:0;const dd=(dx/wl)**2+((z-h.z)/wa)**2;if(dd<9)v=Math.max(v,h.a*h.r*Math.exp(-dd))}
+  for(const s of S.vs){const dz=z<s.z0?s.z0-z:z>s.z1?z-s.z1:0;const dd=((x-s.x)/wl)**2+(dz/wa)**2;if(dd<9)v=Math.max(v,s.a*RS.v*Math.exp(-dd))}
+  if(bwA){const dd=((z-ZT)/wa)**2;if(dd<9)v=Math.max(v,bwA*shadow(x)*Math.exp(-dd))}
+  const c=cmap(v);D[k]=c[0];D[k+1]=c[1];D[k+2]=c[2];D[k+3]=255}}
+ og.putImageData(id,0,0);g.imageSmoothingEnabled=true;g.drawImage(off,F.m.l,F.m.t,F.pw,F.ph);
+ g.strokeStyle='rgba(20,25,30,.55)';g.setLineDash([4,3]);g.beginPath();g.moveTo(F.X(0),F.Z(ZI));g.lineTo(F.X(XM),F.Z(ZI));g.stroke();g.setLineDash([]);
+ g.fillStyle=cssCol('--ink');if(m==='pS')g.fillRect(F.X(p-12),F.m.t-12,F.X(p)-F.X(p-12),10);else{const a=m==='p0'?20:16;g.fillRect(F.X(p-a),F.m.t-10,F.X(p+a)-F.X(p-a),8)}
+ axes(C,F,[0,40,80,120],[0,10,20,30,40]);
+ const lab=m==='pS'?'S-scan 40–70° (sóng ngang)':m==='p0'?'Quét tuyến 0° (sóng dọc)':m==='tLL'?'TFM chế độ L-L':'TFM chế độ TT-T';g.textAlign='right';g.textBaseline='alphabetic';g.font='600 12px "Be Vietnam Pro",sans-serif';g.fillText(lab,C.W-F.m.r,14)}
+function tofdGeo(S,x){const C=cv('tkL');if(!C)return;const g=C.g,F=frame(C,[-75,75],[0,ZV]);g.clearRect(0,0,C.W,C.H);material(C,F,[-75,75]);
+ const ink=cssCol('--ink'),red=cssCol('--red'),mute=cssCol('--mute'),Sx=50;
+ g.fillStyle=ink;for(const y of [-Sx,Sx]){g.beginPath();g.moveTo(F.X(y-9),F.m.t-12);g.lineTo(F.X(y+9),F.m.t-12);g.lineTo(F.X(y+5),F.Z(0));g.lineTo(F.X(y-5),F.Z(0));g.closePath();g.fill()}
+ g.strokeStyle=mute;g.lineWidth=1;g.setLineDash([5,4]);g.beginPath();g.moveTo(F.X(-Sx),F.Z(0)+2);g.lineTo(F.X(Sx),F.Z(0)+2);g.stroke();g.setLineDash([]);
+ g.beginPath();g.moveTo(F.X(-Sx),F.Z(0));g.lineTo(F.X(0),F.Z(ZT));g.lineTo(F.X(Sx),F.Z(0));g.stroke();
+ const tips=[];for(const p of S.pts)if(Math.abs(p.x-x)<2.5)tips.push({y:(p.x-x)*2,z:p.z,t:'p'});
+ for(const h of S.hs)if(x>=h.x0&&x<=h.x1)tips.push({y:0,z:h.z,t:'h'});for(const v of S.vs)if(Math.abs(v.x-x)<1.5){tips.push({y:0,z:v.z0,t:'v'},{y:0,z:v.z1,t:'v'})}
+ g.strokeStyle=red;g.fillStyle=red;g.lineWidth=2.5;
+ for(const t of tips){if(t.t==='h'){g.beginPath();g.moveTo(F.X(-8),F.Z(t.z));g.lineTo(F.X(8),F.Z(t.z));g.stroke()}else{g.beginPath();g.arc(F.X(t.y),F.Z(t.z),2,0,7);g.fill()}}
+ const vv=S.vs.find(v=>Math.abs(v.x-x)<1.5);if(vv){g.beginPath();g.moveTo(F.X(0),F.Z(vv.z0));g.lineTo(F.X(0),F.Z(vv.z1));g.stroke()}
+ if(tips.length){const zs=tips.map(t=>t.z);g.lineWidth=1;for(const z of [Math.min(...zs),Math.max(...zs)]){g.beginPath();g.moveTo(F.X(-Sx),F.Z(0));g.lineTo(F.X(0),F.Z(z));g.lineTo(F.X(Sx),F.Z(0));g.stroke()}}
+ g.fillStyle=ink;g.font='12px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('Phát',F.X(-Sx),F.m.t-15);g.fillText('Thu',F.X(Sx),F.m.t-15);
+ g.fillStyle=mute;g.fillText('sóng bề mặt',F.X(0),F.Z(0)+16);axes(C,F,[-50,0,50],[0,10,20,30,40]);
+ g.fillStyle=ink;g.textAlign='left';g.fillText('Clad',F.X(-73),F.Z(ZT)+14)}
+function dscan(S,x){const C=cv('tkR');if(!C)return;const g=C.g;g.clearRect(0,0,C.W,C.H);const Sx=50,c=5.92,tof=(z,dx=0)=>2*Math.sqrt(Sx*Sx+z*z+dx*dx)/c;
+ const tL=tof(0),tB=tof(ZT),t0=tL-.5,t1=tB+.9;const F=frame(C,[0,XM],[t0,t1]);const pw=Math.max(1,Math.floor(F.pw)),ph=Math.max(1,Math.floor(F.ph));
+ const off=document.createElement('canvas');off.width=pw;off.height=ph;const og=off.getContext('2d'),id=og.createImageData(pw,ph),D=id.data;
+ for(let i=0;i<pw;i++){const xx=(i+.5)/pw*XM;const E=[[tL,-.7],[tB,.9*shadow(xx)],[tof(ZI),.07]];
+  for(const p of S.pts){const dx=xx-p.x,a=p.a*.9*Math.exp(-((dx/9)**2));if(a>.02)E.push([tof(p.z,dx),a])}
+  for(const h of S.hs){if(xx>=h.x0&&xx<=h.x1)E.push([tof(h.z),.8*h.a]);for(const e of [h.x0,h.x1]){const dx=xx-e;E.push([tof(h.z,dx),.3*Math.exp(-((dx/9)**2))])}}
+  for(const v of S.vs){const dx=xx-v.x,gg=Math.exp(-((dx/9)**2));E.push([tof(v.z0,dx),.5*gg],[tof(v.z1,dx),-.5*gg])}
+  for(let j=0;j<ph;j++){const t=t0+(j+.5)/ph*(t1-t0);let s=(hn(i,j)-.5)*.06;for(const e of E){const u=t-e[0];if(u>-.45&&u<.45)s+=e[1]*Math.exp(-((u/.11)**2))*Math.sin(2*Math.PI*5*u)}
+   const v=Math.max(0,Math.min(255,128+127*Math.max(-1,Math.min(1,s*1.3))));const k=(j*pw+i)*4;D[k]=D[k+1]=D[k+2]=v;D[k+3]=255}}
+ og.putImageData(id,0,0);g.drawImage(off,F.m.l,F.m.t,F.pw,F.ph);
+ const ds=[0,10,20,30,40];g.fillStyle=cssCol('--mute');g.font='12px "Be Vietnam Pro",sans-serif';g.textAlign='right';g.textBaseline='middle';for(const d of ds)g.fillText(d,F.m.l-6,F.Z(tof(d)));
+ g.textAlign='center';g.textBaseline='top';for(const q of [0,40,80,120])g.fillText(q,F.X(q),C.H-F.m.b+6);
+ g.strokeStyle=cssCol('--red');g.lineWidth=1.5;g.beginPath();g.moveTo(F.X(x),F.m.t);g.lineTo(F.X(x),F.m.t+F.ph);g.stroke();
+ g.fillStyle=cssCol('--ink');g.textAlign='right';g.textBaseline='alphabetic';g.font='600 12px "Be Vietnam Pro",sans-serif';g.fillText('D-scan TOFD (trục dọc: độ sâu, mm)',C.W-F.m.r,14)}
+const CAP={
+tofd:{htha:'Cụm vi nứt HTHA tạo nhiều cung nhiễu xạ nhỏ chồng nhau ngay trên echo đáy. Vùng sát đáy là vùng chết của TOFD nên khó tách khỏi echo đáy và echo mặt phân cách.',hic:'Mỗi đoạn nứt ngang cho một vệt phẳng có hai đầu cong; đoạn nối đứng cho cặp tín hiệu đỉnh và chân ngược pha, đo được chiều cao từng bậc.',dis:'Bong tách cho vệt phẳng mạnh ở 40 mm, echo đáy bị che trong cùng đoạn: dấu hiệu rõ.'},
+'paut-s':{htha:'Chùm tia nở rộng theo quãng đường: các vi nứt nhập thành một đám mờ biên độ thấp, khó tách khỏi nhiễu hạt và nhiễu lớp đắp.',hic:'Các đoạn nằm ngang phản xạ lệch khỏi đầu dò nên yếu; đoạn đứng nối các bậc hiện rõ hơn.',dis:'Bong tách nằm ngang gần như không thấy bằng chùm góc: cần quét 0°.'},
+'paut-0':{htha:'Quét 0° thấy cụm tán xạ sát mặt phân cách nhưng độ phân giải ngang kém ở vùng xa tiêu điểm.',hic:'Đoạn ngang hiện rõ; echo đáy bị che một phần phía dưới.',dis:'Bong tách cho phản xạ mạnh ở 40 mm và mất echo đáy, phù hợp C-scan diện rộng.'},
+'tfm-ll':{htha:'Hội tụ tại mọi điểm ảnh: từng vi nứt tách riêng, thấy mật độ tăng dần về phía mặt trong.',hic:'Đoạn ngang sắc nét; đoạn đứng mờ ở chế độ trực tiếp L-L. Chuyển sang TT-T để thấy.',dis:'Biên bong tách sắc nét, định cỡ chiều dài tốt.'},
+'tfm-tt':{htha:'Chế độ TT-T dùng phản xạ từ mặt trong; vi nứt vẫn thấy, nhiễu tăng nhẹ.',hic:'Đoạn đứng nối các bậc hiện rõ: thấy đủ hình bậc thang.',dis:'Đoạn phẳng yếu hơn ở chế độ này; dùng kết hợp với L-L.'}};
+const INFO={
+tofd:[['Nguyên lý','Hai đầu dò góc (phát và thu) đặt đối xứng hai bên vùng kiểm tra. Đo thời gian bay của sóng nhiễu xạ từ đỉnh và chân khuyết tật, nên định cỡ chiều cao không phụ thuộc biên độ. Biến thể TULA dùng góc rất thấp, được nghiên cứu năm 2022 đề xuất làm phương pháp phát hiện sơ cấp cho nứt do hydro.'],['Hạn chế với bồn có clad','Có vùng chết gần mặt quét và gần đáy, mà đáy chính là vùng sát clad, nơi HTHA và bong tách bắt đầu. Mặt trong hàn đắp gồ ghề làm echo đáy rộng ra. Mẫu cần: rãnh phía clad và lỗ khoan cạnh sát đáy để xác định vùng chết.']],
+paut:[['Nguyên lý','Điều khiển góc và tiêu điểm chùm tia bằng trễ thời gian trên từng phần tử. Quét quạt (S-scan) cho mối hàn và nứt đứng; quét tuyến 0° và C-scan cho khuyết tật nằm ngang và bong tách diện rộng. PAUT hội tụ tần số cao đang được dùng cho HTHA cùng với FMC/TFM.'],['Hạn chế và yêu cầu mẫu','Chùm tia nở rộng theo quãng đường nên cụm vi nứt nhỏ bị nhập lại; chùm góc khó thấy khuyết tật nằm ngang. Mẫu cần: dãy lỗ khoan cạnh để lập TCG, lỗ đáy phẳng tại mặt phân cách, rãnh phía clad.']],
+tfm:[['Nguyên lý','Thu toàn bộ ma trận phát–thu (FMC), rồi tái tạo ảnh bằng cách hội tụ tại từng điểm ảnh. Có thể dùng nhiều chế độ sóng, kể cả chế độ phản xạ qua mặt đáy (TT-T) để thấy nứt đứng. Nghiên cứu năm 2022 cho thấy TFM phát hiện được vết nứt cỡ khoảng 200 µm và khuyến nghị dùng TFM để đánh giá chính xác phạm vi nứt.'],['Hạn chế và yêu cầu mẫu','Dữ liệu lớn, quét chậm hơn PAUT. Cần mô hình vận tốc đúng: với clad austenit, chế độ dùng phản xạ mặt trong bị lệch đường truyền. Mẫu cần: như PAUT, thêm phản xạ đứng gần mặt trong để xác nhận chế độ TT-T, và mẫu HTHA thật nếu khách yêu cầu chứng minh khả năng phát hiện.']]};
+$('tkCmp').innerHTML=[['UT 0° thông thường','Kém','Tốt với đoạn ngang','Tốt với vùng lớn','Kém','Khối có clad, lỗ đáy phẳng tại mặt phân cách'],['PAUT (0° và S-scan)','Trung bình','Tốt','Tốt (0°, C-scan)','Trung bình','Dãy lỗ khoan cạnh cho TCG, lỗ đáy phẳng, rãnh phía clad'],['TOFD','Trung bình, vướng vùng chết đáy','Tốt','Trung bình','Rất tốt (chiều cao)','Rãnh phía clad, lỗ khoan cạnh sát đáy'],['TFM','Tốt','Rất tốt','Tốt','Tốt','Như PAUT, thêm phản xạ đứng; mẫu HTHA thật'],['AUBT (tán xạ, vận tốc, phổ)','Chỉ thị gián tiếp','Kém','Không dùng','Không','Vùng tham chiếu cùng vật liệu; mẫu HTHA thật']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+function tkModes(){const el=$('tkMode');if(TK.tech==='paut')el.innerHTML=`<button data-v="s" aria-pressed="${TK.pm==='s'}">S-scan 40–70°</button><button data-v="0" aria-pressed="${TK.pm==='0'}">Quét tuyến 0°</button>`;else if(TK.tech==='tfm')el.innerHTML=`<button data-v="ll" aria-pressed="${TK.tm==='ll'}">L-L trực tiếp</button><button data-v="tt" aria-pressed="${TK.tm==='tt'}">TT-T qua mặt trong</button>`;else el.innerHTML='';
+ el.hidden=TK.tech==='tofd';el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(TK.tech==='paut')TK.pm=b.dataset.v;else TK.tm=b.dataset.v;tkModes();tkDraw()});
+ $('tkX').value=TK.x[tkKey()];$('tkInfo').innerHTML=INFO[TK.tech].map(c=>`<div class="card"><h3>${c[0]}</h3><p style="margin:0">${c[1]}</p></div>`).join('')}
+function tkDraw(){const S=scene(TK.sc),x=TK.x[tkKey()];$('tkXv').textContent=x+' mm';
+ if(TK.tech==='tofd'){tofdGeo(S,x);dscan(S,x);$('tkLc').textContent=`Mặt cắt ngang đường quét tại x = ${x} mm: đầu phát và đầu thu đặt đối xứng; sóng bề mặt và echo đáy làm mốc. Đường đỏ dọc trên D-scan là vị trí này.`}
+ else{truth(S,x);image(S,x);$('tkLc').textContent='Thực tế: vị trí khuyết tật (đỏ) và vùng chùm tia của đầu dò.'}
+ const ck=TK.tech==='tofd'?'tofd':TK.tech==='paut'?'paut-'+TK.pm:'tfm-'+TK.tm;$('tkRc').textContent=CAP[ck][TK.sc]}
+function segBind(id,fn){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+segBind('tkTech',v=>{TK.tech=v;tkModes();tkDraw()});segBind('tkSc',v=>{TK.sc=v;tkDraw()});
+let tkRaf=0;$('tkX').addEventListener('input',e=>{TK.x[tkKey()]=+e.target.value;cancelAnimationFrame(tkRaf);tkRaf=requestAnimationFrame(tkDraw)});
+tkModes();onView['ky-thuat']=tkDraw;
+watch([$('tkL')],tkDraw,'ky-thuat');
+
+/* ---------- AUBT và phổ ---------- */
+const LV=['Không tổn thương','Giai đoạn sớm: bọt metan ở biên hạt','Vi nứt','Vi nứt liên kết'];
+const AU={L:2,dz:12,src:'htha',f:5};
+const atS=f=>.004*Math.pow(f/5,2);
+function auModel(f=AU.f){const {L,dz}=AU,K=[0,.8,8,18][L]*Math.pow(f/5,1.5),g=f/5,z0=ZI-dz;let s=5+f;const r=()=>(s=s*16807%2147483647)/2147483647;const P=[];
+ for(let z=0;z<=ZT;z+=.25){const at=Math.pow(10,-atS(f)*2*z/20);const ref=(z>ZI?6*Math.pow(g,1.2):3*g+1.5*Math.exp(-z/(10/f)))*at;const cur=ref+(z>=z0&&z<=ZI?K*Math.pow((z-z0)/dz,1.4)*at:0);P.push({z,ref,cur,raw:cur*(.35+1.3*r())})}
+ const zone=P.filter(p=>p.z>=z0&&p.z<=ZI),mr=zone.reduce((a,p)=>a+p.ref,0)/zone.length,mc=zone.reduce((a,p)=>a+p.cur,0)/zone.length;
+ const fr=dz/ZI,dV=[0,.002,.015,.035][L],VL=5920*(1-fr*dV),VS=3240*(1-fr*dV*.45),rat=VS/VL,r0=3240/5920;
+ const al=x=>Math.min(60,AU.src==='cpl'?6:AU.src==='grain'?2.5*Math.pow(x/5,3):[0,.25,2,5][L]*(dz/12)*Math.pow(x/5,1.6));
+ const bw=.42*f,Rf=x=>Math.exp(-(((x-f)/bw)**2));let a=0,b=0,c=0,d=0;for(let x=.1;x<=2.4*f;x+=f/80){const R=Rf(x),Dv=R*Math.pow(10,-al(x)/20);a+=x*R;b+=R;c+=x*Dv;d+=Dv}
+ return {P,db:20*Math.log10(mc/mr),mc,att:atS(f)*2*(ZI-dz/2),VL,dVL:(VL/5920-1)*100,rat,drat:(rat/r0-1)*100,fc0:a/b,fc:d>1e-9?c/d:0,al,Rf,z0,f}}
+function svgChart(id,build){const s=$(id);const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.innerHTML=build(W,H)}
+const FUSE={5:'Quét từ OD qua thành dày, sàng lọc diện rộng',10:'Cân bằng giữa độ nhạy vi nứt và độ xuyên; thành khoảng 20–50 mm',15:'Vùng gần mặt quét, thành mỏng, đầu dò hội tụ',20:'Vài mm gần mặt quét: quét từ phía bị tổn thương hoặc trên mẫu cắt; khó xuyên thành dày'};
+function auDraw(){const M=auModel();$('auLv').textContent=AU.L+' · '+LV[AU.L];$('auDv').textContent=AU.dz+' mm';
+ $('auKv').innerHTML=[['Tán xạ vùng sát mặt trong',(M.db>=0?'+':'')+fmt(M.db)+' dB'],['Vận tốc sóng dọc',fmt(M.VL,0)+' m/s'],['Thay đổi vận tốc',fmt(M.dVL,2)+'%'],['Tỷ số Vs/VL',fmt(M.rat,4)+' ('+(M.drat>=0?'+':'')+fmt(M.drat,2)+'%)'],['Tần số tâm echo đáy',fmt(M.fc0)+' → '+(M.fc?fmt(M.fc):'mất')+' MHz']].map(k=>`<div><small>${k[0]}</small><strong>${k[1]}</strong></div>`).join('');
+ const ink='var(--ink)',mute='var(--mute)',red='var(--red)',line='var(--line)';
+ svgChart('auBs',(W,H)=>{const m={l:44,r:12,t:12,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,ym=Math.max(10,Math.ceil(Math.max(...M.P.map(p=>p.raw))/5)*5),X=z=>m.l+z/ZT*pw,Y=v=>m.t+ph-v/ym*ph;
+  let o=`<rect x="${X(M.z0)}" y="${m.t}" width="${X(ZI)-X(M.z0)}" height="${ph}" fill="var(--red)" fill-opacity="${AU.L?.08:0}"/><rect x="${X(ZI)}" y="${m.t}" width="${X(ZT)-X(ZI)}" height="${ph}" fill="var(--clad)" fill-opacity=".35"/>`;
+  const st=ym>40?20:ym>20?10:5;for(let v=0;v<=ym;v+=st)o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="12" fill="${mute}" text-anchor="end">${v}</text>`;
+  for(const z of (W<520?[0,20,40]:[0,10,20,30,40]))o+=`<text x="${X(z)}" y="${H-16}" font-size="12" fill="${mute}" text-anchor="middle">${z}</text>`;
+  o+=`<text x="${m.l+pw}" y="${H-2}" font-size="12" fill="${mute}" text-anchor="end">độ sâu từ OD (mm)</text><text x="${m.l}" y="${H-2}" font-size="12" fill="${mute}">% màn hình, chưa bù TCG · ${M.f} MHz</text>`;
+  const pl=k=>M.P.map(p=>X(p.z).toFixed(1)+','+Y(p[k]).toFixed(1)).join(' ');
+  o+=`<polyline points="${pl('raw')}" fill="none" stroke="${red}" stroke-opacity=".3" stroke-width="1"/><polyline points="${pl('ref')}" fill="none" stroke="${mute}" stroke-width="2"/><polyline points="${pl('cur')}" fill="none" stroke="${red}" stroke-width="2.4"/>`;
+  o+=`<text x="${X(ZI)+3}" y="${m.t+14}" font-size="12" fill="${ink}">clad</text>`;return o});
+ svgChart('auSs',(W,H)=>{const fx=2.4*M.f,m={l:40,r:48,t:12,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,X=f=>m.l+f/fx*pw,Y=v=>m.t+ph-v*ph;const am=Math.max(8,Math.ceil(M.al(fx)/4)*4),YA=v=>m.t+ph-v/am*ph;
+  let o='';for(const v of [0,.5,1])o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="12" fill="${mute}" text-anchor="end">${fmt(v,1)}</text>`;
+  for(const v of [0,am/2,am])o+=`<text x="${m.l+pw+6}" y="${YA(v)+4}" font-size="12" fill="var(--blue)">${fmt(v,0)} dB</text>`;
+  const stp=M.f<=5?2:M.f<=10?4:M.f<=15?6:8;for(let f=0;f<=fx+.01;f+=stp*(W<520?2:1))o+=`<text x="${X(f)}" y="${H-16}" font-size="12" fill="${mute}" text-anchor="middle">${f}</text>`;
+  o+=`<text x="${m.l+pw}" y="${H-2}" font-size="12" fill="${mute}" text-anchor="end">tần số (MHz)</text><text x="${m.l}" y="${H-2}" font-size="12" fill="${mute}">biên độ tương đối</text>`;
+  const fs=[];for(let f=0;f<=fx;f+=fx/240)fs.push(f);
+  o+=`<polyline points="${fs.map(f=>X(f).toFixed(1)+','+Y(M.Rf(f)).toFixed(1)).join(' ')}" fill="none" stroke="${mute}" stroke-width="2"/>`;
+  o+=`<polyline points="${fs.map(f=>X(f).toFixed(1)+','+Y(M.Rf(f)*Math.pow(10,-M.al(f)/20)).toFixed(1)).join(' ')}" fill="none" stroke="${red}" stroke-width="2.4"/>`;
+  o+=`<polyline points="${fs.map(f=>X(f).toFixed(1)+','+YA(M.al(f)).toFixed(1)).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  if(M.fc)o+=`<line x1="${X(M.fc)}" x2="${X(M.fc)}" y1="${m.t}" y2="${m.t+ph}" stroke="${red}" stroke-dasharray="2 3"/>`;return o});
+ const lo=.6*M.f,hi=1.6*M.f,a3=M.al(lo),a8=M.al(hi);let t;
+ if(AU.src==='cpl')t='Suy giảm gần như không đổi theo tần số (khoảng 6 dB ở mọi tần số): do tiếp âm hoặc bề mặt, không phải HTHA. Phổ bị hạ đều, tần số tâm không đổi.';
+ else if(AU.src==='grain')t=`Hạt thô cũng làm suy giảm tăng mạnh theo tần số (${fmt(a3)} dB ở ${fmt(lo)} MHz → ${fmt(a8)} dB ở ${fmt(hi)} MHz), dễ nhầm với HTHA, và càng rõ ở tần số cao. Phân biệt bằng hình dạng tán xạ theo chiều sâu (hạt thô phân bố đều, HTHA tăng về phía mặt trong) và so với vùng tham chiếu.`;
+ else t=AU.L===0?'Không có suy giảm thêm: phổ trùng với tham chiếu.':`Suy giảm tăng theo tần số (${fmt(a3)} dB ở ${fmt(lo)} MHz → ${fmt(a8)} dB ở ${fmt(hi)} MHz), tần số tâm giảm từ ${fmt(M.fc0)} xuống ${M.fc?fmt(M.fc):'gần 0'} MHz: phù hợp với HTHA, nhưng phải so với vùng tham chiếu cùng vật liệu và cùng chiều dày clad.`;
+ $('auSc').textContent='Xám: phổ tham chiếu. Đỏ: phổ echo đáy tại vùng khảo sát. Xanh đứt nét: suy giảm theo tần số (trục phải). '+t;
+ $('auFqT').textContent=`So sánh tần số ở mức tổn thương ${AU.L}, vùng tổn thương ${AU.dz} mm`;
+ $('auFq').innerHTML=[5,10,15,20].map(f=>{const q=auModel(f),cur=f===AU.f;return `<tr${cur?' style="background:color-mix(in srgb,var(--red) 7%,transparent)"':''}><td>${f} MHz${cur?' (đang xem)':''}</td><td>${fmt(5.92/f,2)} / ${fmt(3.24/f,2)} mm</td><td>${(q.db>=0?'+':'')+fmt(q.db)} dB</td><td>${fmt(q.att)} dB</td><td>${fmt(q.mc)}% màn hình</td><td>${FUSE[f]}</td></tr>`}).join('')}
+$('auInfo').innerHTML=[['Các kỹ thuật trong bộ AUBT','<ul class="bul"><li>Tán xạ ngược theo biên độ: tìm vùng có tán xạ vượt ngưỡng.</li><li>Tán xạ lấy trung bình không gian: xem hình dạng theo chiều sâu; HTHA tăng dần về phía mặt tiếp xúc hydro.</li><li>Phụ thuộc tần số của tán xạ: vi nứt tán xạ mạnh hơn ở tần số cao.</li><li>Tỷ số vận tốc sóng ngang/sóng dọc: không phụ thuộc chiều dày. Nghiên cứu năm 1989 cho thấy vận tốc sóng dọc giảm nhiều hơn sóng ngang nên tỷ số tăng.</li><li>Phân tích phổ: suy giảm không tăng theo tần số thì không được hiểu là HTHA. Với mối hàn và HAZ, phổ tín hiệu HTHA tăng theo tần số so với phổ tham chiếu, còn khuyết tật hàn và tạp chất có phổ giống tham chiếu.</li></ul>'],
+['Dùng tần số cao 10, 15, 20 MHz','<ul class="bul"><li>Bước sóng ngắn lại (sóng dọc 0,59 mm ở 10 MHz, 0,30 mm ở 20 MHz) nên vi nứt nhỏ tán xạ mạnh hơn: độ tương phản giữa vùng tổn thương và vùng sạch tăng.</li><li>Đổi lại, suy giảm của thép và nhiễu hạt tăng nhanh theo tần số: tín hiệu tới vùng sát mặt trong yếu đi khi quét từ OD qua thành dày, và hạt thô dễ bị nhầm với HTHA.</li><li>Lớp clad hàn đắp có hạt austenit thô: ở 15–20 MHz tán xạ của clad gần như che vùng sát mặt phân cách.</li><li>Cách dùng hợp lý: 5 MHz để sàng lọc qua toàn thành, 10 MHz để xác nhận vùng nghi ngờ, 15–20 MHz đầu dò hội tụ cho vùng gần mặt quét, thành mỏng hoặc mẫu cắt.</li></ul>'],
+['Cách đo ở tần số cao','<ul class="bul"><li>Đầu dò băng rộng, xung ngắn; đầu dò kép hoặc hội tụ để đặt tiêu điểm đúng vùng cần đánh giá.</li><li>Bộ lọc của máy phải rộng hơn băng tần đầu dò; tần số lấy mẫu đủ cao để không méo phổ.</li><li>Tiếp âm ổn định (gel đều, lực ép không đổi, hoặc nhúng nước cục bộ) vì sai khác tiếp âm lớn hơn ở tần số cao.</li><li>Đo vùng tham chiếu sạch bằng cùng đầu dò, cùng tần số, cùng nhiệt độ bề mặt và cùng chiều dày clad.</li></ul>'],
+['Giới hạn và lưu ý với bồn có clad','<ul class="bul"><li>Giai đoạn sớm (bọt metan, khử cacbon) gần như không làm đổi tín hiệu (thử mức 1): cần replica kim tương, đo độ cứng hoặc lấy mẫu.</li><li>API RP 941:2016 chấp nhận AVR, TOFD cổ điển và AUBT để kiểm tra HTHA tại hiện trường; hướng mới kết hợp PAUT hội tụ, FMC/TFM và đầu dò mảng kép.</li><li>Clad có vận tốc khác thép nền: tỷ số vận tốc phải loại trừ ảnh hưởng của clad, và phải đo tham chiếu tại vùng cùng chiều dày clad.</li><li>Không tự tạo được mẫu HTHA bằng gia công: cần mẫu cắt từ thiết bị đã thay hoặc dữ liệu vùng tham chiếu sạch trên chính bồn.</li></ul>']].map(c=>`<div class="card"><h3>${c[0]}</h3>${c[1]}</div>`).join('');
+$('auL').addEventListener('input',e=>{AU.L=+e.target.value;auDraw()});$('auD').addEventListener('input',e=>{AU.dz=+e.target.value;auDraw()});
+segBind('auSrc',v=>{AU.src=v;auDraw()});segBind('auF',v=>{AU.f=+v;auDraw()});
+onView['aubt']=auDraw;watch([$('auB'),$('auS')],auDraw,'aubt');
+
+/* ---------- Mối hàn có clad ---------- */
+const WG={ang:60,fl:'F1',x:-60};
+const BV=Math.tan(30*Math.PI/180),xr=z=>z>38?1:1+(38-z)*BV;
+const WFL=[
+{id:'F1',n:'Thiếu ngấu vách phía xa',p:[[xr(22),22],[xr(12),12]]},
+{id:'F2',n:'Thiếu ngấu vách phía gần',p:[[-xr(22),22],[-xr(12),12]]},
+{id:'F3',n:'Nứt chân mối hàn dưới clad',p:[[0,40],[0,34]]},
+{id:'F4',n:'Nứt xuyên clad ra mặt trong',p:[[6,43],[6,36]],corner:true},
+{id:'F5',n:'Bong tách clad cạnh mối hàn',p:[[8,40],[20,40]]},
+{id:'F6',n:'HTHA ở HAZ sát mặt trong',vol:true,c:[11,35.5],r:4.5}];
+function wLegs(xp,ang){const th=ang*Math.PI/180,s=Math.sin(th),c=Math.cos(th),L=ZT/c;return [{P:[xp,0],d:[s,c],L,s0:0},{P:[xp+ZT*Math.tan(th),ZT],d:[s,-c],L,s0:L}]}
+function wHit(f,lg,ang){const w=t=>2+.06*(lg.s0+t);
+ if(f.vol){const q=f.c,dx=q[0]-lg.P[0],dz=q[1]-lg.P[1],t=dx*lg.d[0]+dz*lg.d[1];if(t<0||t>lg.L)return null;const perp=Math.abs(dx*lg.d[1]-dz*lg.d[0]),R=f.r+w(t);if(perp>R)return null;let A=.25*Math.exp(-1.2*(perp/R)**2)*Math.exp(-(lg.s0+t)/400);if(lg.s0>0)A*=.5;return {A,s:lg.s0+t,z:q[1],phi:null}}
+ const [a,b]=f.p,ux=b[0]-a[0],uz=b[1]-a[1],ul=Math.hypot(ux,uz),n=[-uz/ul,ux/ul],N=16;let best=null,inn=0;
+ for(let k=0;k<=N;k++){const q=[a[0]+ux*k/N,a[1]+uz*k/N],dx=q[0]-lg.P[0],dz=q[1]-lg.P[1],t=dx*lg.d[0]+dz*lg.d[1];if(t<0||t>lg.L+.5)continue;const perp=Math.abs(dx*lg.d[1]-dz*lg.d[0]),ww=w(t);if(perp<ww){inn++;const bf=Math.exp(-1.5*(perp/ww)**2);if(!best||bf>best.bf)best={bf,t,z:q[1]}}}
+ let A=0,phi=null,sp=0,zz=0;
+ if(best){phi=Math.acos(Math.min(1,Math.abs(lg.d[0]*n[0]+lg.d[1]*n[1])))*180/Math.PI;A=Math.max(Math.exp(-((phi/12)**2)),.12)*Math.min(1,inn/(N+1)*2.5)*best.bf;sp=lg.s0+best.t;zz=best.z}
+ if(f.corner&&lg.s0===0){const xb=lg.P[0]+ZT*Math.tan(ang*Math.PI/180),dd=Math.abs(xb-f.p[0][0]),ww=w(lg.L)*1.6;if(dd<ww){const c={45:.9,60:.45,70:.35}[ang]*Math.exp(-1.2*(dd/ww)**2);if(c>A){A=c;phi='góc';sp=lg.L;zz=ZT}}}
+ if(!A)return null;if(lg.s0>0)A*=.5;A*=Math.exp(-sp/400);return {A,s:sp,z:zz,phi}}
+function wBest(f,ang){let b1=0,b2=0;for(let x=-240;x<=-3;x+=.5){const L=wLegs(x,ang),h1=wHit(f,L[0],ang),h2=wHit(f,L[1],ang);if(h1&&h1.A>b1)b1=h1.A;if(h2&&h2.A>b2)b2=h2.A}return [b1,b2]}
+const rate=A=>A>=.6?['t-ok','Tốt']:A>=.25?['t-warn','Trung bình']:['t-no','Yếu'];
+const pc=A=>Math.round(A*100)+'%';
+function wTarget(f){return f.vol?f.c:f.corner?[f.p[0][0],ZT]:[(f.p[0][0]+f.p[1][0])/2,(f.p[0][1]+f.p[1][1])/2]}
+function wPlace(k){const f=WFL.find(f=>f.id===WG.fl),q=wTarget(f),t=Math.tan(WG.ang*Math.PI/180);let x=k===1?q[0]-q[1]*t:q[0]-(2*ZT-q[1])*t;WG.x=Math.max(-240,Math.min(-3,Math.round(x*2)/2));$('wX').value=WG.x;wDraw();if(x<-240)$('wRes').insertAdjacentHTML('afterbegin','<p class="note">Vị trí cần thiết vượt dải quét của hình; đã đặt ở mép dải.</p>')}
+function wDraw(){wDraw0();wAscan()}
+function wDraw0(){const s=$('wSvg'),W=s.clientWidth;if(!W)return;const ml=14,mr=14,mt=56,sx=(W-ml-mr)/310,H=Math.round(mt+ZT*sx+46);s.setAttribute('height',H);$('wFig').style.height=H+'px';
+ const X=x=>ml+(x+250)*sx,Z=z=>mt+z*sx,ang=WG.ang,xp=WG.x,L=wLegs(xp,ang),f0=WFL.find(f=>f.id===WG.fl);$('wXv').textContent=fmt(Math.abs(xp),1)+' mm';
+ let o=`<defs><clipPath id="wcl"><rect x="${ml}" y="0" width="${W-ml-mr}" height="${H}"/></clipPath><marker id="war" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--ink)"/></marker></defs>`;
+ o+=`<rect x="${X(-250)}" y="${Z(0)}" width="${310*sx}" height="${ZI*sx}" fill="var(--steel)" fill-opacity=".45"/><rect x="${X(-250)}" y="${Z(ZI)}" width="${310*sx}" height="${(ZT-ZI)*sx}" fill="var(--clad)"/>`;
+ const wp=[[-xr(0),0],[xr(0),0],[1,38],[1,40],[-1,40],[-1,38]].map(p=>X(p[0])+','+Z(p[1])).join(' ');
+ o+=`<polygon points="${wp}" fill="var(--bg)" fill-opacity=".55" stroke="var(--ink)" stroke-width="1"/><path d="M${X(-xr(0)-1)},${Z(0)} Q${X(0)},${Z(0)-2.5*sx} ${X(xr(0)+1)},${Z(0)}" fill="var(--bg)" fill-opacity=".55" stroke="var(--ink)"/>`;
+ for(const sg of [-1,1])o+=`<line x1="${X(sg*(xr(0)+3))}" y1="${Z(0)}" x2="${X(sg*4)}" y2="${Z(ZI)}" stroke="var(--ink)" stroke-opacity=".45" stroke-dasharray="3 3"/>`;
+ o+=`<line x1="${X(-250)}" y1="${Z(ZI)}" x2="${X(60)}" y2="${Z(ZI)}" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="4 3"/>`;
+ // beam
+ let bm='';L.forEach((lg,i)=>{const w0=2+.06*lg.s0,w1=2+.06*(lg.s0+lg.L),p=[-lg.d[1],lg.d[0]],E=[lg.P[0]+lg.d[0]*lg.L,lg.P[1]+lg.d[1]*lg.L];
+  const pts=[[lg.P[0]+p[0]*w0,lg.P[1]+p[1]*w0],[E[0]+p[0]*w1,E[1]+p[1]*w1],[E[0]-p[0]*w1,E[1]-p[1]*w1],[lg.P[0]-p[0]*w0,lg.P[1]-p[1]*w0]].map(q=>X(q[0])+','+Z(q[1])).join(' ');
+  bm+=`<polygon points="${pts}" fill="var(--trace)" fill-opacity="${i?.16:.3}"/><line x1="${X(lg.P[0])}" y1="${Z(lg.P[1])}" x2="${X(E[0])}" y2="${Z(E[1])}" stroke="var(--ink)" stroke-width="1.2" ${i?'stroke-dasharray="6 4"':''}/>`;
+  const mx=lg.P[0]+lg.d[0]*lg.L*.5,mz=lg.P[1]+lg.d[1]*lg.L*.5;bm+=`<text x="${X(mx)-8}" y="${Z(mz)}" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">chân ${i+1}</text>`});
+ o+=`<g clip-path="url(#wcl)">${bm}</g>`;
+ // flaws
+ for(const f of WFL){const on=f.id===WG.fl;const op=on?1:.35,sw=on?3.2:2;
+  if(f.vol){let s2=3;const r=()=>(s2=s2*16807%2147483647)/2147483647;for(let k=0;k<16;k++){const an=r()*6.283,rr=Math.sqrt(r())*f.r;o+=`<circle cx="${X(f.c[0]+Math.cos(an)*rr)}" cy="${Z(f.c[1]+Math.sin(an)*rr*.8)}" r="${on?2.2:1.6}" fill="var(--red)" fill-opacity="${op}"/>`}}
+  else o+=`<line x1="${X(f.p[0][0])}" y1="${Z(f.p[0][1])}" x2="${X(f.p[1][0])}" y2="${Z(f.p[1][1])}" stroke="var(--red)" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const q=wTarget(f);if(on)o+=`<text x="${X(q[0])+8}" y="${Z(q[1])-6}" font-size="12" font-weight="700" fill="var(--red)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${f.id}</text>`}
+ // probe, bounce, dimension
+ o+=`<polygon points="${X(xp-16)},${Z(0)-14} ${X(xp+3)},${Z(0)-14} ${X(xp+3)},${Z(0)} ${X(xp-16)},${Z(0)}" fill="var(--ink)"/><text x="${X(xp-6)}" y="${Z(0)-19}" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">${ang}°</text>`;
+ const xb=xp+ZT*Math.tan(ang*Math.PI/180);if(xb<60)o+=`<circle cx="${X(xb)}" cy="${Z(ZT)}" r="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(xb)+(xb>20?6:0)}" y="${Z(ZT)+18}" font-size="12" fill="var(--mute)" text-anchor="${xb>20?'end':'middle'}">phản xạ tại mặt clad</text>`;
+ o+=`<line x1="${X(xp)}" y1="${mt-38}" x2="${X(0)}" y2="${mt-38}" stroke="var(--ink)" marker-start="url(#war)" marker-end="url(#war)"/><text x="${(X(xp)+X(0))/2}" y="${mt-43}" font-size="12" text-anchor="middle" fill="var(--ink)">${fmt(Math.abs(xp),1)} mm đến tâm mối hàn</text><line x1="${X(0)}" y1="${mt-44}" x2="${X(0)}" y2="${Z(0)}" stroke="var(--ink)" stroke-opacity=".4" stroke-dasharray="2 3"/>`;
+ o+=`<text x="${X(-246)}" y="${Z(ZT)+18}" font-size="12" fill="var(--mute)">Clad đắp phục hồi phủ qua chân mối hàn (mặt trong)</text>`;
+ s.innerHTML=o;
+ // results
+ const leg=(i)=>{const h=wHit(f0,L[i],ang);if(!h)return `<p><b>Chân ${i+1}:</b> không đi qua ${f0.id}.</p>`;const r=rate(h.A);return `<p><b>Chân ${i+1}:</b> chạm ${f0.id} ở độ sâu ${fmt(h.z)} mm, quãng đường âm ${fmt(h.s)} mm, ${h.phi==='góc'?'phản xạ góc tại mặt trong':h.phi===null?'khuyết tật dạng khối':'lệch '+fmt(h.phi,0)+'° so với pháp tuyến mặt khuyết tật'}. Biên độ tương đối <b>${pc(h.A)}</b> <span class="tag ${r[0]}">${r[1]}</span>${i?' · đi qua mặt clad nên giảm và lệch':''}</p>`};
+ const oth=WFL.filter(f=>f.id!==f0.id&&(wHit(f,L[0],ang)||wHit(f,L[1],ang))).map(f=>f.id);
+ $('wRes').innerHTML=`<h3>${f0.id} · ${f0.n}</h3>${leg(0)}${leg(1)}${oth.length?`<p class="note">Chùm tia cũng đi qua: ${oth.join(', ')}.</p>`:''}`;
+ const NT={45:'Góc 45°: chùm đi gần thẳng xuống, quãng đường ngắn, phù hợp thành dày và nửa dưới mối hàn. Phản xạ góc mạnh với nứt hở ra mặt trong; nhưng nứt nằm dưới lớp clad không tạo góc phản xạ nên chỉ còn nhiễu xạ đầu nứt yếu.',60:'Góc 60°: vuông góc với vách vát 30° phía xa ở chân 1 và phía gần ở chân 2, nên mạnh với thiếu ngấu vách. Với bồn có clad, chân 2 phải phản xạ qua mặt clad: chùm bị lệch, tách và suy giảm. Thay chân 2 bằng chân 1 từ phía bên kia mối hàn.',70:'Góc 70°: quãng đường dài, chân 1 đi xa mới tới mặt trong; tốt cho nửa trên mối hàn và vùng gần mặt quét. Phản xạ góc ở mặt trong yếu và chân 2 qua clad rất xa, khó tin cậy.'};
+ $('wNote').innerHTML=`<h3>Ghi chú cho góc ${ang}°</h3><p>${NT[ang]}</p><p class="note">Hiệu chuẩn trên khối có clad với rãnh phía clad sâu 1,6–2,2% T cộng chiều dày clad (ASME V Article 4).</p>`}
+function wTable(){$('wTab').innerHTML=WFL.map(f=>{const r=[45,60,70].map(a=>wBest(f,a));let bi=0;r.forEach((v,i)=>{if(v[0]>r[bi][0])bi=i});
+ let rec;if(f.id==='F5')rec='Đầu dò góc gần như không thấy: dùng 0° hoặc PAUT 0°';else if(f.vol)rec='Biên độ thấp ở mọi góc: dùng TFM, AUBT';else if(r[bi][0]<.25){let b2=0;r.forEach((v,i)=>{if(v[1]>r[b2][1])b2=i});rec=r[b2][1]>=.2?`${[45,60,70][b2]}° chỉ qua chân 2: quét chân 1 từ phía bên kia, thêm TOFD hoặc TFM`:'Góc không phù hợp: dùng TOFD, TFM hoặc kiểm tra từ trong'}else rec=`${[45,60,70][bi]}° chân 1`;
+ return `<tr><td>${f.id} · ${f.n}</td>${r.map(v=>`<td>${pc(v[0])} / ${pc(v[1])}</td>`).join('')}<td>${rec}</td></tr>`}).join('')}
+$('wFl').innerHTML=WFL.map(f=>`<button data-v="${f.id}" aria-pressed="${f.id===WG.fl}" title="${f.n}">${f.id} ${f.n}</button>`).join('');
+segBind('wAng',v=>{WG.ang=+v;wDraw()});segBind('wFl',v=>{WG.fl=v;wDraw()});
+$('wX').addEventListener('input',e=>{WG.x=+e.target.value;wDraw()});$('wL1').onclick=()=>wPlace(1);$('wL2').onclick=()=>wPlace(2);
+$('wTips').innerHTML=[['Khuyến nghị quét mối hàn có clad','<ul class="bul"><li>Ưu tiên chân 1 và quét từ cả hai phía mối hàn; không dựa vào chân 2 vì phải phản xạ qua mặt clad austenit.</li><li>Kết hợp ít nhất hai góc: 45° cho nửa dưới và phản xạ góc, 60° hoặc 70° cho vách vát và nửa trên.</li><li>Bổ sung TOFD hoặc PAUT S-scan có mã hoá vị trí để có dữ liệu lưu và định cỡ chiều cao.</li><li>Đánh dấu vị trí đường hàn và vùng clad phủ qua trên bản vẽ quét trước khi kiểm tra.</li></ul>'],['Khi đầu dò góc không đủ','<ul class="bul"><li>Bong tách clad nằm ngang: dùng 0° hoặc PAUT 0° với C-scan.</li><li>Nứt nằm ngay dưới clad ở chân mối hàn: TOFD, TFM, hoặc đầu dò sóng dọc góc kép (TRL) từ mặt clad khi dừng máy.</li><li>HTHA ở HAZ: TFM, AUBT và phân tích phổ chùm góc (ABSA), xác nhận bằng replica.</li><li>Mặt cap chưa mài hoặc nhiệt độ cao: cân nhắc TOFD hoặc kỹ thuật chịu nhiệt.</li></ul>']].map(c=>`<div class="card"><h3>${c[0]}</h3>${c[1]}</div>`).join('');
+onView['moi-han']=()=>{wDraw();if(!$('wTab').innerHTML)wTable()};watch([document.querySelector('.wwrap'),$('wAsc')],wDraw,'moi-han');
+
+/* ---------- Chọn kỹ thuật ---------- */
+const GO=[['dis','Bong tách clad'],['ucc','Nứt dưới clad'],['htha','HTHA'],['hic','HIC, SOHIC'],['cor','Ăn mòn dưới clad'],['weld','Khuyết tật mối hàn'],['clad','Nứt, mỏng lớp clad']];
+const TQ=[['ut0','UT 0° thông thường'],['ttk','Đo chiều dày UT'],['pa0','PAUT 0° / C-scan'],['pas','PAUT góc (S-scan)'],['tofd','TOFD'],['tfm','FMC/TFM'],['aubt','AUBT (tán xạ, vận tốc, phổ)'],['emat','EMAT'],['vt','VT từ trong'],['pt','PT từ trong'],['eca','ECA từ trong'],['rep','Replica kim tương']];
+const IDO=['vt','pt','eca','rep'];
+const SCB={dis:[4,1,5,1,2,4,0,2,1,0,1,0],ucc:[1,0,2,4,4,5,0,1,0,1,2,1],htha:[1,0,3,3,3,5,4,1,0,0,0,4],hic:[4,1,5,3,4,5,1,2,0,1,0,0],cor:[3,4,5,1,1,3,0,3,4,0,1,0],weld:[1,0,1,5,5,4,0,1,2,3,3,0],clad:[1,2,2,1,1,2,0,1,4,5,5,1]};
+const WHY={ut0:'Đơn giản, nhanh; thấy khuyết tật nằm ngang và bong tách lớn.',ttk:'Đo chiều dày còn lại, theo dõi ăn mòn theo thời gian.',pa0:'Quét diện rộng có mã hoá, lưu C-scan; tốt cho khuyết tật nằm ngang và lập bản đồ.',pas:'Nhiều góc trong một lần quét; tốt cho nứt đứng và mối hàn.',tofd:'Định cỡ chiều cao chính xác, quét nhanh dọc mối hàn.',tfm:'Ảnh hội tụ mọi điểm, độ phân giải cao; phân biệt vi nứt và định cỡ.',aubt:'Chỉ thị gián tiếp thay đổi cấu trúc (tán xạ, vận tốc, phổ) theo API RP 941.',emat:'Không cần chất tiếp âm, làm việc được ở nhiệt độ cao; độ nhạy thấp hơn.',vt:'Thấy phồng, bong, ăn mòn bề mặt clad.',pt:'Nứt hở bề mặt clad.',eca:'Quét nhanh nứt bề mặt và gần bề mặt clad, lưu dữ liệu.',rep:'Xác nhận tổ chức kim loại: khử cacbon, vi nứt, pha sigma.'};
+const SEL={goal:'htha',acc:'od',stg:'conf',tmp:'mid',thk:'mid'};
+const SG=[['goal','Mục tiêu',GO],['acc','Tiếp cận',[['od','Chỉ từ OD (đang vận hành)'],['id','Từ trong (dừng máy)'],['both','Cả hai']]],['stg','Giai đoạn',[['scr','Sàng lọc diện rộng'],['conf','Xác nhận, định vị'],['ffs','Định cỡ cho FFS']]],['tmp','Nhiệt độ bề mặt',[['lo','≤ 60 °C'],['mid','60–150 °C'],['hi','> 150 °C']]],['thk','Chiều dày thành',[['thin','≤ 25 mm'],['mid','25–75 mm'],['thick','> 75 mm']]]];
+function score(c){return TQ.map(([k,n],i)=>{let v=SCB[c.goal][i],note='';
+ if(IDO.includes(k)&&c.acc==='od'){return {k,n,v:0,note:'Cần vào bên trong khi dừng máy'}}
+ if(c.acc==='id'&&['pa0','pas','tofd','tfm','aubt'].includes(k)&&!['dis','clad','cor'].includes(c.goal)){v-=.5;note='Quét từ mặt clad: lớp đắp làm lệch và tán xạ chùm tia'}
+ const st={scr:{pa0:1,ut0:.5,ttk:.5,tofd:.5,emat:.5,tfm:-1,aubt:-.5,rep:-1},conf:{tfm:.5,aubt:c.goal==='htha'?.5:0,rep:.5},ffs:{tofd:1,tfm:1,pas:.5,ut0:-1,aubt:-1,vt:-1}}[c.stg];v+=st[k]||0;
+ if(c.acc!=='id'||!IDO.includes(k)){if(c.tmp==='mid'&&['pa0','pas','tfm','tofd'].includes(k)){v-=.5}if(c.tmp==='hi'){const t={ut0:-1,ttk:-1,pa0:-2,pas:-2,tfm:-2,tofd:-2,aubt:-2,emat:2}[k];if(t){v+=t;if(t<0&&!note)note='Cần đầu dò, nêm và tiếp âm chịu nhiệt'}}}
+ if(c.thk==='thick'){v+={tofd:.5,tfm:-.5,aubt:-.5}[k]||0}if(c.thk==='thin'){v+={tofd:-.5,tfm:.5}[k]||0}
+ return {k,n,v:Math.max(0,Math.min(5,v)),note}}).sort((a,b)=>b.v-a.v)}
+const SUP={dis:['Mẫu: lỗ đáy phẳng tại mặt phân cách (D1, D2, D3).','Xác nhận: C-scan vùng chỉ thị, so với vùng liên kết tốt.','Đầu dò góc gần như không thấy bong tách nằm ngang.'],ucc:['Mẫu: rãnh EDM xuyên clad (C1), rãnh phía clad (N2); nứt thật dưới clad phải mua.','Xác nhận: TOFD hoặc TFM để định cỡ; PT/ECA từ trong nếu nứt hở bề mặt.'],htha:['Mẫu: mẫu HTHA thật hoặc vùng tham chiếu sạch trên chính bồn.','Xác nhận: replica kim tương hoặc lấy mẫu; giai đoạn sớm UT không phát hiện được.','API RP 941:2016 chấp nhận AVR, TOFD cổ điển và AUBT; nghiên cứu năm 2022 đề xuất TULA để phát hiện sơ cấp và TFM để đánh giá chính xác.'],hic:['Mẫu: lỗ đáy phẳng giữa thành; mẫu HIC thật nếu khách yêu cầu chứng minh.','Xác nhận: TFM hoặc TOFD để thấy dạng bậc thang và đoạn nối đứng.'],cor:['Mẫu: rỗ xuyên clad (P1), vùng mỏng clad (T1).','Xác nhận: đo chiều dày từ trong khi dừng máy; lưu bản đồ để so sánh lần sau.'],weld:['Mẫu: khối có clad với lỗ khoan cạnh, rãnh OD và rãnh phía clad (2% T + CT).','Quét chân 1 từ hai phía; xem tab Mối hàn có clad để chọn góc.'],clad:['Mẫu: rãnh phía clad, vùng mỏng clad.','Mục tiêu này chủ yếu cần vào bên trong; từ OD chỉ đánh giá gián tiếp.']};
+function selRender(){$('selG').innerHTML=SG.map(([k,l,o])=>`<span>${l}</span><div class="seg wr" role="group" aria-label="${l}" data-k="${k}">${o.map(x=>`<button data-v="${x[0]}" aria-pressed="${SEL[k]===x[0]}">${x[1]}</button>`).join('')}</div>`).join('');
+ $('selG').querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{SEL[g.dataset.k]=b.dataset.v;selRender()}));
+ const R=score(SEL),top=R.filter(r=>r.v>=2.5).slice(0,6);
+ $('selOut').innerHTML=top.map((r,i)=>`<li><div><b>${i+1}. ${r.n}${i<3&&r.v>=3.5?' · <span class="tag t-ok">Chính</span>':' · <span class="tag t-warn">Bổ sung</span>'}</b><small>${WHY[r.k]}${r.note?' '+r.note+'.':''}</small></div><div><div class="bar"><i style="width:${r.v/5*100}%"></i></div><small>${fmt(r.v)} / 5</small></div></li>`).join('')||'<li>Không có kỹ thuật nào phù hợp với điều kiện này; cần thay đổi mặt tiếp cận hoặc thời điểm kiểm tra.</li>';
+ const ex=R.filter(r=>r.note==='Cần vào bên trong khi dừng máy'&&SCB[SEL.goal][TQ.findIndex(t=>t[0]===r.k)]>=3).map(r=>r.n);
+ let sp=SUP[SEL.goal].map(x=>`<li>${x}</li>`).join('');if(ex.length)sp+=`<li>Kỹ thuật tốt nhưng cần vào bên trong: ${ex.join(', ')}.</li>`;if(SEL.tmp==='hi')sp+='<li>Nhiệt độ bề mặt trên 150 °C: cần đầu dò, nêm và chất tiếp âm chịu nhiệt, quét gián đoạn; vận tốc âm thay đổi theo nhiệt độ nên phải hiệu chuẩn ở nhiệt độ tương đương.</li>';
+ $('selSup').innerHTML=`<ul class="bul">${sp}</ul>`;
+ const base={acc:'both',stg:'conf',tmp:'lo',thk:'mid'};
+ $('selMat').innerHTML=`<thead><tr><th>Mục tiêu</th>${TQ.map(t=>`<th>${t[1].replace(' (tán xạ, vận tốc, phổ)','').replace(' thông thường','')}</th>`).join('')}</tr></thead><tbody>${GO.map(([g,gn])=>{const sc=score({...base,goal:g}),m=Object.fromEntries(sc.map(r=>[r.k,r.v])),t3=sc.slice(0,3).map(r=>r.k);return `<tr><td>${gn}</td>${TQ.map(([k])=>{const v=m[k];return `<td class="c" style="background:color-mix(in srgb,var(--ok) ${Math.round(v/5*55)}%,transparent);${t3.includes(k)?'outline:2px solid var(--ok);outline-offset:-2px':''}">${fmt(v,v%1?1:0)}</td>`}).join('')}</tr>`}).join('')}</tbody>`}
+selRender();
+
+/* ---------- Nguyên lý và lịch sử ---------- */
+const TLD=[['1928','Sokolov (Liên Xô) đề xuất, vài năm sau trình diễn, kỹ thuật siêu âm xuyên qua để tìm khuyết tật kim loại.'],['1942','Firestone (Đại học Michigan) được cấp bằng sáng chế Mỹ 2 280 226 cho thiết bị dò khuyết tật xung–phản hồi; Sproule ở Anh phát triển độc lập cùng thời.'],['1945','Sperry Products giới thiệu Supersonic Reflectoscope, máy dò khuyết tật thương mại đầu tiên.'],['1960s','Bắt đầu nghiên cứu hệ phased array siêu âm; đầu thập niên 1970 có hệ phased array chẩn đoán y tế thương mại.'],['1975','Silk và Liddington công bố kỹ thuật nhiễu xạ đầu nứt, nền tảng của TOFD, phát triển cho ngành hạt nhân Anh.'],['1984','Máy dò khuyết tật số cầm tay đầu tiên (Panametrics EPOCH 2002).'],['1986','Phương pháp tỷ số vận tốc để phát hiện tấn công hydro được công bố (Watanabe và cộng sự, ASTM STP 908).'],['1989','Birring (Southwest Research Institute): HTHA làm giảm vận tốc, sóng dọc giảm nhiều hơn sóng ngang, tán xạ tăng mạnh.'],['2005','Holmes, Drinkwater và Wilcox công bố xử lý dữ liệu mảng bằng TFM; FMC/TFM phát triển trong học thuật từ đây.'],['2010','Vụ nổ thảm khốc tại một nhà máy lọc dầu ở Mỹ thúc đẩy rà soát hướng dẫn về HTHA.'],['2016','API RP 941:2016 đưa đường Nelson mới cho thép cacbon; chấp nhận AVR, TOFD và AUBT để kiểm tra HTHA tại hiện trường.'],['2021','ISO 23865 về sử dụng chung FMC/TFM được ban hành; ISO 23864 cho kiểm tra mối hàn bằng FMC/TFM.'],['2022','Nghiên cứu so sánh: TOFD góc rất thấp (TULA) phù hợp phát hiện sơ cấp nứt do hydro, TFM để đánh giá chính xác.']];
+$('tl').innerHTML=TLD.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('');
+const MT=[
+['UT xung–phản hồi (đầu dò thẳng và góc)','Đầu dò áp điện phát xung siêu âm ngắn và thu lại tiếng vọng. Thời gian bay cho biết vị trí; biên độ so với khối chuẩn (DAC, DGS) cho biết mức phản xạ. Đầu dò góc dùng nêm để khúc xạ thành sóng ngang 45°, 60°, 70°.','Phản xạ tại mặt phân cách do chênh lệch trở kháng âm (Z = ρ·v); khúc xạ và chuyển đổi dạng sóng theo định luật Snell; suy giảm do tán xạ và hấp thụ. Tiêu chuẩn: ASME V Article 4 và 5, ISO 17640, ISO 16810.','Sokolov đề xuất kỹ thuật xuyên qua năm 1928. Firestone được cấp bằng sáng chế thiết bị xung–phản hồi năm 1942; Reflectoscope thương mại ra đời năm 1945. Thập niên 1980 chuyển sang máy số cầm tay.','Máy cầm tay có ghi dữ liệu và mã hoá vị trí, quy trình số hoá có truy vết, AI hỗ trợ phân loại tín hiệu. Vẫn là nền tảng đào tạo và kiểm tra nhanh dù vai trò chính dần chuyển sang kỹ thuật mảng.'],
+['PAUT (siêu âm mảng pha)','Đầu dò gồm nhiều phần tử nhỏ; thiết bị điều khiển trễ phát và thu của từng phần tử để lái góc và hội tụ chùm tia bằng điện tử. Hiển thị quét quạt (S-scan), quét tuyến (L-scan) và C-scan có mã hoá vị trí.','Nguyên lý Huygens và giao thoa: tổng các sóng từ từng phần tử có trễ tạo mặt sóng nghiêng hoặc hội tụ. Tiêu chuẩn: ISO 13588, ASTM E2700, ASME V Article 4 (phụ lục cho PAUT).','Thập niên 1960 bắt đầu nghiên cứu; đầu thập niên 1970 có hệ phased array y tế thương mại. Ban đầu chủ yếu dùng trong y tế vì cơ thể người có cấu trúc dễ dự đoán hơn vật liệu công nghiệp; sau đó lan sang công nghiệp.','Đầu dò ma trận 2D, mảng kép (DLA/DMA) cho vật liệu austenit và clad, nêm mềm thích ứng bề mặt, quét bằng robot, PAUT nhiệt độ cao, mô phỏng để thiết kế quy trình.'],
+['TOFD (nhiễu xạ thời gian bay)','Hai đầu dò sóng dọc góc đặt đối xứng hai bên mối hàn, một phát một thu. Ngoài sóng bề mặt và echo đáy, đầu nứt phát sóng nhiễu xạ; độ sâu đầu nứt tính từ thời gian bay bằng hình học, không dựa vào biên độ.','Nhiễu xạ sóng tại mép khuyết tật; độ sâu d = √((c·t/2)² − S²), với S là nửa khoảng cách hai đầu dò. Tiêu chuẩn: ISO 10863, ASTM E2373, ASME V Article 4 (phụ lục TOFD).','Silk và Liddington công bố kỹ thuật nhiễu xạ đầu nứt năm 1975; TOFD phát triển cho ngành hạt nhân Anh trong thập niên 1970 để đo chiều cao khuyết tật phẳng. Thử nghiệm đối chứng cho sai số định cỡ chiều cao trung bình khoảng +0,5 mm, độ lệch chuẩn 1,8 mm, tốt hơn kỹ thuật giảm 20 dB.','TOFD góc rất thấp (TULA) cho nứt do hydro, TOFD bằng đầu dò mảng kết hợp PAUT, xử lý tín hiệu để thu hẹp vùng chết, TOFD nhiệt độ cao để theo dõi nứt khi vận hành.'],
+['FMC/TFM (thu toàn ma trận, hội tụ toàn phần)','Lần lượt phát từng phần tử và thu trên mọi phần tử, được ma trận n×n tín hiệu (FMC). Thuật toán TFM cộng các tín hiệu với trễ tương ứng để hội tụ tại từng điểm ảnh, cho ảnh hội tụ trên toàn vùng.','Hội tụ khẩu độ tổng hợp (delay-and-sum) dựa trên mô hình vận tốc và đường truyền; nhiều chế độ sóng (L-L, T-T, TT-T) dùng phản xạ qua mặt đáy để thấy nứt đứng. Tiêu chuẩn: ISO 23865:2021, ISO 23864, ASME V Article 4 (phụ lục FMC/TFM).','Nguyên lý FMC được phát triển trong học thuật từ năm 2005 (Holmes, Drinkwater và Wilcox, Insight 2005); sau đó TFM được thực hiện thời gian thực trên máy cầm tay và ISO ban hành tiêu chuẩn năm 2021.','TFM thích ứng bề mặt (ATFM) cho bề mặt gồ ghề và clad, ảnh 3D bằng mảng ma trận, ảnh sóng phẳng để quét nhanh, trọng số kết hợp pha để giảm nhiễu hạt, AI hỗ trợ đọc ảnh.'],
+['AUBT và đo vận tốc','Đo thay đổi tính chất âm do vi nứt và khử cacbon: biên độ và hình dạng tán xạ ngược theo chiều sâu, sự phụ thuộc tần số của tán xạ, tỷ số vận tốc sóng ngang/sóng dọc qua toàn chiều dày.','Vi nứt và khoang rỗng làm giảm mô đun đàn hồi nên giảm vận tốc (sóng dọc giảm nhiều hơn sóng ngang) và làm tăng tán xạ. Đánh giá theo dạng mẫu so với vùng tham chiếu. Tài liệu: API RP 941.','Tỷ số vận tốc được công bố năm 1986. Năm 1989, Southwest Research Institute ghi nhận mẫu bị HTHA có tán xạ tăng khoảng 10 lần khi độ dai phá huỷ giảm 43%. Shell đăng ký bộ kỹ thuật kết hợp (US5404754). API RP 941:2016 chấp nhận AUBT, AVR và TOFD.','Kết hợp tán xạ với ảnh TFM, đầu dò hội tụ tần số cao, mô hình tán xạ định lượng, cảm biến gắn cố định để theo dõi liên tục, chuẩn hoá quy trình để giảm phụ thuộc người thực hiện.'],
+['Phân tích phổ siêu âm','Cắt cửa sổ tín hiệu (echo đáy hoặc tán xạ), biến đổi Fourier và so phổ với tham chiếu: suy giảm theo tần số, tần số tâm, mô men phổ.','Vi nứt tán xạ mạnh hơn ở tần số cao nên suy giảm tăng theo tần số; suy giảm không tăng theo tần số (do tiếp âm, bề mặt) không được hiểu là HTHA. Với mối hàn, phổ chùm góc của HTHA tăng theo tần số so với tham chiếu, còn khuyết tật hàn thì giống tham chiếu.','Được áp dụng để phát hiện vi nứt do hydro trong môi trường H₂S (đánh giá bằng mô men phổ bậc hai) và trong bộ kỹ thuật HTHA của Shell (US5404754 cho thân thiết bị, US6125704 cho mối hàn và HAZ).','Phân tích thời gian–tần số (wavelet), học máy trên đặc trưng phổ, tính phổ cho từng điểm ảnh từ dữ liệu FMC.']];
+$('meth').innerHTML=MT.map(m=>`<div class="meth"><h3>${m[0]}</h3><div class="q"><div><h4>Nguyên lý hoạt động</h4><p>${m[1]}</p></div><div><h4>Cơ sở vật lý và tiêu chuẩn</h4><p>${m[2]}</p></div><div><h4>Lịch sử ra đời và phát triển</h4><p>${m[3]}</p></div><div><h4>Hướng phát triển tiếp theo</h4><p>${m[4]}</p></div></div></div>`).join('');
+
+/* ---------- A-scan mối hàn ---------- */
+function wAscan(){const s=$('wAs');const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const ang=WG.ang,th=ang*Math.PI/180,L=wLegs(WG.x,ang),L1=L[0].L,SM=Math.ceil((2*L1+12)/10)*10;const E=[];
+ for(const f of WFL)for(let i=0;i<2;i++){const h=wHit(f,L[i],ang);if(h&&h.A>.03)E.push({s:h.s,a:Math.min(100,h.A*100),t:f.id+' · '+f.n,leg:i+1})}
+ E.push({s:ZI/Math.cos(th),a:6,t:'Mặt phân cách thép nền / clad',leg:1,g:1});E.push({s:L1+(ZT-ZI)/Math.cos(th),a:4,t:'Mặt phân cách (chân 2)',leg:2,g:1});
+ const x2=WG.x+2*ZT*Math.tan(th);if(Math.abs(x2)<xr(0)+2)E.push({s:2*L1,a:35,t:'Echo hình học từ mũ mối hàn (1 bước nhảy)',leg:2,g:1});
+ const dac=x=>85*Math.exp(-x/160),m={l:34,r:10,t:10,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b,X=x=>m.l+x/SM*pw,Y=v=>m.t+ph-v/100*ph;
+ let sd=11+Math.round(WG.x*2)+ang;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const N=Math.max(240,Math.floor(pw)),pts=[];
+ for(let i=0;i<=N;i++){const x=i/N*SM;let v=0;for(const e of E){const u=x-e.s;v=Math.max(v,e.a*Math.exp(-((u/1.1)**2))*(.72+.28*Math.abs(Math.cos(u*6))))}let gr=rnd()*2.2;if(Math.abs(x-L1)<5)gr+=rnd()*9*(1-Math.abs(x-L1)/5);pts.push(X(x).toFixed(1)+','+Y(Math.min(100,v+gr)).toFixed(1))}
+ let o='';const stp=W<520?40:20;
+ for(let x=0;x<=SM;x+=stp)o+=`<line x1="${X(x)}" y1="${m.t}" x2="${X(x)}" y2="${m.t+ph}" stroke="#2a4235"/><text x="${X(x)}" y="${H-8}" fill="#9cc9a8" font-size="12" text-anchor="middle">${x}</text>`;
+ for(const a of [0,50,100])o+=`<line x1="${m.l}" y1="${Y(a)}" x2="${m.l+pw}" y2="${Y(a)}" stroke="#2a4235"/><text x="${m.l-6}" y="${Y(a)+4}" fill="#9cc9a8" font-size="12" text-anchor="end">${a}</text>`;
+ const dl=[],dh=[];for(let x=0;x<=SM+.01;x+=SM/60){dl.push(X(x).toFixed(1)+','+Y(dac(x)).toFixed(1));dh.push(X(x).toFixed(1)+','+Y(dac(x)/2).toFixed(1))}
+ o+=`<polyline points="${dl.join(' ')}" fill="none" stroke="#e5b84d" stroke-width="1.4"/><polyline points="${dh.join(' ')}" fill="none" stroke="#e5b84d" stroke-width="1" stroke-dasharray="5 4"/>`;
+ for(const [x,l] of [[L1,'½ bước'],[2*L1,'1 bước']])if(x<=SM)o+=`<line x1="${X(x)}" y1="${m.t}" x2="${X(x)}" y2="${m.t+ph}" stroke="#7fb2e5" stroke-dasharray="3 3"/><text x="${X(x)+4}" y="${m.t+12}" fill="#a9cdf0" font-size="12">${l}</text>`;
+ o+=`<polygon points="${m.l},${m.t+ph} ${pts.join(' ')} ${m.l+pw},${m.t+ph}" fill="#7ee59a" fill-opacity=".18"/><polyline points="${pts.join(' ')}" fill="none" stroke="#7ee59a" stroke-width="1.5"/><text x="${X(SM*.5)}" y="${Y(dac(SM*.5))-8}" fill="#e5b84d" font-size="12">DAC và 50% DAC (giả định)</text>`;
+ s.innerHTML=o;$('wAsT').textContent=`A-scan ${ang}° · cách tâm mối hàn ${fmt(Math.abs(WG.x),1)} mm · trục ngang: quãng đường âm (mm)`;
+ const li=[...E.filter(e=>!e.g).sort((a,b)=>a.s-b.s),...E.filter(e=>e.g&&e.a>=20)];
+ $('wEcho').innerHTML=li.map(e=>{const dp=e.leg===1?e.s*Math.cos(th):2*ZT-e.s*Math.cos(th),sdi=e.s*Math.sin(th),pd=Math.round(e.a/dac(e.s)*100);return `<li><b>${fmt(e.s)} mm</b><b>${Math.round(e.a)}% · ${pd}% DAC</b><span>${e.t}; chân ${e.leg}, sâu ${fmt(dp)} mm, cách điểm ra tia ${fmt(sdi)} mm${e.g?'':pd>=50?'. Vượt 50% DAC: cần đánh giá':pd>=20?'. Ghi nhận':''}</span></li>`}).join('')||'<li><span>Chưa có chỉ thị khuyết tật trong vùng chùm tia. Di chuyển đầu dò hoặc dùng nút đặt vị trí.</span></li>'}
+
+/* ---------- Hướng dẫn ---------- */
+$('hdTab').innerHTML=[['Hướng dẫn','Đọc trước khi dùng','Theo luồng A hoặc B'],['Cladding và khối mẫu','Giải thích cladding, cơ chế hư hỏng, yêu cầu mẫu; khối mẫu demo','Kéo đầu dò, đổi mặt quét, bấm mã phản xạ'],['Chọn kỹ thuật','Đề xuất kỹ thuật theo điều kiện thiết bị','Chọn mục tiêu, tiếp cận, giai đoạn, nhiệt độ, chiều dày'],['Mối hàn có clad','So sánh đầu dò 45°, 60°, 70°; A-scan có DAC','Chọn góc và khuyết tật; nút đặt chân 1, chân 2'],['TOFD · PAUT · TFM','So sánh hình ảnh ba kỹ thuật với HTHA, HIC, bong tách','Chọn kỹ thuật, dạng tổn thương, chế độ; kéo vị trí'],['AUBT và phổ','Tán xạ, vận tốc, phổ; tần số 5–20 MHz','Kéo mức tổn thương, chiều sâu; chọn tần số, nguyên nhân'],['Đề xuất','Phương án A, B, C; sản phẩm bàn giao; cách chốt','Chọn phương án cùng khách'],['Check sheet và thống nhất','Thu thập dữ liệu thiết bị; theo dõi các mục cần thống nhất','Nhập dữ liệu, đổi trạng thái'],['Bản vẽ nháp','Bản vẽ khối mẫu tự sinh từ check sheet','Kiểm tra; sao chép bảng phản xạ CSV'],['Lộ trình','16 bước từ yêu cầu đến báo cáo','Đánh dấu bước đã xong'],['In biểu mẫu','In, lưu PDF, tải Word; sao lưu dữ liệu','Chọn biểu mẫu rồi in hoặc tải'],['Nguyên lý và lịch sử','Tài liệu tham khảo cho đào tạo','Đọc'],['Giới thiệu','Thông tin ứng dụng, liên hệ, bản quyền','Đọc']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+/* ---------- Đề xuất ---------- */
+const OPT={A:{n:'A. Khối có clad tự chế tạo',d:'Khối hiệu chuẩn có clad cùng vật liệu, cùng phương pháp clad, chứa phản xạ nhân tạo theo cơ chế hư hỏng: lỗ khoan cạnh, lỗ đáy phẳng tại mặt phân cách, rãnh phía clad, rỗ xuyên clad, vùng clad mỏng.',f:'Đáp ứng yêu cầu khối chuẩn có clad của ASME V Article 4; chứng minh phát hiện bong tách, ăn mòn dưới clad và hiệu chuẩn độ nhạy phía clad.'},
+B:{n:'B. Phương án A và mẫu khuyết tật thật',d:'Như phương án A, thêm một hoặc hai mẫu có khuyết tật thật (nứt dưới clad, nứt ăn mòn ứng suất hoặc HTHA), đặt mua từ nhà sản xuất mẫu quốc tế hoặc cắt từ thiết bị đã thay.',f:'Mức chứng minh cao nhất; cần khi Quý khách yêu cầu chứng minh khả năng phát hiện nứt thật hoặc HTHA.'},
+C:{n:'C. Không làm mẫu',d:'Hiệu chuẩn trên khối chuẩn thép cacbon, bù tổn hao truyền âm đo trên thiết bị, kèm mô phỏng vùng phủ và kiểm tra bổ sung từ bên trong khi dừng máy.',f:'Chỉ đánh giá tin cậy thép nền; giới hạn ở vùng sát clad phải được Quý khách chấp nhận bằng văn bản.'}};
+const DEL0=['Quy trình UT cho thiết bị có clad, Level III phê duyệt','Báo cáo kiểm tra thiết bị kèm dữ liệu gốc','Danh mục giới hạn phát hiện và khuyến nghị'];
+const DEL={A:['Khối mẫu có clad đã mã hoá, kèm bản vẽ hoàn công và biên bản đo phản xạ','Biên bản nghiệm thu mẫu','Báo cáo demo kỹ thuật trên khối mẫu (có thể làm mù)',...DEL0],B:['Khối mẫu có clad đã mã hoá, kèm bản vẽ hoàn công và biên bản đo phản xạ','Mẫu khuyết tật thật kèm hồ sơ kích thước của nhà sản xuất','Biên bản nghiệm thu mẫu','Báo cáo demo trên khối mẫu và mẫu khuyết tật thật',...DEL0],C:['Biên bản xác nhận giới hạn kiểm tra khi không có mẫu','Hồ sơ mô phỏng vùng phủ chùm tia','Kế hoạch kiểm tra bổ sung từ bên trong khi dừng máy',...DEL0]};
+let opt=LS.get('cldOpt','A');if(!OPT[opt])opt='A';
+const CAPL=['Chứng chỉ Level III UT (ISO 9712 hoặc ASNT) của người phê duyệt quy trình','Chứng chỉ PAUT, TOFD của nhân sự thực hiện','Danh mục thiết bị, đầu dò và giấy hiệu chuẩn còn hạn','Dự án tham chiếu tương tự (thiết bị có clad, lọc hoá dầu)','Quy trình UT mẫu cho thiết bị có clad','Chứng nhận hệ thống quản lý chất lượng (nếu có)','Báo giá theo phương án đã chọn'];
+let cap=LS.get('cldCap',{});
+function propRender(){
+ $('opCards').innerHTML=Object.entries(OPT).map(([k,o])=>`<div class="opc" aria-current="${k===opt}"><h3>${o.n}</h3><p style="font-size:15px">${o.d}</p><p class="note">${o.f}</p><button class="btn ${k===opt?'':'ghost'}" type="button" data-op="${k}">${k===opt?'Đang chọn':'Chọn phương án này'}</button></div>`).join('');
+ $('opCards').querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{opt=b.dataset.op;LS.set('cldOpt',opt);propRender()});
+ $('opCmp').innerHTML=[['Đáp ứng ASME V Art.4 khi clad ảnh hưởng','Có','Có','Không đầy đủ'],['Bong tách, ăn mòn dưới clad','Chứng minh được','Chứng minh được','Chỉ vùng lớn'],['Nứt dưới clad, HTHA','Gián tiếp (rãnh EDM)','Chứng minh được trên khuyết tật thật','Không'],['Thời gian',`Khoảng ${TOT} ngày làm việc theo lộ trình`,'Như A, cộng thời gian đặt mua mẫu theo báo giá nhà cung cấp','Theo lịch kiểm tra'],['Chi phí tương đối','Trung bình','Cao','Thấp'],['Rủi ro chính','Cần phôi đúng vật liệu','Thời gian nhập mẫu','Bỏ sót hư hỏng sát clad; Quý khách phải chấp nhận giới hạn'],['Sau dự án','Khối mẫu dùng lại cho các lần kiểm tra sau','Dùng lại; mẫu thật có giá trị đào tạo','Không có mẫu']].map(r=>'<tr>'+r.map((c,i)=>`<td${i&&'ABC'[i-1]===opt?' style="font-weight:600"':''}>${c}</td>`).join('')+'</tr>').join('');
+ $('opDelT').textContent='Sản phẩm bàn giao · phương án '+opt;$('opDel').innerHTML=DEL[opt].map(x=>`<li>${x}</li>`).join('');
+ $('capList').innerHTML=CAPL.map((c,i)=>`<li><label><input type="checkbox" id="cap${i}" ${cap[i]?'checked':''}><div><b>${c}</b></div></label></li>`).join('');
+ CAPL.forEach((c,i)=>$('cap'+i).onchange=e=>{cap[i]=e.target.checked;LS.set('cldCap',cap)})}
+$('faq').innerHTML=[['Vì sao phải có khối mẫu có clad?','Lớp clad và mặt phân cách làm thay đổi tán xạ, suy giảm và đường đi chùm tia. Hiệu chuẩn trên khối không có clad cho độ nhạy và vị trí không đúng ở chính vùng sát clad, nơi bong tách và nứt dưới clad bắt đầu. ASME V Article 4 yêu cầu khối có clad khi cladding ảnh hưởng đến việc kiểm tra.'],['Clad chỉ chống ăn mòn, kiểm tra thép nền chưa đủ sao?','Đủ để đánh giá khả năng chịu lực của thép nền. Nhưng hư hỏng thường bắt đầu ở clad hoặc mặt phân cách; khi thép nền đã bị ăn mòn thì lớp bảo vệ đã hỏng từ lâu. Khối mẫu giúp phát hiện sớm và xác định rõ giới hạn.'],['Mẫu tự chế tạo có đáng tin không?','Phản xạ nhân tạo (lỗ, rãnh) có kích thước đo và kiểm tra lại được, đúng cách ASME quy định khối chuẩn. Khuyết tật thật như nứt hay HTHA thì không tự tạo được; khi cần, dùng phương án B.'],['Phát hiện được HTHA giai đoạn sớm không?','Không. Giai đoạn sớm (bọt metan, khử cacbon) gần như không làm đổi tín hiệu siêu âm; cần replica kim tương hoặc lấy mẫu. Siêu âm phát hiện từ giai đoạn vi nứt.'],['Mẫu thuộc về ai sau dự án?','Theo thoả thuận trong hợp đồng. Khối mẫu có thể bàn giao cho Quý khách để dùng cho các lần kiểm tra định kỳ.'],['Bao lâu thì có kết quả?',`Lộ trình mẫu khoảng ${TOT} ngày làm việc từ khi nhận yêu cầu đến báo cáo; thời gian thực tế phụ thuộc phôi vật liệu và thời gian duyệt bản vẽ.`]].map(q=>`<div class="card"><h3>${q[0]}</h3><p style="margin:0">${q[1]}</p></div>`).join('');
+propRender();onView['de-xuat']=propRender;
+
+/* ---------- Biểu mẫu ---------- */
+const LOGO=document.querySelector('.logo img').src;
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const pfHead=(t,code)=>`<table class="hdt" style="width:100%;border-collapse:collapse;border-bottom:2px solid #0d3f8f;margin-bottom:10px"><tr><td style="border:0;width:150px;vertical-align:middle"><img src="${LOGO}" alt="PHATECO" width="140" style="width:140px;height:auto"></td><td style="border:0;text-align:center;vertical-align:middle"><div style="font-size:12px;color:#444">PHATECO · Solidarity, Cooperation &amp; Cosuccess</div><div style="font-size:19px;font-weight:700;margin:4px 0">${t}</div><div style="font-size:12px;color:#444">Kiểm tra siêu âm thiết bị có cladding</div></td><td style="border:0;width:190px;font-size:12px;line-height:1.6;vertical-align:middle">Số: ${code}<br>Ngày lập: ${today()}<br>Thiết bị: ${esc(cs.tag||'……………………')}</td></tr></table>`;
+const pfSign=(l,h=150)=>`<table style="width:100%;border-collapse:collapse;margin-top:18px;page-break-inside:avoid"><tr>${l.map(t=>`<td style="border:1px solid #888;padding:8px 10px;vertical-align:top;width:${Math.floor(100/l.length)}%;height:${h}px;font-size:12px"><div style="text-align:center;font-weight:700;margin-bottom:6px">${t}</div>Họ tên: ………………………<br>Chức vụ: ………………………<br>${h>100?'<br><br>':''}Chữ ký: ………………………<br>Ngày: ……/……/………</td>`).join('')}</tr></table>`;
+const pfFoot=()=>`<p style="margin-top:14px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:6px">© PHATECO · clad-htha.phateco.vn · Tạo bởi PHATECO Cladding &amp; HTHA Demonstration ngày ${today()}.</p>`;
+const val=(f)=>{const v=String(cs[f[0]]??'').trim();return v?esc(v)+(f[2]==='n'?' '+f[3]:''):''};
+const csTables=fill=>CSG.map((g,i)=>`<h2>${i+1}. ${g.g}</h2><table><thead><tr><th style="width:7%">TT</th><th style="width:34%">Thông tin</th><th>Nội dung</th><th style="width:17%">Nguồn tài liệu</th></tr></thead><tbody>${g.f.map((f,j)=>`<tr><td>${i+1}.${j+1}</td><td>${f[1]}${f[2]==='n'?' ('+f[3]+')':''}${!fill&&f[2]==='s'?'<br><span style="font-size:11px;color:#555">'+f[3].join(' / ')+'</span>':''}</td><td style="height:26px">${fill?val(f):''}</td><td></td></tr>`).join('')}</tbody></table>`).join('');
+let pfN=0;
+const PF=[
+{id:'f1',code:'PTC-CLD-F01',t:'Phiếu cung cấp thông tin thiết bị',d:'Mẫu trống để Quý khách điền thông tin thiết bị.',w:'Gửi khách sau buổi trình bày',b:()=>`<p>Kính đề nghị Quý khách cung cấp các thông tin dưới đây để PHATECO thiết kế khối mẫu và quy trình kiểm tra. Mục nào chưa có, xin ghi "chưa có".</p>${csTables(false)}<h2>6. Tài liệu kèm theo</h2><p>☐ Bản vẽ chế tạo &nbsp; ☐ Hồ sơ vật liệu (MDR) &nbsp; ☐ WPS hàn đắp clad &nbsp; ☐ Chế độ PWHT &nbsp; ☐ Báo cáo kiểm tra trước &nbsp; ☐ Dữ liệu vận hành &nbsp; ☐ Kết quả RBI</p>${pfSign(['Người cung cấp thông tin (Quý khách)','Người tiếp nhận (PHATECO)'])}`},
+{id:'f2',code:'PTC-CLD-F02',t:'Check sheet dữ liệu thiết bị',d:'Dữ liệu thiết bị đã thu thập, để hai bên xác nhận.',w:'Sau khi nhận đủ thông tin',b:()=>`<p>Dữ liệu dưới đây là cơ sở thiết kế khối mẫu và quy trình kiểm tra. Đề nghị Quý khách kiểm tra và xác nhận.</p>${csTables(true)}${pfSign(['Xác nhận của Quý khách','Lập (PHATECO)'])}`},
+{id:'f3',code:'PTC-CLD-F03',t:'Biên bản thống nhất yêu cầu kỹ thuật',d:'Các nội dung đã thống nhất, có chữ ký hai bên.',w:'Sau họp thống nhất',b:()=>`<p>Hôm nay, ngày ……/……/………, đại diện hai bên đã thống nhất các nội dung kỹ thuật dưới đây làm cơ sở thiết kế khối mẫu và kiểm tra thiết bị ${esc(cs.tag||'')}.</p><table><thead><tr><th style="width:6%">TT</th><th style="width:32%">Nội dung</th><th style="width:16%">Trạng thái</th><th>Kết quả thống nhất</th></tr></thead><tbody>${AG.map((a,i)=>`<tr><td>${i+1}</td><td>${a[1]}</td><td>${ST[ag[a[0]]?.s??0]}</td><td style="height:26px">${esc(ag[a[0]]?.n||'')}</td></tr>`).join('')}</tbody></table><p><b>Phương án lựa chọn:</b> ${OPT[opt].n}. ${OPT[opt].f}</p><p>Các mục chưa thống nhất sẽ được hai bên làm rõ trước khi chế tạo mẫu.</p>${pfSign(['Đại diện Quý khách','Đại diện PHATECO'])}`},
+{id:'f4',code:'PTC-CLD-F04',t:'Bản vẽ khối mẫu (trình duyệt)',d:'Bản vẽ nháp và bảng phản xạ, khổ A4 ngang.',w:'Gửi khách duyệt trước khi chế tạo',land:1,b:()=>{sheet();const u='p'+(++pfN);return `<div class="pfsvg">${$('sheet').innerHTML.replace(/id="(sh|sc|ar)"/g,'id="$1'+u+'"').replace(/url\(#(sh|sc|ar)\)/g,'url(#$1'+u+')')}</div>${pfSign(['Lập (PHATECO)','Kiểm tra (Level III)','Duyệt (Quý khách)'],80)}`}},
+{id:'f5',code:'PTC-CLD-F05',t:'Đề xuất phương án và lộ trình',d:'Phương án đã chọn, sản phẩm bàn giao và lộ trình.',w:'Kèm báo giá',b:()=>`<h2>1. Phương án đề xuất</h2><p><b>${OPT[opt].n}.</b> ${OPT[opt].d}</p><p>${OPT[opt].f}</p><h2>2. Sản phẩm bàn giao</h2><ul>${DEL[opt].map(x=>`<li>${x}</li>`).join('')}</ul><h2>3. Quý khách cung cấp</h2><ul><li>Bản vẽ chế tạo, hồ sơ vật liệu, WPS hàn đắp, chế độ PWHT.</li><li>Điều kiện vận hành, cơ chế hư hỏng theo RBI, kết quả kiểm tra trước.</li><li>Tấm thừa hoặc phần cắt lỗ vòi cùng vật liệu (nếu có).</li><li>Mặt bằng, giàn giáo, giấy phép làm việc khi kiểm tra hiện trường.</li></ul><h2>4. Không bao gồm</h2><ul><li>Đánh giá FFS theo API 579 và quyết định sửa chữa.</li><li>Tháo lắp cách nhiệt, làm sạch bề mặt, giàn giáo, trừ khi thoả thuận riêng.</li></ul><h2>5. Lộ trình dự kiến (khoảng ${TOT} ngày làm việc)</h2><table><thead><tr><th style="width:6%">TT</th><th>Bước</th><th style="width:24%">Phụ trách</th><th style="width:26%">Đầu ra</th><th style="width:11%">Ngày</th></tr></thead><tbody>${WF.map((w,i)=>`<tr><td>${i+1}</td><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td>${sts[i]+1}–${ens[i]}</td></tr>`).join('')}</tbody></table><p>Thời lượng là dự kiến, sẽ cập nhật theo ngày nhận đủ dữ liệu và ngày duyệt bản vẽ.</p>${pfSign(['Đại diện Quý khách','Đại diện PHATECO'])}`}];
+let pfCur='f1';
+const pfHTML=p=>`<div class="pf${p.land?' pf-land':''}">${pfHead(p.t,p.code)}${p.b()}${pfFoot()}</div>`;
+function pfShow(){const p=PF.find(x=>x.id===pfCur);$('pfList').innerHTML=PF.map(x=>`<div class="pfc" aria-current="${x.id===pfCur}"><h3>${x.t}</h3><p class="note" style="margin:0 0 8px">${x.d} Dùng khi: ${x.w.toLowerCase()}.</p><button class="btn ${x.id===pfCur?'':'ghost'}" type="button" data-pf="${x.id}" style="margin:0">${x.id===pfCur?'Đang xem':'Xem trước'}</button></div>`).join('');
+ $('pfList').querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{pfCur=b.dataset.pf;pfShow()});$('pfPrev').innerHTML=pfHTML(p)}
+function dl(name,blob,msg){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='Đã tạo file '+name+'. Nếu không thấy file tải về, mở ứng dụng tại clad-htha.phateco.vn.'}catch(e){msg.textContent='Trình duyệt chặn tải file ở đây. Mở ứng dụng tại clad-htha.phateco.vn.'}}
+$('pfPrint').onclick=()=>{const p=PF.find(x=>x.id===pfCur);$('printArea').innerHTML=pfHTML(p);document.body.classList.add('printing');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),500);$('pfMsg').textContent='Nếu hộp thoại in không mở, hãy dùng ứng dụng tại clad-htha.phateco.vn.'};
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+function svgPng(svg){return new Promise(res=>{const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=2200;c.height=1600;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/png'))}catch(e){res(null)}};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+const WCSS='body{font-family:Arial,sans-serif;font-size:11pt;color:#111}h2{font-size:12pt;margin:12pt 0 4pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #888;padding:4pt 6pt;text-align:left;vertical-align:top;font-size:10pt}th{background:#eef1f4}.hdt td{border:0}p{margin:0 0 6pt}';
+$('pfWord').onclick=async()=>{const p=PF.find(x=>x.id===pfCur);let body=pfHTML(p);
+ if(p.land){const svg=$('sheet').innerHTML;const png=await svgPng(svg);body=body.replace(/<div class="pfsvg">[\s\S]*?<\/svg><\/div>/,png?`<p><img src="${png}" width="980" alt="Bản vẽ khối mẫu"></p>`:'<p>(Không chuyển được bản vẽ sang ảnh; dùng In / Lưu PDF.)</p>')}
+ const land=p.land?'@page WordSection1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:28pt}':'@page WordSection1{size:595.3pt 841.9pt;margin:40pt}';
+ const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${p.t}</title><style>${WCSS}${land}div.WordSection1{page:WordSection1}</style></head><body><div class="WordSection1">${body}</div></body></html>`;
+ dl(`PHATECO_${p.code}_${String(cs.tag||'thiet-bi').replace(/[^\w.-]+/g,'-')}.doc`,new Blob(['﻿',doc],{type:'application/msword'}),$('pfMsg'))};
+onView['in-an']=pfShow;
+/* ---------- Sao lưu ---------- */
+const bkData=()=>JSON.stringify({app:'PHATECO Cladding & HTHA Demonstration',v:1,date:today(),cs,ag,wf:wfd,opt,cap},null,1);
+$('bkOut').onclick=()=>dl(`PHATECO_clad_du-lieu_${String(cs.tag||'thiet-bi').replace(/[^\w.-]+/g,'-')}.json`,new Blob([bkData()],{type:'application/json'}),$('bkMsg'));
+$('bkCopy').onclick=()=>copy(bkData(),$('bkMsg'));
+$('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d.cs!=='object')throw 0;cs=d.cs||{};ag=d.ag||{};wfd=d.wf||{};opt=OPT[d.opt]?d.opt:'A';cap=d.cap||{};LS.set('cldCS',cs);LS.set('cldAG',ag);LS.set('cldWF',wfd);LS.set('cldOpt',opt);LS.set('cldCap',cap);LS.del('cldCSs');csRender();agRender();wfRender();propRender();pfShow();$('bkMsg').textContent='Đã nhập dữ liệu từ '+f.name+'.'}catch(x){$('bkMsg').textContent='File không đúng định dạng dữ liệu của ứng dụng.'}e.target.value=''};r.readAsText(f)};
+
+/* ---------- Điều hướng ---------- */
+const VIEWS=['huong-dan','tong-quan','chon-kt','moi-han','ky-thuat','aubt','de-xuat','chuan-bi','ban-ve','lo-trinh','in-an','nguyen-ly','gioi-thieu'];
+function route(){const h=decodeURIComponent(location.hash.slice(1));let v=VIEWS.includes(h)?h:null,tg=null;
+ if(!v&&h){tg=document.getElementById(h);const sec=tg&&tg.closest('[data-view]');v=sec?sec.dataset.view:null}
+ v=v||'tong-quan';document.querySelectorAll('[data-view]').forEach(d=>d.hidden=d.dataset.view!==v);
+ document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.setAttribute('aria-current',on?'page':'false');if(on){const t=$('tabs');if(a.offsetLeft<t.scrollLeft||a.offsetLeft+a.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollLeft=a.offsetLeft-16}});
+ if(onView[v])requestAnimationFrame(onView[v]);
+ if(tg)requestAnimationFrame(()=>tg.scrollIntoView());else if(h)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+const reTheme=()=>{const v=VIEWS.find(x=>!vEl(x).hidden);if(onView[v])onView[v]()};
+new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',reTheme)}catch(e){}
+}
+</script>
+</body>
+</html>
